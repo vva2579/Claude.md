@@ -64,13 +64,24 @@ result (`result-1/`, `result-2/`, ...) so each can be graded separately.
    separately for Looks and for Functionality: list what concretely differs
    (shape, proportion, color, layout for Looks; animation timing, easing,
    weight, transitions, behavior for Functionality).
-3. Turn each difference into a concrete rule in the skill section below, or
-   refine an existing rule. Cite the evidence tag.
-4. Add disliked choices to Common Mistakes; add results with Looks or
-   Functionality of 8+ to Successful Patterns with a path to the files,
-   noting which grade earned it.
-5. Update the grade history table.
-6. Commit and push (`git pull --rebase` first: other sessions edit this file
+3. Turn each difference into a draft rule (new, or a refinement of an
+   existing rule), with its evidence tag. Do not write it into this file yet.
+4. **Present the conclusions to the user and wait for their reply** before
+   changing this file. Show, per result and then overall:
+   - What earned the Looks grade and what earned the Functionality grade.
+   - Each draft rule, marked as new / refined / removed, with its tag.
+   - What goes into Common Mistakes and Successful Patterns.
+   - What you will do differently on the next assignment.
+   Then ask if they want to add, correct or remove anything.
+5. Apply the user's additions and corrections. The user's own words outrank
+   your conclusions: when they add a point, record it verbatim in
+   `feedback/<skill>.md` and turn it into a rule tagged `(ID, user)`. If they
+   reject a conclusion, drop it.
+6. Write the confirmed rules into the skill section, add disliked choices to
+   Common Mistakes, and add results with Looks or Functionality of 8+ to
+   Successful Patterns with a path to the files, noting which grade earned it.
+7. Update the grade history table.
+8. Commit and push (`git pull --rebase` first: other sessions edit this file
    too; only touch your own skill section plus the shared sections).
 
 ## Grade history
