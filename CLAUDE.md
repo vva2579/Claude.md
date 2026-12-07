@@ -1,0 +1,131 @@
+# Roblox Skill Training: Knowledge Base
+
+This file is the default working standard for any Roblox work for this user.
+It is built from the user's grades (1–10) and feedback. Grades measure how
+closely work matches **the user's personal taste**, not general quality.
+
+Rules here override generic Roblox or design conventions. When a rule and a
+generic best practice conflict, follow the rule.
+
+## How to use this file
+
+- Before any assignment: read the General section, the section for the skill,
+  Common Mistakes, and Successful Patterns.
+- After any graded assignment: follow the Feedback Loop below. Never only
+  acknowledge feedback.
+- Every rule must be concrete and testable ("blade length 3.5–4.5 studs",
+  "max 2 accent colors"), never vague ("make it look better").
+- Tag each rule with its evidence: `(A#, grade)` = assignment ID and the grade
+  that produced it. Example: `(3D-01, 9/10)`.
+- Rules marked `[tentative]` come from one data point. Promote to firm after a
+  second consistent grade; delete if contradicted.
+
+## Training sessions
+
+Three independent sessions share this repository:
+
+| Skill | Folder | Assignment IDs |
+|---|---|---|
+| 3D Modeling | `3d-modeling/` | `3D-01`, `3D-02`, ... |
+| Ability Making | `abilities/` | `AB-01`, `AB-02`, ... |
+| UI Designing | `ui/` | `UI-01`, `UI-02`, ... |
+
+Each assignment lives in `<folder>/<ID>-<short-name>/`, with one subfolder per
+result (`result-1/`, `result-2/`, ...) so each can be graded separately.
+
+## Feedback loop (after every graded assignment)
+
+1. Record the raw grades and the user's words verbatim in
+   `feedback/<skill>.md` under the assignment ID.
+2. Compare high-graded vs low-graded results from the same assignment: list
+   what concretely differs (shape, proportion, color, timing, layout, code).
+3. Turn each difference into a concrete rule in the skill section below, or
+   refine an existing rule. Cite the evidence tag.
+4. Add disliked choices to Common Mistakes; add results graded 8+ to
+   Successful Patterns with a path to the files.
+5. Update the grade history table.
+6. Commit and push (`git pull --rebase` first: other sessions edit this file
+   too; only touch your own skill section plus the shared sections).
+
+## Grade history
+
+| Assignment | Task | Grades | Avg | Top lesson |
+|---|---|---|---|---|
+| — | — | — | — | — |
+
+---
+
+## General Roblox development standards
+
+Defaults until the user's feedback says otherwise:
+
+- Code is Luau, `--!strict` where practical, typed function signatures.
+- Use `game:GetService()` for every service; never index services by name.
+- Server authority: the server validates all gameplay (damage, cooldowns,
+  hits, purchases). The client only requests and renders.
+- RemoteEvents/RemoteFunctions live in `ReplicatedStorage.Remotes`; every
+  server handler validates argument types, ranges and rate.
+- Shared modules in `ReplicatedStorage.Shared`, server-only code in
+  `ServerScriptService`, client code in `StarterPlayerScripts` /
+  `StarterGui`.
+- Tunable numbers (damage, cooldowns, sizes, colors) go in one config table
+  at the top of a module, not scattered as magic numbers.
+- Clean up: disconnect connections, destroy temporary instances, use
+  `Debris` or explicit lifetimes for effects.
+- Names: PascalCase for instances and modules, camelCase for locals.
+
+### Delivery format (default; change if the user prefers another)
+
+Results are produced without Roblox Studio, so each result ships as:
+- **3D models:** a Luau build script (paste in Studio's Command Bar or run as
+  a plugin) that builds the model from Parts / WedgeParts / CSG into
+  `Workspace`, plus a preview render (`preview.png`) for grading.
+- **Abilities:** ready-to-drop scripts (server, client, shared config) with a
+  short setup note, plus a written breakdown of the timeline (windup, active,
+  recovery, VFX, SFX, camera) and a preview where possible.
+- **UI:** a Luau script that builds the `ScreenGui`, plus a preview image of
+  the layout for grading.
+
+## 3D Modeling guidelines
+
+_No graded data yet. Rules will be added from 3D-01 onward._
+
+Starting assumptions (unconfirmed, revise from feedback):
+- Clean silhouettes readable at gameplay distance.
+- Consistent scale relative to the R15 character (about 5 studs tall).
+- Limited, deliberate palette; materials chosen per part.
+- Anchored, sensibly named parts, grouped in one `Model` with a `PrimaryPart`.
+
+## Ability Making guidelines
+
+_No graded data yet. Rules will be added from AB-01 onward._
+
+Starting assumptions (unconfirmed, revise from feedback):
+- Every ability has a clear windup, active phase and recovery.
+- Hit detection is server-validated; effects are client-rendered.
+- Feedback on hit: VFX, sound, and a small camera response.
+
+## UI Designing guidelines
+
+_No graded data yet. Rules will be added from UI-01 onward._
+
+Starting assumptions (unconfirmed, revise from feedback):
+- Scale-based sizing with `UIAspectRatioConstraint` so layouts hold on phone
+  and PC; respect the top-bar inset.
+- Consistent spacing, corner radius and type scale across one UI.
+- Hover/press feedback on every button (tween, not instant).
+
+## Common mistakes to avoid
+
+_Filled from low grades. Each entry: the mistake, why the user disliked it,
+evidence tag._
+
+## Successful design patterns and examples
+
+_Filled from results graded 8+. Each entry: what worked, path to the files,
+evidence tag._
+
+## Lessons learned from grades and feedback
+
+_Cross-skill patterns in the user's taste (e.g. preferred color moods, level
+of detail, pacing) that show up in more than one skill._
