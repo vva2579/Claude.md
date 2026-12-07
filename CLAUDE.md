@@ -22,13 +22,14 @@ generic best practice conflict, follow the rule.
 
 ## Training sessions
 
-Three independent sessions share this repository:
+Four independent sessions share this repository:
 
 | Skill | Folder | Assignment IDs |
 |---|---|---|
 | 3D Modeling | `3d-modeling/` | `3D-01`, `3D-02`, ... |
 | Ability Making | `abilities/` | `AB-01`, `AB-02`, ... |
 | UI Designing | `ui/` | `UI-01`, `UI-02`, ... |
+| Building (game integration) | `building/` | `BG-01`, `BG-02`, ... |
 
 Each assignment lives in `<folder>/<ID>-<short-name>/`, with one subfolder per
 result (`result-1/`, `result-2/`, ...) so each can be graded separately.
@@ -85,6 +86,10 @@ Results are produced without Roblox Studio, so each result ships as:
   recovery, VFX, SFX, camera) and a preview where possible.
 - **UI:** a Luau script that builds the `ScreenGui`, plus a preview image of
   the layout for grading.
+- **Building (games):** a Rojo-compatible project (`default.project.json` +
+  `src/` mapped to services) so the whole game syncs into Studio, plus a
+  design doc (`DESIGN.md`: core loop, progression, systems list) and
+  previews of key moments.
 
 ## 3D Modeling guidelines
 
@@ -114,6 +119,29 @@ Starting assumptions (unconfirmed, revise from feedback):
   and PC; respect the top-bar inset.
 - Consistent spacing, corner radius and type scale across one UI.
 - Hover/press feedback on every button (tween, not instant).
+
+## Building guidelines (mechanics, game loop, full games)
+
+This skill combines the other three into playable games. It must reuse the
+3D Modeling, Ability Making and UI Designing rules above, not invent new
+styles: models, abilities and UI inside a game follow their own sections.
+
+_No graded data yet. Rules will be added from BG-01 onward._
+
+Starting assumptions (unconfirmed, revise from feedback):
+- Every game has a written core loop before any code: the 30-second loop
+  (moment-to-moment action), the 5-minute loop (a session goal and reward),
+  and the long-term loop (progression that brings players back).
+- Each mechanic states what the player does, what feedback they get, and
+  how it feeds the loop. A mechanic that feeds no loop is cut.
+- Rewards are visible and frequent early; the first reward comes within the
+  first minute of play.
+- Systems are separate modules (data/saving, combat, economy, UI controller,
+  round/state manager) talking through clear interfaces, not one big script.
+- Player data saves with `DataStoreService` behind a wrapper with retries
+  and session locking; never lose progress on leave or shutdown.
+- Balance numbers (rewards, prices, XP curves, spawn rates) live in one
+  config module so they can be tuned without touching logic.
 
 ## Common mistakes to avoid
 
