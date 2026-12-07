@@ -12,6 +12,8 @@
     "@fontsource/nunito": "^5.0.0",
     "@fontsource/oswald": "^5.0.0",
     "@fontsource/titillium-web": "^5.0.0",
-    "luau-web": "^1.5.1"
+    "gifenc": "^1.0.3",
+    "luau-web": "^1.5.1",
+    "pngjs": "^7.0.0"
   }
 }

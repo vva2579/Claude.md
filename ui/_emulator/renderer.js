@@ -198,6 +198,7 @@
     const outer = document.createElement('div')
     outer.className = 'rbx ' + node.class
     outer.dataset.name = p.Name
+    outer.dataset.id = node.id
     outer.style.position = 'absolute'
     outer.style.isolation = 'isolate'
     outer.style.zIndex = p.ZIndex
@@ -367,6 +368,7 @@
     const kidsBox = document.createElement('div')
     kidsBox.style.cssText = `position:absolute;left:${pd.l}px;top:${pd.t}px;width:${cw}px;height:${chh}px;`
     let clipBox = kidsBox
+    let maxScroll = 0
     const clips = (p.ClipsDescendants && !rotated) || node.class === 'CanvasGroup' || node.class === 'ScrollingFrame'
     if (clips) {
       clipBox = document.createElement('div')
@@ -375,7 +377,8 @@
       kidsBox.style.left = '0px'; kidsBox.style.top = '0px'
       kidsBox.style.width = w + 'px'; kidsBox.style.height = h + 'px'
       const inner = document.createElement('div')
-      const scrollY = node.class === 'ScrollingFrame' ? Math.max(0, canvasH - chh) * (window.__scrollFrac || 0) : 0
+      maxScroll = Math.max(0, canvasH - chh)
+      const scrollY = node.class !== 'ScrollingFrame' ? 0 : window.__scrollFrac ? maxScroll * window.__scrollFrac : Math.min(maxScroll, Math.max(0, (p.CanvasPosition && p.CanvasPosition.Y) || 0))
       inner.style.cssText = `position:absolute;left:${pd.l}px;top:${pd.t - scrollY}px;width:${canvasW}px;height:${canvasH}px;`
       clipBox.appendChild(inner)
       outer.appendChild(clipBox)
@@ -388,7 +391,7 @@
     if (node.class === 'ScrollingFrame' && p.ScrollBarThickness > 0 && canvasH > h + 1) {
       const sb = document.createElement('div')
       const th = Math.max(20, (h / canvasH) * h)
-      const sbTop = (h - th) * (window.__scrollFrac || 0)
+      const sbTop = maxScroll > 0 ? (h - th) * (scrollY / maxScroll) : 0
       sb.style.cssText = `position:absolute;right:0;top:${sbTop}px;width:${p.ScrollBarThickness}px;height:${th}px;background:${c3(p.ScrollBarImageColor3, 1 - p.ScrollBarImageTransparency)};border-radius:${p.ScrollBarThickness / 2}px;`
       outer.appendChild(sb)
     }
@@ -421,6 +424,8 @@
   }
 
   window.renderRobloxGui = function (guis, root, vw, vh) {
+    root.innerHTML = ''
+    window.__fig = []
     guis = guis.filter((g) => g.props.Enabled !== false).sort((a, b) => (a.props.DisplayOrder || 0) - (b.props.DisplayOrder || 0))
     for (const g of guis) {
       const top = g.props.IgnoreGuiInset ? 0 : TOPBAR
@@ -436,7 +441,6 @@
         r.el.style.top = k.props.Position.ys * (vh - top) + k.props.Position.yo - ap.Y * r.h + 'px'
         layer.appendChild(r.el)
         r.fig.x = 0; r.fig.y = 0
-        window.__fig = window.__fig || []
         window.__fig.push({ gui: g.props.Name, root: r.fig })
       }
       root.appendChild(layer)

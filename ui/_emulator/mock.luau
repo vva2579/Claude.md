@@ -1,9 +1,10 @@
 -- Roblox API stand-in for the UI emulator.
 -- Implements just enough of the engine for GUI build scripts to run outside
--- Studio: Instances, UI datatypes, Enums, services and signals. Tweens apply
--- their goals instantly on :Play(); signals never fire; spawned threads that
--- yield are parked forever. After the user script runs, the PlayerGui tree is
--- serialized to JSON for the renderer.
+-- Studio: Instances, UI datatypes, Enums, services and signals. Everything
+-- runs on a virtual clock advanced by the driver (step): tweens interpolate
+-- with Roblox easing, task.wait/delay resume on schedule, RunService events
+-- fire each step, and the driver can fire input signals on buttons. The
+-- PlayerGui tree is serialized to JSON (full, or as per-step property diffs).
 
 local VIEWPORT_X, VIEWPORT_Y = ...
 
@@ -155,14 +156,37 @@ function FontLib.fromName(name, weight, style)
 end
 
 ------------------------------------------------------------------ signals
+local spawnThread -- forward (task.spawn)
 local function newSignal()
-	local sig = {}
-	function sig:Connect(_fn)
-		return { Connected = true, Disconnect = function(c) c.Connected = false end }
+	local sig = { _handlers = {}, _waiting = {} }
+	function sig:Connect(fn)
+		local c = { Connected = true, _fn = fn }
+		function c:Disconnect() self.Connected = false end
+		table.insert(sig._handlers, c)
+		return c
 	end
-	sig.Once = sig.Connect
+	function sig:Once(fn)
+		local c
+		c = sig:Connect(function(...) c:Disconnect() fn(...) end)
+		return c
+	end
 	sig.ConnectParallel = sig.Connect
-	function sig:Wait() return nil end
+	function sig:Wait()
+		table.insert(sig._waiting, coroutine.running())
+		return coroutine.yield()
+	end
+	function sig:Fire(...)
+		for _, c in table.clone(sig._handlers) do
+			if c.Connected then spawnThread(c._fn, ...) end
+		end
+		local w = sig._waiting
+		sig._waiting = {}
+		for _, co in w do spawnThread(co, ...) end
+	end
+	function sig:HasHandlers()
+		for _, c in sig._handlers do if c.Connected then return true end end
+		return false
+	end
 	return sig
 end
 
@@ -237,6 +261,8 @@ for _, e in { "Changed", "AncestryChanged", "Destroying", "Activated", "FocusLos
 	EVENTS[e] = true
 end
 
+REGISTRY = {}
+TRACK = { on = false, dirty = {}, structural = false }
 local function newInstance(className: string, isService: boolean?)
 	nextId += 1
 	local obj = {
@@ -250,6 +276,7 @@ local function newInstance(className: string, isService: boolean?)
 		_signals = {},
 	}
 	for k, v in DEFAULTS[className] or {} do obj._props[k] = v end
+	REGISTRY[nextId] = obj
 	return setmetatable(obj, InstanceMT)
 end
 
@@ -294,9 +321,15 @@ InstanceMT.__newindex = function(self, key, value)
 		end
 		rawset(self, "_parent", value)
 		if value then table.insert(rawget(value, "_children"), self) end
+		if TRACK.on then TRACK.structural = true end
 		return
 	end
 	rawget(self, "_props")[key] = value
+	if TRACK.on then
+		local id = rawget(self, "_id")
+		TRACK.dirty[id] = TRACK.dirty[id] or {}
+		TRACK.dirty[id][key] = true
+	end
 end
 InstanceMT.__tostring = function(self) return rawget(self, "_props").Name end
 
@@ -402,13 +435,31 @@ Players.LocalPlayer = LocalPlayer
 services.Players = Players
 
 local TweenService = newInstance("TweenService")
-function METHODS.Create(self, target, _info, goals)
+ACTIVE_TWEENS = {}
+function METHODS.Create(self, target, info, goals)
 	if rawget(self, "_class") ~= "TweenService" then error("Create called on " .. rawget(self, "_class")) end
-	local tween = { PlaybackState = EnumLib.PlaybackState.Begin, Completed = newSignal() }
-	function tween:Play() for k, v in goals do target[k] = v end end
-	function tween:Cancel() end
-	function tween:Pause() end
-	function tween:Destroy() end
+	local tween = { PlaybackState = EnumLib.PlaybackState.Begin, Completed = newSignal(), _target = target,
+		_info = info or TweenInfoLib.new(), _goals = goals }
+	function tween:Play()
+		-- a newer tween on the same property takes it over
+		for _, other in ACTIVE_TWEENS do
+			if other._target == target and other ~= self then
+				for k in goals do other._live[k] = nil end
+			end
+		end
+		self._live = table.clone(goals)
+		self._start = NOW_T() + (self._info.DelayTime or 0)
+		self._from = nil
+		self.PlaybackState = EnumLib.PlaybackState.Playing
+		if not table.find(ACTIVE_TWEENS, self) then table.insert(ACTIVE_TWEENS, self) end
+	end
+	function tween:Cancel()
+		local i = table.find(ACTIVE_TWEENS, self)
+		if i then table.remove(ACTIVE_TWEENS, i) end
+		self.PlaybackState = EnumLib.PlaybackState.Cancelled
+	end
+	tween.Pause = tween.Cancel
+	function tween:Destroy() self:Cancel() end
 	return tween
 end
 services.TweenService = TweenService
@@ -443,25 +494,36 @@ end
 METHODS.FindService = METHODS.GetService
 
 ------------------------------------------------------------------ task / misc
-local parked = {}
-local spawnedThreads = {}
+local NOW = 0
+function NOW_T() return NOW end
+local queue = {}
+local function resumeCo(co, ...)
+	local ok, err = coroutine.resume(co, ...)
+	if not ok then print("[script error] " .. tostring(err)) end
+end
+spawnThread = function(fn, ...)
+	local co = type(fn) == "thread" and fn or coroutine.create(fn)
+	resumeCo(co, ...)
+	return co
+end
 local taskLib = {}
 function taskLib.wait(t)
 	local co = coroutine.running()
-	if spawnedThreads[co] then coroutine.yield() end
-	return t or 0
+	local start = NOW
+	table.insert(queue, { t = NOW + math.max(t or 0, 1 / 60), co = co })
+	coroutine.yield()
+	return NOW - start
 end
-function taskLib.spawn(fn, ...)
-	local co = type(fn) == "thread" and fn or coroutine.create(fn)
-	spawnedThreads[co] = true
-	local ok, err = coroutine.resume(co, ...)
-	if not ok then error(err, 0) end
-	if coroutine.status(co) == "suspended" then table.insert(parked, co) end
+taskLib.spawn = spawnThread
+taskLib.defer = spawnThread
+function taskLib.delay(t, fn, ...)
+	local co = coroutine.create(fn)
+	table.insert(queue, { t = NOW + (t or 0), co = co, args = table.pack(...) })
 	return co
 end
-taskLib.defer = taskLib.spawn
-function taskLib.delay(_t, _fn) return nil end
-function taskLib.cancel(_co) end
+function taskLib.cancel(co)
+	for i = #queue, 1, -1 do if queue[i].co == co then table.remove(queue, i) end end
+end
 
 local env = {
 	game = game, workspace = workspace, Workspace = workspace, script = newInstance("LocalScript"),
@@ -470,7 +532,7 @@ local env = {
 	NumberSequence = NumberSequenceLib, NumberSequenceKeypoint = NumberSequenceKeypointLib,
 	NumberRange = NumberRangeLib, TweenInfo = TweenInfoLib, Enum = EnumLib, Font = FontLib, task = taskLib,
 	wait = function(t) return taskLib.wait(t) end, spawn = taskLib.spawn, delay = taskLib.delay,
-	tick = function() return 0 end, time = function() return 0 end,
+	tick = function() return NOW end, time = function() return NOW end, os = setmetatable({ clock = function() return NOW end }, { __index = os }),
 	warn = function(...) print("[warn]", ...) end,
 }
 env.script.Parent = PlayerGui
@@ -511,7 +573,7 @@ encode = function(v)
 	return "null"
 end
 local function serialize(inst)
-	local parts = { '"class":' .. encStr(rawget(inst, "_class")) }
+	local parts = { '"class":' .. encStr(rawget(inst, "_class")), '"id":' .. rawget(inst, "_id") }
 	local props = {}
 	for k, v in rawget(inst, "_props") do
 		if type(v) ~= "function" then table.insert(props, encStr(k) .. ":" .. encode(v)) end
@@ -528,13 +590,174 @@ local function serialize(inst)
 	return "{" .. table.concat(parts, ",") .. "}"
 end
 
+local function finishAll()
+	local guis = {}
+	for _, c in rawget(PlayerGui, "_children") do
+		if rawget(c, "_class") == "ScreenGui" then table.insert(guis, serialize(c)) end
+	end
+	return "[" .. table.concat(guis, ",") .. "]"
+end
+
+local function ease(style: string, dir: string, a: number): number
+	local function inF(x)
+		if style == "Linear" then return x
+		elseif style == "Quad" then return x * x
+		elseif style == "Cubic" then return x ^ 3
+		elseif style == "Quart" then return x ^ 4
+		elseif style == "Quint" then return x ^ 5
+		elseif style == "Sine" then return 1 - math.cos(x * math.pi / 2)
+		elseif style == "Exponential" then return x == 0 and 0 or 2 ^ (10 * x - 10)
+		elseif style == "Circular" then return 1 - math.sqrt(1 - x * x)
+		elseif style == "Back" then local c = 1.70158 return (c + 1) * x ^ 3 - c * x * x
+		elseif style == "Elastic" then
+			if x == 0 or x == 1 then return x end
+			return -(2 ^ (10 * x - 10)) * math.sin((x * 10 - 10.75) * (2 * math.pi / 3))
+		elseif style == "Bounce" then
+			local function out(y)
+				local n, d = 7.5625, 2.75
+				if y < 1 / d then return n * y * y
+				elseif y < 2 / d then y -= 1.5 / d return n * y * y + 0.75
+				elseif y < 2.5 / d then y -= 2.25 / d return n * y * y + 0.9375 end
+				y -= 2.625 / d return n * y * y + 0.984375
+			end
+			return 1 - out(1 - x)
+		end
+		return x * x
+	end
+	if dir == "In" then return inF(a) end
+	if dir == "Out" then return 1 - inF(1 - a) end
+	if a < 0.5 then return inF(a * 2) / 2 end
+	return 1 - inF((1 - a) * 2) / 2
+end
+
+local function lerpValue(a, b, t)
+	local ta = type(a)
+	if ta == "number" then return a + (b - a) * t end
+	if ta == "table" then
+		local k = rawget(a, "__t")
+		if k == "UDim2" then return UDim2Lib.new(a.xs + (b.xs - a.xs) * t, a.xo + (b.xo - a.xo) * t, a.ys + (b.ys - a.ys) * t, a.yo + (b.yo - a.yo) * t) end
+		if k == "UDim" then return UDimLib.new(a.Scale + (b.Scale - a.Scale) * t, a.Offset + (b.Offset - a.Offset) * t) end
+		if k == "Color3" then return Color3Lib.new(a.R + (b.R - a.R) * t, a.G + (b.G - a.G) * t, a.B + (b.B - a.B) * t) end
+		if k == "Vector2" then return Vector2Lib.new(a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t) end
+	end
+	return t >= 1 and b or a
+end
+
+local function updateTweens()
+	for i = #ACTIVE_TWEENS, 1, -1 do
+		local tw = ACTIVE_TWEENS[i]
+		if tw and NOW >= tw._start then
+			local info = tw._info
+			if not tw._from then
+				tw._from = {}
+				for k in tw._live do tw._from[k] = tw._target[k] end
+			end
+			local dur = math.max(info.Time or 0, 1e-6)
+			local period = dur * (info.Reverses and 2 or 1)
+			local elapsed = NOW - tw._start
+			local cycle = math.floor(elapsed / period)
+			local rep = info.RepeatCount or 0
+			local done = rep >= 0 and cycle > rep
+			local a
+			if done then
+				a = info.Reverses and 0 or 1
+			else
+				local ph = elapsed - cycle * period
+				a = math.clamp(ph / dur, 0, 2)
+				if a > 1 then a = 2 - a end
+			end
+			local style = info.EasingStyle and info.EasingStyle.Name or "Quad"
+			local dir = info.EasingDirection and info.EasingDirection.Name or "Out"
+			local e = ease(style, dir, a)
+			for k, goal in tw._live do
+				if tw._from[k] ~= nil then tw._target[k] = lerpValue(tw._from[k], goal, e) end
+			end
+			if done then
+				table.remove(ACTIVE_TWEENS, i)
+				tw.PlaybackState = EnumLib.PlaybackState.Completed
+				tw.Completed:Fire(EnumLib.PlaybackState.Completed)
+			end
+		end
+	end
+end
+
+local function step(dt: number)
+	NOW += dt
+	table.sort(queue, function(a, b) return a.t < b.t end)
+	while queue[1] and queue[1].t <= NOW + 1e-9 do
+		local item = table.remove(queue, 1)
+		if item.args then resumeCo(item.co, table.unpack(item.args, 1, item.args.n)) else resumeCo(item.co, NOW) end
+	end
+	local rs = services.RunService
+	if rs then
+		for _, ev in { "Heartbeat", "RenderStepped", "PreRender", "Stepped" } do
+			local sig = rawget(rs, "_signals")[ev]
+			if sig then sig:Fire(dt) end
+		end
+	end
+	updateTweens()
+end
+
+local function ancestry(inst)
+	local names = {}
+	local p = inst
+	while p and rawget(p, "_class") ~= "PlayerGui" do
+		table.insert(names, 1, rawget(p, "_props").Name)
+		p = rawget(p, "_parent")
+	end
+	return table.concat(names, "/")
+end
+
 return {
 	env = env,
-	finish = function()
-		local guis = {}
-		for _, c in rawget(PlayerGui, "_children") do
-			if rawget(c, "_class") == "ScreenGui" then table.insert(guis, serialize(c)) end
+	finish = finishAll,
+	run = function(fn)
+		spawnThread(fn)
+		TRACK.on = true
+	end,
+	step = step,
+	now = function() return NOW end,
+	diff = function()
+		if TRACK.structural then
+			TRACK.structural = false
+			TRACK.dirty = {}
+			return '{"full":' .. finishAll() .. "}"
 		end
-		return "[" .. table.concat(guis, ",") .. "]"
+		local parts = {}
+		for id, keys in TRACK.dirty do
+			local obj = REGISTRY[id]
+			local props = {}
+			for k in keys do
+				local v = rawget(obj, "_props")[k]
+				table.insert(props, encStr(k) .. ":" .. (v == nil and "null" or encode(v)))
+			end
+			table.insert(parts, '"' .. id .. '":{' .. table.concat(props, ",") .. "}")
+		end
+		TRACK.dirty = {}
+		return '{"d":{' .. table.concat(parts, ",") .. "}}"
+	end,
+	buttons = function()
+		local out = {}
+		local function walk(n)
+			for _, c in rawget(n, "_children") do
+				local cls = rawget(c, "_class")
+				if cls == "TextButton" or cls == "ImageButton" then
+					local sigs = rawget(c, "_signals")
+					local live = false
+					for _, sg in sigs do if sg:HasHandlers() then live = true end end
+					if live then table.insert(out, '{"id":' .. rawget(c, "_id") .. ',"path":' .. encStr(ancestry(c)) .. "}") end
+				end
+				walk(c)
+			end
+		end
+		walk(PlayerGui)
+		return "[" .. table.concat(out, ",") .. "]"
+	end,
+	fire = function(id, event)
+		local obj = REGISTRY[id]
+		if not obj then return false end
+		local sig = rawget(obj, "_signals")[event]
+		if sig then sig:Fire() end
+		return true
 	end,
 }

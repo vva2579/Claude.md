@@ -155,7 +155,8 @@ Stated by the user (firm, not from grades):
 - Without Roblox Studio open, the user wants an in-game simulation:
   render with `ui/_emulator` (runs the real Luau script, draws it over a game
   scene with the top bar) and ship `preview.png`, `preview-scrolled.png`,
-  `preview-phone.png`. (UI-01 brief)
+  `preview-phone.png` and `preview.gif` (open, hover, press, tab switch and
+  close, played on a virtual clock with a scripted cursor). (UI-01 brief)
 
 Starting assumptions (unconfirmed, revise from feedback):
 - Scale-based sizing with `UIAspectRatioConstraint` so layouts hold on phone
