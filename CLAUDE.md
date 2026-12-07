@@ -15,10 +15,32 @@ generic best practice conflict, follow the rule.
   acknowledge feedback.
 - Every rule must be concrete and testable ("blade length 3.5–4.5 studs",
   "max 2 accent colors"), never vague ("make it look better").
-- Tag each rule with its evidence: `(A#, grade)` = assignment ID and the grade
-  that produced it. Example: `(3D-01, 9/10)`.
+- Tag each rule with its evidence: assignment ID, result number, and the
+  grade that produced it, as `(ID rN, L#/F#)`. Example: `(3D-01 r2, L9/F6)`.
 - Rules marked `[tentative]` come from one data point. Promote to firm after a
   second consistent grade; delete if contradicted.
+
+## Grading system
+
+Every result gets **two separate grades**, each 1 to 10:
+
+- **Looks (L):** visual quality: shape, proportion, color, materials,
+  layout, VFX appearance, polish.
+- **Functionality (F):** how it works in motion, **mostly the animations**:
+  timing, smoothness, weight, anticipation and follow-through, tweens,
+  transitions, plus whether the mechanic works as intended.
+
+Consequences for every skill:
+- Every result must have animation to grade, not just a static object.
+  3D models ship with fitting animations (e.g. weapon idle, equip, swing;
+  props that open, spin, bob). Abilities ship with character animations and
+  animated VFX. UI ships with open/close, hover, press and value-change
+  tweens. Games ship with all of these in context.
+- Previews must show motion: provide an animated preview (GIF or short
+  video) for every result, alongside any still image.
+- Learn from the two grades separately. A high L with a low F means the look
+  is right and the motion is wrong: keep the look, fix the animation. Write
+  Looks rules and Functionality rules as separate lists in each skill section.
 
 ## Training sessions
 
@@ -36,23 +58,28 @@ result (`result-1/`, `result-2/`, ...) so each can be graded separately.
 
 ## Feedback loop (after every graded assignment)
 
-1. Record the raw grades and the user's words verbatim in
-   `feedback/<skill>.md` under the assignment ID.
-2. Compare high-graded vs low-graded results from the same assignment: list
-   what concretely differs (shape, proportion, color, timing, layout, code).
+1. Record both grades (Looks and Functionality) for each result and the
+   user's words verbatim in `feedback/<skill>.md` under the assignment ID.
+2. Compare high-graded vs low-graded results from the same assignment,
+   separately for Looks and for Functionality: list what concretely differs
+   (shape, proportion, color, layout for Looks; animation timing, easing,
+   weight, transitions, behavior for Functionality).
 3. Turn each difference into a concrete rule in the skill section below, or
    refine an existing rule. Cite the evidence tag.
-4. Add disliked choices to Common Mistakes; add results graded 8+ to
-   Successful Patterns with a path to the files.
+4. Add disliked choices to Common Mistakes; add results with Looks or
+   Functionality of 8+ to Successful Patterns with a path to the files,
+   noting which grade earned it.
 5. Update the grade history table.
 6. Commit and push (`git pull --rebase` first: other sessions edit this file
    too; only touch your own skill section plus the shared sections).
 
 ## Grade history
 
-| Assignment | Task | Grades | Avg | Top lesson |
-|---|---|---|---|---|
-| — | — | — | — | — |
+Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
+
+| Assignment | Task | Grades (L/F per result) | Avg L | Avg F | Top lesson |
+|---|---|---|---|---|---|
+| — | — | — | — | — | — |
 
 ---
 
@@ -80,12 +107,13 @@ Defaults until the user's feedback says otherwise:
 Results are produced without Roblox Studio, so each result ships as:
 - **3D models:** a Luau build script (paste in Studio's Command Bar or run as
   a plugin) that builds the model from Parts / WedgeParts / CSG into
-  `Workspace`, plus a preview render (`preview.png`) for grading.
+  `Workspace`, its animations (scripted or KeyframeSequence), plus
+  `preview.png` and an animated `preview.gif` for grading.
 - **Abilities:** ready-to-drop scripts (server, client, shared config) with a
   short setup note, plus a written breakdown of the timeline (windup, active,
-  recovery, VFX, SFX, camera) and a preview where possible.
-- **UI:** a Luau script that builds the `ScreenGui`, plus a preview image of
-  the layout for grading.
+  recovery, VFX, SFX, camera) and an animated preview.
+- **UI:** a Luau script that builds the `ScreenGui` with all its tweens,
+  plus a still preview and an animated preview of its transitions.
 - **Building (games):** a Rojo-compatible project (`default.project.json` +
   `src/` mapped to services) so the whole game syncs into Studio, plus a
   design doc (`DESIGN.md`: core loop, progression, systems list) and
