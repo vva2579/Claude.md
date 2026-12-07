@@ -142,6 +142,21 @@ Starting assumptions (unconfirmed, revise from feedback):
 
 _No graded data yet. Rules will be added from UI-01 onward._
 
+Stated by the user (firm, not from grades):
+- Store UIs must look appealing and colorful, with the color in the right
+  places, and must not feel overwhelming. (UI-01 brief)
+- A "store" means a gamepass / developer-product shop in a scrollable
+  container, like the user's references: tab row, currency + red close X,
+  section-header pills, value-tier cards ("Good / Great / Most Value"
+  ribbons), wide gamepass cards, green Robux price buttons. (UI-01 brief)
+- Design in Figma: every result also goes into the UI Figma file as
+  editable layers (team "Super City";
+  https://www.figma.com/design/Dioq4Y4JMX9otiViIxswAR). (UI-01 brief)
+- Without Roblox Studio open, the user wants an in-game simulation:
+  render with `ui/_emulator` (runs the real Luau script, draws it over a game
+  scene with the top bar) and ship `preview.png`, `preview-scrolled.png`,
+  `preview-phone.png`. (UI-01 brief)
+
 Starting assumptions (unconfirmed, revise from feedback):
 - Scale-based sizing with `UIAspectRatioConstraint` so layouts hold on phone
   and PC; respect the top-bar inset.

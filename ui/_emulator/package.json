@@ -1,0 +1,17 @@
+{
+  "name": "rbx-ui-emulator",
+  "private": true,
+  "type": "module",
+  "description": "Runs Roblox ScreenGui build scripts outside Studio and renders them over a low-poly game scene.",
+  "dependencies": {
+    "@fontsource/bangers": "^5.0.0",
+    "@fontsource/denk-one": "^5.0.0",
+    "@fontsource/fredoka": "^5.0.0",
+    "@fontsource/luckiest-guy": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/nunito": "^5.0.0",
+    "@fontsource/oswald": "^5.0.0",
+    "@fontsource/titillium-web": "^5.0.0",
+    "luau-web": "^1.5.1"
+  }
+}
