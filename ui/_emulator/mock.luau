@@ -753,6 +753,13 @@ return {
 		walk(PlayerGui)
 		return "[" .. table.concat(out, ",") .. "]"
 	end,
+	-- set a ScrollingFrame's CanvasPosition.Y (live viewer wheel / drag)
+	scroll = function(id, y)
+		local obj = REGISTRY[id]
+		if not obj then return false end
+		obj.CanvasPosition = Vector2Lib.new(0, math.max(0, y))
+		return true
+	end,
 	fire = function(id, event)
 		local obj = REGISTRY[id]
 		if not obj then return false end

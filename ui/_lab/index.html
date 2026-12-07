@@ -1,0 +1,404 @@
+<title>Store Playtest Bench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, a playtest bench for grading game UI
+   IDEA a QA station: the live game screen on a bench, a scorecard clipped beside it
+   PICTURE the running Roblox store itself, live and clickable, drawn over the low-poly world
+   COLOUR graphite bench, near-white ink, buy-button green for saving, one amber for "not graded"
+   TYPE Fredoka (the stores' own lettering) for headings + system sans for text
+   LAYOUT laptop: result strip on top, game screen left (fills), scorecard right 340px; phone: strip, screen, scorecard stacked */
+:root{color-scheme:dark;--bg:#14161c;--panel:#1d2029;--line:#2c3040;--ink:#f2f3f7;--mute:#9aa1b5;--go:#62de42;--go-ink:#123a0c;--warn:#ffb020;--sel:#33d6c4}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-x:clip}
+.wrap{padding-block:20px 40px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));max-width:1640px;margin:0 auto}
+h1{font:600 clamp(28px,3.4vw,40px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.head p{margin:0;color:var(--mute)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.res{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);text-align:left;cursor:pointer;font:inherit;display:grid;gap:2px}
+.res:hover{border-color:#47506a}
+.res[aria-current=true]{border-color:var(--sel);background:#1b2a30}
+.res b{font:600 17px/1.2 Fredoka,system-ui,sans-serif}
+.res small{color:var(--mute);font-size:13px}
+.badge{font-size:13px;font-weight:600;color:var(--warn)}
+.badge.done{color:var(--go)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.screen{background:#0b0c10;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border-bottom:2px solid var(--line);background:var(--panel)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.btn{font:600 14px/1 system-ui,sans-serif;color:var(--ink);background:transparent;border:0;padding:9px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--sel);color:#06221f}
+.btn{border:2px solid var(--line);border-radius:8px}
+.btn:hover,.seg button:hover{background:#2a2f3d}
+.seg button[aria-pressed=true]:hover{background:var(--sel)}
+.status{margin-left:auto;color:var(--mute);font-size:13px}
+.viewport{position:relative;overflow:hidden;touch-action:none;background:#0b0c10;display:flex;justify-content:center}
+.stagebox{position:relative}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;cursor:default}
+.stage .rbx{box-sizing:border-box}
+.stage svg{display:block}
+.hint{padding:8px 12px;color:var(--mute);font-size:13px;border-top:2px solid var(--line)}
+.loading[hidden]{display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font:600 18px Fredoka,system-ui,sans-serif;background:rgba(11,12,16,.75);z-index:5}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:14px}
+.card h2{font:600 24px/1.1 Fredoka,system-ui,sans-serif;margin:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.scale label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+.scale label span{color:var(--mute);font-weight:400;font-size:13px}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.nums button{font:600 15px/1 Fredoka,system-ui,sans-serif;min-height:40px;border-radius:7px;border:2px solid var(--line);background:#252a36;color:var(--ink);cursor:pointer;padding:0}
+.nums button:hover{border-color:#5a6380}
+.nums button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#06221f}
+textarea{width:100%;min-height:110px;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:#12141a;border:2px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.save{font:600 18px/1 Fredoka,system-ui,sans-serif;background:var(--go);color:var(--go-ink);border:3px solid #143414;border-radius:9px;min-height:48px;cursor:pointer}
+.save:disabled{opacity:.5;cursor:not-allowed}
+.saved{font-size:13px;color:var(--mute);min-height:18px}
+.allg{width:100%;border-collapse:collapse;font-size:14px}
+.allg td,.allg th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
+.allg th{color:var(--mute);font-weight:500}
+.allg td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.res{padding:8px}.res small{display:none}.res b{font-size:14px}.status{display:none}}
+</style>
+
+<div class="wrap">
+  <div class="head">
+    <h1>Store playtest: UI-01</h1>
+    <p>Five low-poly store UIs, running live. Play with each one, then grade Looks and Functionality.</p>
+  </div>
+  <nav class="strip" id="strip" aria-label="Results"></nav>
+  <div class="main">
+    <section class="screen" aria-label="Game screen">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Device">
+          <button id="dev-pc" aria-pressed="true">PC 1920×1080</button>
+          <button id="dev-phone" aria-pressed="false">Phone 844×390</button>
+        </div>
+        <button class="btn" id="restart">Reopen store</button>
+        <span class="status" id="status">Starting…</span>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="stagebox" id="stagebox"><div class="stage" id="stage"></div></div>
+        <div class="loading" id="loading">Loading the Luau runtime…</div>
+      </div>
+      <div class="hint">Hover and click buttons, use the tabs, scroll the list with the wheel or by dragging. The close button really closes it; press "Reopen store" to watch the open animation again.</div>
+    </section>
+    <aside class="card" aria-label="Scorecard">
+      <h2 id="g-title">Result 1</h2>
+      <dl class="facts" id="g-facts"></dl>
+      <div class="scale">
+        <label>Looks <span>shape, color, layout, polish</span></label>
+        <div class="nums" id="looks"></div>
+      </div>
+      <div class="scale">
+        <label>Functionality <span>animations, feel, behavior</span></label>
+        <div class="nums" id="func"></div>
+      </div>
+      <div>
+        <label for="comment" style="font-weight:600;display:block;margin-bottom:6px">Comments</label>
+        <textarea id="comment" placeholder="What you liked, what you didn't, what to change"></textarea>
+      </div>
+      <button class="save" id="save">Save grade</button>
+      <div class="saved" id="saved"></div>
+      <table class="allg"><thead><tr><th>Result</th><th>Looks</th><th>Func.</th></tr></thead><tbody id="allg"></tbody></table>
+    </aside>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+<script type="module">
+import { sceneSVG, topbarHTML } from './scene.js'
+
+const RESULTS = [
+  { n: 1, name: 'Frost Crystal', layout: 'No panel; tabs, featured banner, side deals, gamepass cards, gem tiers', color: 'High: every card its own color' },
+  { n: 2, name: 'Meadow Modal', layout: 'Framed modal, violet header, one scrolling column', color: 'High on cards, neutral panel' },
+  { n: 3, name: 'Ember Forge', layout: 'Warm modal, tabs on the left, gamepasses as list rows', color: 'Medium: accents on icons and stripes' },
+  { n: 4, name: 'Candy Pastel', layout: 'Light cream modal, pastel card grid', color: 'High but soft' },
+  { n: 5, name: 'Midnight', layout: 'No panel, featured carousel, dark cards', color: 'Low: icons, stripes, buttons only' },
+]
+const DEVICES = { pc: [1920, 1080], phone: [844, 390] }
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+let current = 1, device = 'pc', sim = null, simToken = 0
+let guis = [], index = new Map()
+const grades = {} // n -> {looks, functionality, comment, savedAt}
+let draft = { looks: null, functionality: null }
+
+// ------------------------------------------------------------ result strip
+function drawStrip() {
+  $('strip').innerHTML = RESULTS.map((r) => {
+    const g = grades[r.n]
+    const badge = g && g.looks ? `<span class="badge done">L${g.looks} / F${g.functionality ?? '–'}</span>` : '<span class="badge">Not graded</span>'
+    return `<button class="res" data-n="${r.n}" aria-current="${r.n === current}"><b>${r.n}. ${esc(r.name)}</b><small>${esc(r.color)}</small>${badge}</button>`
+  }).join('')
+  $('allg').innerHTML = RESULTS.map((r) => {
+    const g = grades[r.n] || {}
+    return `<tr><td>${r.n}. ${esc(r.name)}</td><td class="n">${g.looks ?? '–'}</td><td class="n">${g.functionality ?? '–'}</td></tr>`
+  }).join('')
+}
+$('strip').addEventListener('click', (e) => {
+  const b = e.target.closest('.res')
+  if (b) location.hash = 'r' + b.dataset.n
+})
+
+// ------------------------------------------------------------ scorecard
+function numRow(el, key) {
+  el.innerHTML = Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button')
+    if (!b) return
+    draft[key] = +b.dataset.v
+    paintNums()
+  })
+}
+function paintNums() {
+  for (const [el, key] of [[$('looks'), 'looks'], [$('func'), 'functionality']]) {
+    el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === draft[key])))
+  }
+  $('save').disabled = !(draft.looks && draft.functionality)
+}
+numRow($('looks'), 'looks')
+numRow($('func'), 'functionality')
+function loadCard() {
+  const r = RESULTS[current - 1]
+  $('g-title').textContent = `${r.n}. ${r.name}`
+  $('g-facts').innerHTML = `<dt>Layout</dt><dd>${esc(r.layout)}</dd><dt>Color</dt><dd>${esc(r.color)}</dd>`
+  const g = grades[r.n] || {}
+  draft = { looks: g.looks ?? null, functionality: g.functionality ?? null }
+  $('comment').value = g.comment || ''
+  $('saved').textContent = g.savedAt ? `Saved ${g.savedAt}` : ''
+  paintNums()
+}
+
+// ------------------------------------------------------------ grades storage (db)
+let db = null, me = null
+const stamp = () => { const d = new Date(); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}` }
+$('save').addEventListener('click', async () => {
+  const r = RESULTS[current - 1]
+  const rec = { assignment: 'UI-01', result: r.n, name: r.name, looks: draft.looks, functionality: draft.functionality, comment: $('comment').value.trim(), savedAt: stamp() }
+  grades[r.n] = rec
+  drawStrip()
+  if (!db) { $('saved').textContent = 'Could not reach storage; tell Claude these grades in chat.'; return }
+  $('save').disabled = true
+  $('saved').textContent = 'Saving…'
+  try {
+    await db.doc(`grades/UI-01-r${r.n}`).set(me ? { ...rec, by: me } : rec)
+    $('saved').textContent = `Saved ${rec.savedAt}. Claude can read it now.`
+  } catch (e) {
+    $('saved').textContent = `Not saved (${e && e.code ? e.code : 'error'}). Tell Claude these grades in chat.`
+  }
+  paintNums()
+})
+;(async () => {
+  try {
+    const user = await window.claude?.use?.('user')
+    me = user ? await user.id() : null
+  } catch {}
+  db = await window.claude?.use?.('db')
+  if (!db) return
+  db.collection('grades').onSnapshot((snap) => {
+    for (const d of snap.docs) {
+      const v = d.data() || {}
+      if (v.assignment === 'UI-01' && v.result) grades[v.result] = v
+    }
+    drawStrip()
+    loadCard()
+  }, () => {})
+})()
+
+// ------------------------------------------------------------ Luau simulation
+let LuauState = null, MOCK_SRC = null
+const scriptSrc = {}
+async function boot() {
+  const [mod, mock] = await Promise.all([import('./luau/index.js'), fetch('mock.txt').then((r) => r.text())])
+  LuauState = mod.LuauState
+  MOCK_SRC = mock
+  await document.fonts.ready
+  await Promise.all(['Fredoka', 'Luckiest Guy', 'Montserrat'].flatMap((f) => [400, 700, 900].map((w) => document.fonts.load(`${w} 20px '${f}'`).catch(() => {}))))
+  window.clearRobloxMeasureCache?.()
+}
+async function createSim(src, vw, vh) {
+  const state = await LuauState.createAsync()
+  state.env.set('MOCK_CHUNK', state.loadstring(MOCK_SRC, 'mock', true), true)
+  state.env.set('USER_CHUNK', state.loadstring(src, 'StoreUI', true), true)
+  state.env.set('VW', vw, true)
+  state.env.set('VH', vh, true)
+  await state.loadstring(`MOCK = MOCK_CHUNK(VW, VH)
+    setfenv(USER_CHUNK, setmetatable(MOCK.env, { __index = getfenv(0) }))
+    MOCK.run(USER_CHUNK) return true`, 'boot', true)()
+  const fn = (code) => state.loadstring(code, 'op', true)
+  const stepF = fn('MOCK.step(...) return true'), diffF = fn('return MOCK.diff()'), fullF = fn('return MOCK.finish()')
+  const fireF = fn('local id, ev = ... return MOCK.fire(id, ev)'), scrollF = fn('local id, y = ... return MOCK.scroll(id, y)')
+  return {
+    step: (dt) => stepF(dt),
+    diff: async () => JSON.parse((await diffF())[0]),
+    full: async () => JSON.parse((await fullF())[0]),
+    fire: (id, ev) => fireF(id, ev),
+    scroll: (id, y) => scrollF(id, y),
+    destroy: () => { try { state.destroy() } catch {} },
+  }
+}
+function indexTree() { index = new Map(); const walk = (n) => { index.set(n.id, n); n.children.forEach(walk) }; guis.forEach(walk) }
+
+// ------------------------------------------------------------ stage
+const stage = $('stage')
+let stageScale = 1
+function layoutStage() {
+  const [vw, vh] = DEVICES[device]
+  const avail = $('viewport').clientWidth
+  const maxH = Math.max(260, window.innerHeight - 220)
+  stageScale = Math.min(avail / vw, maxH / vh)
+  stage.style.width = vw + 'px'; stage.style.height = vh + 'px'
+  stage.style.transform = `scale(${stageScale})`
+  $('stagebox').style.width = vw * stageScale + 'px'
+  $('stagebox').style.height = vh * stageScale + 'px'
+}
+function buildStage() {
+  const [vw, vh] = DEVICES[device]
+  stage.innerHTML = `${sceneSVG(vw, vh)}<div id="gui" style="position:absolute;inset:0"></div><div style="position:absolute;inset:0;pointer-events:none">${topbarHTML()}</div>`
+  layoutStage()
+}
+let dirty = true
+function render() {
+  const [vw, vh] = DEVICES[device]
+  window.__scrollFrac = 0
+  window.renderRobloxGui(guis, $('gui'), vw, vh)
+  dirty = false
+}
+new ResizeObserver(() => layoutStage()).observe($('viewport'))
+
+async function start() {
+  const token = ++simToken
+  $('loading').hidden = false
+  $('loading').textContent = 'Starting the store script…'
+  if (sim) { sim.destroy(); sim = null }
+  hoverId = null; downId = null
+  try {
+    if (!LuauState) await boot()
+    const n = current
+    scriptSrc[n] ??= await fetch(`scripts/r${n}.txt`).then((r) => r.text())
+    const [vw, vh] = DEVICES[device]
+    const s = await createSim(scriptSrc[n], vw, vh)
+    if (token !== simToken) { s.destroy(); return }
+    sim = s
+    buildStage()
+    guis = await sim.full(); indexTree(); render()
+    $('loading').hidden = true
+    $('status').textContent = `Live: result ${n} running its real Luau script`
+    loop(token)
+  } catch (e) {
+    $('loading').textContent = 'The live runtime could not start here. Showing the still preview.'
+    stage.innerHTML = `<img src="previews/r${current}.png" alt="Preview of result ${current}" style="width:1920px;height:1080px">`
+    device = 'pc'; layoutStage()
+  }
+}
+let last = 0, busy = false
+function loop(token) {
+  const tick = async (t) => {
+    if (token !== simToken) return
+    if (!busy && sim) {
+      busy = true
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60
+      last = t
+      try {
+        await sim.step(dt)
+        const d = await sim.diff()
+        if (d.full) { guis = d.full; indexTree(); dirty = true } else {
+          for (const [id, props] of Object.entries(d.d)) { const node = index.get(+id); if (node) { Object.assign(node.props, props); dirty = true } }
+        }
+        if (dirty) render()
+      } catch (e) { $('status').textContent = 'Script stopped: ' + (e && e.message ? e.message : e) }
+      busy = false
+    }
+    requestAnimationFrame(tick)
+  }
+  last = 0
+  requestAnimationFrame(tick)
+}
+
+// ------------------------------------------------------------ input -> Roblox signals
+let hoverId = null, downId = null, drag = null
+const fire = (id, ev) => { if (sim && id != null) sim.fire(id, ev) }
+function buttonAt(x, y) {
+  const el = document.elementFromPoint(x, y)
+  if (!el || !stage.contains(el)) return null
+  const b = el.closest('.rbx.TextButton, .rbx.ImageButton')
+  return b ? +b.dataset.id : null
+}
+function scrollerAt(x, y) {
+  const el = document.elementFromPoint(x, y)
+  const s = el && stage.contains(el) ? el.closest('.rbx.ScrollingFrame') : null
+  if (!s) return null
+  const inner = s.querySelector(':scope > div[style*="overflow"] > div')
+  const max = inner ? Math.max(0, parseFloat(inner.style.height) - (s.clientHeight || parseFloat(s.style.height))) : 0
+  return { id: +s.dataset.id, max }
+}
+function setHover(id) {
+  if (id === hoverId) return
+  if (hoverId != null) fire(hoverId, 'MouseLeave')
+  hoverId = id
+  if (id != null) fire(id, 'MouseEnter')
+  stage.style.cursor = id != null ? 'pointer' : 'default'
+}
+const vp = $('viewport')
+vp.addEventListener('pointermove', (e) => {
+  if (drag) {
+    const node = index.get(drag.id)
+    const y = Math.min(drag.max, Math.max(0, drag.startY - (e.clientY - drag.y0) / stageScale))
+    if (Math.abs(e.clientY - drag.y0) > 6) drag.moved = true
+    if (node && sim) sim.scroll(drag.id, y)
+    return
+  }
+  setHover(buttonAt(e.clientX, e.clientY))
+})
+vp.addEventListener('pointerleave', () => { setHover(null); drag = null })
+vp.addEventListener('pointerdown', (e) => {
+  const id = buttonAt(e.clientX, e.clientY)
+  if (e.pointerType !== 'mouse') setHover(id)
+  if (id != null) { downId = id; fire(id, 'MouseButton1Down') }
+  const sc = scrollerAt(e.clientX, e.clientY)
+  if (sc) { const node = index.get(sc.id); drag = { id: sc.id, max: sc.max, y0: e.clientY, startY: node?.props.CanvasPosition?.Y || 0, moved: false } }
+})
+vp.addEventListener('pointerup', (e) => {
+  const moved = drag && drag.moved
+  drag = null
+  const id = buttonAt(e.clientX, e.clientY)
+  if (downId != null) {
+    fire(downId, 'MouseButton1Up')
+    if (id === downId && !moved) { fire(id, 'MouseButton1Click'); fire(id, 'Activated') }
+  }
+  downId = null
+  if (e.pointerType !== 'mouse') setHover(null)
+})
+vp.addEventListener('wheel', (e) => {
+  const sc = scrollerAt(e.clientX, e.clientY)
+  if (!sc || !sim) return
+  e.preventDefault()
+  const node = index.get(sc.id)
+  const y = Math.min(sc.max, Math.max(0, (node?.props.CanvasPosition?.Y || 0) + e.deltaY * 0.9))
+  sim.scroll(sc.id, y)
+}, { passive: false })
+
+// ------------------------------------------------------------ controls + routing
+function setDevice(d) {
+  device = d
+  $('dev-pc').setAttribute('aria-pressed', String(d === 'pc'))
+  $('dev-phone').setAttribute('aria-pressed', String(d === 'phone'))
+  start()
+}
+$('dev-pc').addEventListener('click', () => setDevice('pc'))
+$('dev-phone').addEventListener('click', () => setDevice('phone'))
+$('restart').addEventListener('click', () => start())
+function route() {
+  const m = /^#r([1-5])$/.exec(location.hash)
+  current = m ? +m[1] : 1
+  drawStrip(); loadCard(); start()
+}
+window.addEventListener('hashchange', route)
+route()
+</script>

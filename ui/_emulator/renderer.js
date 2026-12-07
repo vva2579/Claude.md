@@ -96,7 +96,18 @@
     if (p.RichText) el.innerHTML = richHTML(p.Text)
     else el.textContent = p.Text
   }
+  const MEASURE_CACHE = new Map()
   function measure(p, size, wrapWidth) {
+    const f = fontOf(p)
+    const key = [f.family, f.weight, size, wrapWidth, p.RichText ? 1 : 0, p.LineHeight || 1, p.Text].join('|')
+    const hit = MEASURE_CACHE.get(key)
+    if (hit) return hit
+    const res = measureRaw(p, size, wrapWidth)
+    if (MEASURE_CACHE.size > 20000) MEASURE_CACHE.clear()
+    MEASURE_CACHE.set(key, res)
+    return res
+  }
+  function measureRaw(p, size, wrapWidth) {
     setFont(measurer, p, size)
     measurer.style.whiteSpace = wrapWidth != null ? 'pre-wrap' : 'pre'
     measurer.style.width = wrapWidth != null ? wrapWidth + 'px' : 'auto'
@@ -423,6 +434,7 @@
     return { el: outer, w: w, h: h, node, fig }
   }
 
+  window.clearRobloxMeasureCache = () => MEASURE_CACHE.clear()
   window.renderRobloxGui = function (guis, root, vw, vh) {
     root.innerHTML = ''
     window.__fig = []
