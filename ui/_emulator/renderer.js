@@ -361,11 +361,21 @@
         span.style.textShadow = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([x, y]) => `${x}px ${y}px 0 ${sc}`).join(',')
       }
       if (grad && bgT >= 1) {
-        span.style.background = gradientCSS(p.TextColor3, p.TextTransparency, grad)
-        span.style.webkitBackgroundClip = 'text'
+        // gradient fill drawn on top of the outlined text (Roblox strokes outside the fill)
+        const fill = span.cloneNode(true)
+        fill.style.webkitTextStroke = ''
+        fill.style.textShadow = ''
+        fill.style.background = gradientCSS(p.TextColor3, p.TextTransparency, grad)
+        fill.style.webkitBackgroundClip = 'text'
+        fill.style.backgroundClip = 'text'
+        fill.style.color = 'transparent'
         span.style.color = 'transparent'
-      }
-      t.appendChild(span)
+        const stack = document.createElement('div')
+        stack.style.cssText = 'display:grid'
+        span.style.gridArea = '1/1'; fill.style.gridArea = '1/1'
+        stack.appendChild(span); stack.appendChild(fill)
+        t.appendChild(stack)
+      } else t.appendChild(span)
       outer.appendChild(t)
       const f = fontOf(p)
       textRec = {

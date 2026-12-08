@@ -14,7 +14,7 @@
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-x:clip}
 .wrap{padding-block:20px 40px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px));max-width:1640px;margin:0 auto}
 h1{font:600 clamp(28px,3.4vw,40px)/1.05 Fredoka,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:16px}
 .head p{margin:0;color:var(--mute)}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .res{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);text-align:left;cursor:pointer;font:inherit;display:grid;gap:2px}
@@ -30,6 +30,7 @@ h1{font:600 clamp(28px,3.4vw,40px)/1.05 Fredoka,system-ui,sans-serif;letter-spac
 .seg{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button,.btn{font:600 14px/1 system-ui,sans-serif;color:var(--ink);background:transparent;border:0;padding:9px 12px;cursor:pointer;min-height:36px}
 .seg button[aria-pressed=true]{background:var(--sel);color:#06221f}
+.head p{flex-basis:100%}
 .btn{border:2px solid var(--line);border-radius:8px}
 .btn:hover,.seg button:hover{background:#2a2f3d}
 .seg button[aria-pressed=true]:hover{background:var(--sel)}
@@ -67,8 +68,9 @@ textarea{width:100%;min-height:110px;font:16px/1.4 system-ui,sans-serif;color:va
 
 <div class="wrap">
   <div class="head">
-    <h1>Store playtest: UI-01</h1>
-    <p>Five low-poly store UIs, running live. Play with each one, then grade Looks and Functionality.</p>
+    <h1>Store playtest</h1>
+    <div class="seg" role="group" aria-label="Assignment" id="asgs"></div>
+    <p>Each store runs its real Luau script. Play with it, then grade Looks and Functionality.</p>
   </div>
   <nav class="strip" id="strip" aria-label="Results"></nav>
   <div class="main">
@@ -113,37 +115,56 @@ textarea{width:100%;min-height:110px;font:16px/1.4 system-ui,sans-serif;color:va
 <script type="module">
 import { sceneSVG, topbarHTML } from './scene.js'
 
-const RESULTS = [
+const SETS = {
+  'UI-02': [
+    { n: 1, name: 'Prism Deals', layout: 'No panel; rainbow-framed special deal with countdown, daily deal, colored passes, gem tiers', color: 'High: every card its own color' },
+    { n: 2, name: 'Starlight Vault', layout: 'No panel, night chrome; hero carousel, glowing bundles, 2x2 colored passes', color: 'High on cards, dark chrome' },
+    { n: 3, name: 'Ember Forge II', layout: 'Warm framed modal, left tabs; LIMITED forge bundle, colored pass grid, coin tiers', color: 'High, warm' },
+    { n: 4, name: 'Candy Pastel II', layout: 'Light cream modal; sweet bundle hero, pastel pass grid, coin tiers', color: 'High but soft' },
+    { n: 5, name: 'Arcade Royale', layout: 'Framed modal like your references; royal bundle hero, wide passes, coin tiers', color: 'High on cards, dark panel' },
+  ],
+  'UI-01': [
   { n: 1, name: 'Frost Crystal', layout: 'No panel; tabs, featured banner, side deals, gamepass cards, gem tiers', color: 'High: every card its own color' },
   { n: 2, name: 'Meadow Modal', layout: 'Framed modal, violet header, one scrolling column', color: 'High on cards, neutral panel' },
   { n: 3, name: 'Ember Forge', layout: 'Warm modal, tabs on the left, gamepasses as list rows', color: 'Medium: accents on icons and stripes' },
   { n: 4, name: 'Candy Pastel', layout: 'Light cream modal, pastel card grid', color: 'High but soft' },
   { n: 5, name: 'Midnight', layout: 'No panel, featured carousel, dark cards', color: 'Low: icons, stripes, buttons only' },
-]
+  ],
+}
+let asg = 'UI-02'
+let RESULTS = SETS[asg]
+const key = (n) => `${asg}-r${n}`
 const DEVICES = { pc: [1920, 1080], phone: [844, 390] }
 const $ = (id) => document.getElementById(id)
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
 let current = 1, device = 'pc', sim = null, simToken = 0
+function drawAsgs() {
+  $('asgs').innerHTML = Object.keys(SETS).map((a) => `<button data-a="${a}" aria-pressed="${a === asg}">${a}${a === 'UI-02' ? ' (new)' : ''}</button>`).join('')
+}
+$('asgs').addEventListener('click', (e) => {
+  const b = e.target.closest('button')
+  if (b) location.hash = b.dataset.a + '-r1'
+})
 let guis = [], index = new Map()
-const grades = {} // n -> {looks, functionality, comment, savedAt}
+const grades = {} // "UI-02-r1" -> {looks, functionality, comment, savedAt}
 let draft = { looks: null, functionality: null }
 
 // ------------------------------------------------------------ result strip
 function drawStrip() {
   $('strip').innerHTML = RESULTS.map((r) => {
-    const g = grades[r.n]
+    const g = grades[key(r.n)]
     const badge = g && g.looks ? `<span class="badge done">L${g.looks} / F${g.functionality ?? '–'}</span>` : '<span class="badge">Not graded</span>'
     return `<button class="res" data-n="${r.n}" aria-current="${r.n === current}"><b>${r.n}. ${esc(r.name)}</b><small>${esc(r.color)}</small>${badge}</button>`
   }).join('')
   $('allg').innerHTML = RESULTS.map((r) => {
-    const g = grades[r.n] || {}
+    const g = grades[key(r.n)] || {}
     return `<tr><td>${r.n}. ${esc(r.name)}</td><td class="n">${g.looks ?? '–'}</td><td class="n">${g.functionality ?? '–'}</td></tr>`
   }).join('')
 }
 $('strip').addEventListener('click', (e) => {
   const b = e.target.closest('.res')
-  if (b) location.hash = 'r' + b.dataset.n
+  if (b) location.hash = key(b.dataset.n)
 })
 
 // ------------------------------------------------------------ scorecard
@@ -168,7 +189,7 @@ function loadCard() {
   const r = RESULTS[current - 1]
   $('g-title').textContent = `${r.n}. ${r.name}`
   $('g-facts').innerHTML = `<dt>Layout</dt><dd>${esc(r.layout)}</dd><dt>Color</dt><dd>${esc(r.color)}</dd>`
-  const g = grades[r.n] || {}
+  const g = grades[key(r.n)] || {}
   draft = { looks: g.looks ?? null, functionality: g.functionality ?? null }
   $('comment').value = g.comment || ''
   $('saved').textContent = g.savedAt ? `Saved ${g.savedAt}` : ''
@@ -180,14 +201,14 @@ let db = null, me = null
 const stamp = () => { const d = new Date(); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}` }
 $('save').addEventListener('click', async () => {
   const r = RESULTS[current - 1]
-  const rec = { assignment: 'UI-01', result: r.n, name: r.name, looks: draft.looks, functionality: draft.functionality, comment: $('comment').value.trim(), savedAt: stamp() }
-  grades[r.n] = rec
+  const rec = { assignment: asg, result: r.n, name: r.name, looks: draft.looks, functionality: draft.functionality, comment: $('comment').value.trim(), savedAt: stamp() }
+  grades[key(r.n)] = rec
   drawStrip()
   if (!db) { $('saved').textContent = 'Could not reach storage; tell Claude these grades in chat.'; return }
   $('save').disabled = true
   $('saved').textContent = 'Saving…'
   try {
-    await db.doc(`grades/UI-01-r${r.n}`).set(me ? { ...rec, by: me } : rec)
+    await db.doc(`grades/${key(r.n)}`).set(me ? { ...rec, by: me } : rec)
     $('saved').textContent = `Saved ${rec.savedAt}. Claude can read it now.`
   } catch (e) {
     $('saved').textContent = `Not saved (${e && e.code ? e.code : 'error'}). Tell Claude these grades in chat.`
@@ -204,7 +225,7 @@ $('save').addEventListener('click', async () => {
   db.collection('grades').onSnapshot((snap) => {
     for (const d of snap.docs) {
       const v = d.data() || {}
-      if (v.assignment === 'UI-01' && v.result) grades[v.result] = v
+      if (v.assignment && v.result) grades[`${v.assignment}-r${v.result}`] = v
     }
     drawStrip()
     loadCard()
@@ -281,19 +302,20 @@ async function start() {
   try {
     if (!LuauState) await boot()
     const n = current
-    scriptSrc[n] ??= await fetch(`scripts/r${n}.txt`).then((r) => r.text())
+    const sk = key(n)
+    scriptSrc[sk] ??= await fetch(`scripts/${asg}/r${n}.txt`).then((r) => r.text())
     const [vw, vh] = DEVICES[device]
-    const s = await createSim(scriptSrc[n], vw, vh)
+    const s = await createSim(scriptSrc[sk], vw, vh)
     if (token !== simToken) { s.destroy(); return }
     sim = s
     buildStage()
     guis = await sim.full(); indexTree(); render()
     $('loading').hidden = true
-    $('status').textContent = `Live: result ${n} running its real Luau script`
+    $('status').textContent = `Live: ${asg} result ${n}, real Luau script`
     loop(token)
   } catch (e) {
     $('loading').textContent = 'The live runtime could not start here. Showing the still preview.'
-    stage.innerHTML = `<img src="previews/r${current}.png" alt="Preview of result ${current}" style="width:1920px;height:1080px">`
+    stage.innerHTML = `<img src="previews/${asg}/r${current}.png" alt="Preview of result ${current}" style="width:1920px;height:1080px">`
     device = 'pc'; layoutStage()
   }
 }
@@ -395,9 +417,11 @@ $('dev-pc').addEventListener('click', () => setDevice('pc'))
 $('dev-phone').addEventListener('click', () => setDevice('phone'))
 $('restart').addEventListener('click', () => start())
 function route() {
-  const m = /^#r([1-5])$/.exec(location.hash)
-  current = m ? +m[1] : 1
-  drawStrip(); loadCard(); start()
+  const m = /^#(UI-0[12])-r([1-5])$/.exec(location.hash)
+  asg = m ? m[1] : 'UI-02'
+  RESULTS = SETS[asg]
+  current = m ? +m[2] : 1
+  drawAsgs(); drawStrip(); loadCard(); start()
 }
 window.addEventListener('hashchange', route)
 route()
