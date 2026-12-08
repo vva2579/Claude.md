@@ -4,11 +4,12 @@
 //   returned by earlier calls before running it.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-const [dir, name, x, fill] = process.argv.slice(2)
+const [dir, name, x, fill, pageName] = process.argv.slice(2)
+const BUILDER_ID = process.env.BUILDER_ID || '2:3'
 const fdir = join(dir, '.figma')
-const prefix = "const store = await figma.getNodeByIdAsync('2:3')\nif (!store || store.type !== 'TEXT') return { error: 'builder text node 2:3 missing' }\nconst api = new Function('figma', store.characters + ';return{buildRoot,fillParts}')(figma)\n"
+const prefix = `const store = await figma.getNodeByIdAsync('${BUILDER_ID}')\nif (!store || store.type !== 'TEXT') return { error: 'builder text node missing' }\nconst api = new Function('figma', store.characters + ';return{buildRoot,fillParts}')(figma)\n`
 const D = readFileSync(join(fdir, 'part-0.json'), 'utf8')
-writeFileSync(join(fdir, 'call-0.js'), prefix + `const D = ${D}\nD[1] = ${JSON.stringify(name)}\n${fill ? `D[7] = ${JSON.stringify(fill)}\n` : ''}const r = await api.buildRoot(D)\nconst root = await figma.getNodeByIdAsync(r.rootId)\nroot.x = ${Number(x)}; root.y = 0\nreturn r\n`)
+writeFileSync(join(fdir, 'call-0.js'), prefix + `const D = ${D}\nD[1] = ${JSON.stringify(name)}\n${fill ? `D[7] = ${JSON.stringify(fill)}\n` : ''}const r = await api.buildRoot(D, ${JSON.stringify(pageName || '')})\nconst root = await figma.getNodeByIdAsync(r.rootId)\nroot.x = ${Number(x)}; root.y = 0\nreturn r\n`)
 const parts = readdirSync(fdir).filter((f) => /^part-[1-9]\d*\.json$/.test(f)).sort()
 parts.forEach((f, i) => {
   const P = readFileSync(join(fdir, f), 'utf8')

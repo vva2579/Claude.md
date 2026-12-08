@@ -144,8 +144,12 @@ function rays(parent, x, y, params) {
   }
   return g
 }
-async function buildRoot(D) {
-  const page = figma.currentPage
+async function buildRoot(D, pageName) {
+  let page = figma.currentPage
+  if (pageName) {
+    page = figma.root.children.find((pg) => pg.name === pageName) || (() => { const pg = figma.createPage(); pg.name = pageName; return pg })()
+    await figma.setCurrentPageAsync(page)
+  }
   let maxX = 0
   for (const c of page.children) maxX = Math.max(maxX, c.x + c.width)
   const root = await build(D, page)
@@ -157,10 +161,10 @@ async function fillParts(P, ids) {
   IDS = ids
   const done = []
   for (const p of P) {
-    const target = await figma.getNodeByIdAsync(IDS[p.id])
+    const target = await figma.getNodeByIdAsync(IDS[p.id] || MAP[p.id])
     if (!target || target.type !== 'FRAME') { done.push({ id: p.id, missing: true }); continue }
     for (const k of p.kids) await build(k, target)
     done.push({ id: p.id, ok: true })
   }
-  return { done, count: COUNT }
+  return { done, count: COUNT, map: MAP }
 }

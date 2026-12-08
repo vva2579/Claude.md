@@ -331,7 +331,10 @@ function loop(token) {
         await sim.step(dt)
         const d = await sim.diff()
         if (d.full) { guis = d.full; indexTree(); dirty = true } else {
-          for (const [id, props] of Object.entries(d.d)) { const node = index.get(+id); if (node) { Object.assign(node.props, props); dirty = true } }
+          const changes = {}
+          for (const [id, props] of Object.entries(d.d)) { const node = index.get(+id); if (node) { Object.assign(node.props, props); changes[id] = Object.keys(props) } }
+          // patch animated properties in place; re-layout only when needed
+          if (!dirty && Object.keys(changes).length && !window.patchRobloxGui(changes)) dirty = true
         }
         if (dirty) render()
       } catch (e) { $('status').textContent = 'Script stopped: ' + (e && e.message ? e.message : e) }

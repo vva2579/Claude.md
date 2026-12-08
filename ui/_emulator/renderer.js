@@ -200,6 +200,74 @@
     }).map((x) => x.k)
   }
 
+  const REG = new Map(), COMP = new Map()
+  function applyTransform(outer, node) {
+    const p = node.props
+    const c = comps(node)
+    const rot = p.Rotation || 0
+    const scale = c.UIScale ? c.UIScale.Scale : 1
+    const tf = []
+    if (rot) tf.push(`rotate(${rot}deg)`)
+    if (scale !== 1) tf.push(`scale(${scale})`)
+    outer.style.transform = tf.join(' ')
+    outer.style.transformOrigin = scale !== 1 && !rot ? `${p.AnchorPoint.X * 100}% ${p.AnchorPoint.Y * 100}%` : 'center'
+  }
+  function paintBg(rec) {
+    const p = rec.node.props, c = comps(rec.node)
+    const bgT = p.BackgroundTransparency ?? 0
+    if (bgT >= 1 || !p.BackgroundColor3) { rec.bg.style.background = 'none'; return }
+    rec.bg.style.background = c.UIGradient ? gradientCSS(p.BackgroundColor3, bgT, c.UIGradient) : c3(p.BackgroundColor3, 1 - bgT)
+  }
+  function paintText(rec) {
+    const p = rec.node.props, c = comps(rec.node)
+    if (!rec.spans || !rec.spans.length) return
+    if (rec.textGrad) {
+      rec.spans[rec.spans.length - 1].style.backgroundImage = gradientCSS(p.TextColor3, p.TextTransparency, c.UIGradient)
+    } else rec.spans[0].style.color = c3(p.TextColor3, 1 - p.TextTransparency)
+  }
+  // Apply property changes without re-layout. changes: { id: [propNames] }.
+  // Returns false when something needs a full render.
+  window.patchRobloxGui = function (changes) {
+    for (const [idStr, keys] of Object.entries(changes)) {
+      const id = +idStr
+      let rec = REG.get(id)
+      if (!rec) {
+        const owner = COMP.get(id)
+        if (owner === undefined) continue // not on screen (invisible subtree)
+        rec = REG.get(owner)
+        if (!rec) continue
+        const comp = rec.node.children.find((ch) => ch.id === id)
+        if (!comp) return false
+        if (comp.class === 'UIScale') { applyTransform(rec.outer, rec.node); continue }
+        if (comp.class === 'UIGradient') { if (rec.textGrad) paintText(rec); else paintBg(rec); continue }
+        return false
+      }
+      const p = rec.node.props
+      for (const k of keys) {
+        if (k === 'BackgroundColor3' || k === 'BackgroundTransparency') { if (!rec.textGrad || k === 'BackgroundColor3') paintBg(rec) }
+        else if (k === 'Rotation') applyTransform(rec.outer, rec.node)
+        else if (k === 'Position' || k === 'AnchorPoint') {
+          if (rec.layout) return false
+          rec.outer.style.left = p.Position.xs * rec.cw + p.Position.xo - p.AnchorPoint.X * rec.w + 'px'
+          rec.outer.style.top = p.Position.ys * rec.ch + p.Position.yo - p.AnchorPoint.Y * rec.h + 'px'
+          if (k === 'AnchorPoint') applyTransform(rec.outer, rec.node)
+        } else if (k === 'Text') {
+          if (p.TextScaled || (en(p.AutomaticSize) || 'None') !== 'None' || p.RichText) return false
+          for (const sp of rec.spans || []) sp.textContent = p.Text
+        } else if (k === 'TextColor3' || k === 'TextTransparency') paintText(rec)
+        else if (k === 'CanvasPosition') {
+          if (!rec.inner) return false
+          const y = Math.min(rec.maxScroll, Math.max(0, (p.CanvasPosition && p.CanvasPosition.Y) || 0))
+          rec.inner.style.top = rec.padTop - y + 'px'
+          if (rec.sb && rec.maxScroll > 0) rec.sb.style.top = (rec.h - rec.sbH) * (y / rec.maxScroll) + 'px'
+        } else if (k === 'GroupTransparency') rec.outer.style.opacity = 1 - (p.GroupTransparency || 0)
+        else if (k === 'ZIndex') rec.outer.style.zIndex = p.ZIndex
+        else return false
+      }
+    }
+    return true
+  }
+
   function render(node, pw, ph, rotatedAncestor) {
     const p = node.props
     const c = comps(node)
@@ -389,7 +457,7 @@
     const kidsBox = document.createElement('div')
     kidsBox.style.cssText = `position:absolute;left:${pd.l}px;top:${pd.t}px;width:${cw}px;height:${chh}px;`
     let clipBox = kidsBox
-    let maxScroll = 0
+    let maxScroll = 0, scrollY = 0, innerEl = null, sbEl = null, sbH = 0
     const clips = (p.ClipsDescendants && !rotated) || node.class === 'CanvasGroup' || node.class === 'ScrollingFrame'
     if (clips) {
       clipBox = document.createElement('div')
@@ -399,8 +467,9 @@
       kidsBox.style.width = w + 'px'; kidsBox.style.height = h + 'px'
       const inner = document.createElement('div')
       maxScroll = Math.max(0, canvasH - chh)
-      const scrollY = node.class !== 'ScrollingFrame' ? 0 : window.__scrollFrac ? maxScroll * window.__scrollFrac : Math.min(maxScroll, Math.max(0, (p.CanvasPosition && p.CanvasPosition.Y) || 0))
+      scrollY = node.class !== 'ScrollingFrame' ? 0 : window.__scrollFrac ? maxScroll * window.__scrollFrac : Math.min(maxScroll, Math.max(0, (p.CanvasPosition && p.CanvasPosition.Y) || 0))
       inner.style.cssText = `position:absolute;left:${pd.l}px;top:${pd.t - scrollY}px;width:${canvasW}px;height:${canvasH}px;`
+      innerEl = inner
       clipBox.appendChild(inner)
       outer.appendChild(clipBox)
       for (const k of rendered) inner.appendChild(k.el)
@@ -415,19 +484,25 @@
       const sbTop = maxScroll > 0 ? (h - th) * (scrollY / maxScroll) : 0
       sb.style.cssText = `position:absolute;right:0;top:${sbTop}px;width:${p.ScrollBarThickness}px;height:${th}px;background:${c3(p.ScrollBarImageColor3, 1 - p.ScrollBarImageTransparency)};border-radius:${p.ScrollBarThickness / 2}px;`
       outer.appendChild(sb)
+      sbEl = sb; sbH = th
     }
 
     outer.style.width = w + 'px'
     outer.style.height = h + 'px'
-    const tf = []
-    if (rot) tf.push(`rotate(${rot}deg)`)
-    const scale = c.UIScale ? c.UIScale.Scale : 1
-    if (scale !== 1) {
-      tf.push(`scale(${scale})`)
-      outer.style.transformOrigin = `${p.AnchorPoint.X * 100}% ${p.AnchorPoint.Y * 100}%`
+    applyTransform(outer, node)
+    // registry for in-place patching of animated properties
+    const rec = { outer, bg, node, w, h, padTop: pd.t, chh, maxScroll, inner: innerEl, sb: sbEl, sbH, layout: false, cw: 0, ch: 0 }
+    if (isText(node)) {
+      const tl = outer.querySelector(':scope > div[style*="z-index: -99999"]')
+      rec.spans = tl ? [...tl.querySelectorAll('span')] : []
+      rec.textGrad = !!(grad && bgT >= 1)
     }
-    if (tf.length) outer.style.transform = tf.join(' ')
-    if (scale !== 1 && rot) outer.style.transformOrigin = 'center'
+    REG.set(node.id, rec)
+    for (const ch of node.children) if (ch.class.startsWith('UI')) COMP.set(ch.id, node.id)
+    for (const k of rendered) {
+      const kr = REG.get(k.node.id)
+      if (kr) { kr.layout = !!(list || grid); kr.cw = canvasW; kr.ch = canvasH }
+    }
     // ---- export record for design tools (Figma)
     const fig = { n: p.Name, c: node.class, w, h, rot, attrs: node.attrs || {}, kids: [] }
     if (bgT < 1 && p.BackgroundColor3) fig.fill = [p.BackgroundColor3, 1 - bgT]
@@ -447,6 +522,7 @@
   window.clearRobloxMeasureCache = () => MEASURE_CACHE.clear()
   window.renderRobloxGui = function (guis, root, vw, vh) {
     root.innerHTML = ''
+    REG.clear(); COMP.clear()
     window.__fig = []
     guis = guis.filter((g) => g.props.Enabled !== false).sort((a, b) => (a.props.DisplayOrder || 0) - (b.props.DisplayOrder || 0))
     for (const g of guis) {
