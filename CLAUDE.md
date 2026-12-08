@@ -90,7 +90,7 @@ Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
 
 | Assignment | Task | Grades (L/F per result) | Avg L | Avg F | Top lesson |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| UI-01 | Low-poly gamepass/product store, 5 variants | r1 5/2, r2 3/2, r3 4/2, r4 5/2, r5 5/2 | 4.4 | 2.0 | Special deal must be the star; UI must animate while idle |
 
 ---
 
@@ -169,6 +169,32 @@ Stated by the user (firm, not from grades):
   `preview-phone.png` and `preview.gif` (open, hover, press, tab switch and
   close, played on a virtual clock with a scripted cursor). (UI-01 brief)
 
+Looks rules (from grades):
+- Every store opens with a featured special-deal section: the largest card,
+  with its own big item art, ray burst + glow, a LIMITED / BEST DEAL tag, the
+  struck-through old price and a SAVE tag. (UI-01 r3, L4) (UI-01 r2, L3)
+  (UI-01 r1, L5)
+- Every gamepass gets its own color identity and its own art; never uniform
+  plain rows or neutral cards for passes. (UI-01 r4, L5) (UI-01 r3, L4)
+- Special and bundle items get a soft glow behind their art. (UI-01 r5, L5)
+- A rainbow / color-cycling effect goes only on special or limited items
+  (title, outline or tag), never on the whole UI. (UI-01 r1, L5) [tentative]
+- Frames are built with depth: drop shadow, top highlight edge, inner shadow;
+  icons have more facets and detail than flat 3-4 shape icons.
+  (UI-01 r1, L5) (UI-01 r4, L5)
+- Default layout skeleton: Shop title, tab row, currency and red X along the
+  top; featured banner with side deals; then sections. (UI-01 r1, L5)
+  [tentative]
+
+Functionality rules (from grades):
+- The UI must feel alive while idle, not only on interaction: shine sweeps
+  across buy buttons and special cards every few seconds, slowly rotating
+  ray bursts, bobbing item icons, pulsing ribbons/tags, cycling rainbow on
+  special items, pulsing glows. Hover + press + open alone scored F2.
+  (UI-01 r1-r5, F2)
+- Transitions: staggered card entrance on open, tab-switch transition,
+  currency count-up; keep tweened hover and press. (UI-01 r1-r5, F2)
+
 Starting assumptions (unconfirmed, revise from feedback):
 - Scale-based sizing with `UIAspectRatioConstraint` so layouts hold on phone
   and PC; respect the top-bar inset.
@@ -202,6 +228,14 @@ Starting assumptions (unconfirmed, revise from feedback):
 
 _Filled from low grades. Each entry: the mistake, why the user disliked it,
 evidence tag._
+
+- UI: a store with no special-deal section ("No special deals"). (UI-01 r2, L3)
+- UI: gamepasses as uniform plain rows or cards with no identity ("other
+  passes look not special and appealing enough"). (UI-01 r3, L4)
+- UI: static UI whose only motion is hover, press and open ("lacks alot of
+  animations"). (UI-01 r1-r5, F2)
+- UI: flat, simple icons and frames ("more dedication to the base build of
+  the ui frames", "shaping higher quality assets"). (UI-01 r1, L5) (UI-01 r4, L5)
 
 ## Successful design patterns and examples
 
