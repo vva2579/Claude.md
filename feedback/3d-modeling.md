@@ -28,3 +28,18 @@ Earlier in the same assignment (verbatim):
 
 Conclusions approved by the user (verbatim reply):
 > 1. תאשר ולא אכפת לי להב שקוף 2. מה שאתה חושב
+
+## 3D-02: Five swords v2 (Blender model + Blender render, Looks only)
+
+Graded on the bench page, 2026-12-09. Looks only (no animations by request).
+
+- r1 KnightSword v2 (5.76 studs, 2,620 tris) — Looks 5/10
+  > אין מספיק פרטים בלהב עצמו
+- r2 CrystalSword v2 (5.93 studs, 1,760 tris) — Looks 5/10
+  > קצת שקוף מדי וחסר פרטים בלהב עצמו
+- r3 FlameSword v2 (5.78 studs, 3,014 tris) — Looks 4/10
+  > הפרטים בלהב עצמו נראים זולים ולא איכותיים
+- r4 WoodenSword v2 (5.32 studs, 1,776 tris) — Looks 5/10
+  > הנדן חסר יחוד
+- r5 LegendarySword v2 (6.00 studs, 3,502 tris) — Looks 5/10
+  > הלהב נראה רע גם בצורה שלו וגם בפרטים
