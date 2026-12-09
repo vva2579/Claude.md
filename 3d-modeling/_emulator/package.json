@@ -1,0 +1,10 @@
+{
+  "name": "rbx-3d-emulator",
+  "private": true,
+  "type": "module",
+  "description": "Runs Roblox 3D model build scripts (Parts, Welds, Tools, scripted animation) outside Studio and renders them with an R6 rig.",
+  "dependencies": {
+    "luau-web": "^1.5.1",
+    "three": "0.160.0"
+  }
+}
