@@ -43,3 +43,7 @@ Graded on the bench page, 2026-12-09. Looks only (no animations by request).
   > הנדן חסר יחוד
 - r5 LegendarySword v2 (6.00 studs, 3,502 tris) — Looks 5/10
   > הלהב נראה רע גם בצורה שלו וגם בפרטים
+
+Conclusions approved; the user also said (verbatim):
+> אוקיי, תאשר את החוקים. מעכשיו כשאתה מציג את המודלים באתר, לא צריך דמות מחזיקה את החרב, שזה יהיה רק את החרב עצמה. ותעשה עכשיו 5 חרבות, זה לא חייב להיות ה5 חרבות האלה.
+(No answer on whether "הנדן" meant the hilt or a scabbard; recorded as the hilt.)

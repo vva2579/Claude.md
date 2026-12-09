@@ -94,6 +94,7 @@ Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
 | UI-02 | Store v2: kit v2, idle animation, rainbow special | r1 6/6, r2 3/4, r3 3/7, r4 4/6, r5 6/6 | 4.4 | 5.8 | Idle motion works; violet + Fredoka wins, dark navy / brown / pastel lose |
 | UI-03 | Store v3: violet lead, side tabs, purchase burst | r1 6/5, r2 6/6, r3 7/7, r4 6/6, r5 4/4 | 5.8 | 5.6 | Opaque colored panel, side tabs, calm motion; no transparency or popup overload |
 | 3D-01 | Five low-poly swords (Blender mesh, scripted anims) | r1 5/1, r2 2/1, r3 4/1, r4 1/1, r5 5/1 | 3.4 | 1.0 | Swords must be 5+ studs, sharp and detailed; scripted anims failed, paused |
+| 3D-02 | Swords v2 in Blender (Looks only) | r1 5/–, r2 5/–, r3 4/–, r4 5/–, r5 5/– | 4.8 | – | Length + sharpness fixed; the blade itself needs sculpted detail |
 
 ---
 
@@ -139,10 +140,26 @@ Results are produced without Roblox Studio, so each result ships as:
 ### Looks rules
 - Swords are 5.0–6.0 studs long in total (blade at least 3.6 studs).
   4.3–4.5 studs read as "not long enough"; 5.15 got no length complaint.
-  `[tentative]` (3D-01 r1 L5, r3 L4, r4 L1)
+  (3D-01 r1 L5, r3 L4, r4 L1; confirmed 3D-02, no length complaints)
 - Every blade has a sharp pointed tip and sharp edges, starter and wooden
-  swords included; never a rounded or plank-shaped tip. `[tentative]`
-  (3D-01 r4, L1)
+  swords included; never a rounded or plank-shaped tip.
+  (3D-01 r4 L1; confirmed 3D-02 r4 L1→5)
+- The blade carries the detail, at least as much as the hilt: stepped
+  bevels, a separate edge band (own color/material) along the sharp edge,
+  a center ridge, a sculpted ricasso near the guard, modeled engravings and
+  a shaped profile. A plain blade with one fuller caps the grade at ~5
+  however detailed the hilt is; triangle count alone is not quality.
+  (3D-02 r1 L5, r2 L5, r3 L4, r5 L5)
+- Blade decoration is sculpted, never flat stickers: no thin flat neon
+  lines, flat slash marks, or a flat strip with dots. Use raised relief,
+  channels with beveled walls, and gems set in sockets. `[tentative]`
+  (3D-02 r3 L4, r5 L5)
+- A legendary/rare blade has a distinctive silhouette (flares, curves,
+  notches, wings running into the blade), not a plain straight leaf.
+  `[tentative]` (3D-02 r5, L5)
+- Each sword's hilt has one element unique to its theme (a shaped guard,
+  carved motif), never a plain plank guard. `[tentative]` (3D-02 r4, L5;
+  "הנדן חסר יחוד" read as the hilt)
 - Enough modeled detail to read as quality: about 300–600 triangles was
   "low quality". A common sword gets at least ~1,500 triangles (beveled
   edges, layered guard, fuller, wrapped grip); a rare/legendary one at least
@@ -150,7 +167,9 @@ Results are produced without Roblox Studio, so each result ships as:
   (3D-01 r4 L1, r5 L5)
 - The blade is fixed to the hilt: no spinning or floating blade. `[tentative]`
   (3D-01 r2, L2)
-- Transparent (glass/crystal) blades are fine. (3D-01, user)
+- Crystal/glass blades are only slightly transparent (transparency about
+  0.1 or less): mostly solid color, facets doing the work. Refines "transparent
+  is fine". (3D-01, user; 3D-02 r2 L5 "a bit too transparent")
 
 ### Functionality rules
 - Paused: no animations or effects for now; grade Looks only. (3D-01, user)
@@ -160,8 +179,9 @@ Stated by the user (firm, not from grades):
 - Use only Blender: model, animate and render previews (PNG/GIF) in Blender.
   Do not build or use custom renderers/emulators for 3D. (3D-01, user)
 - Weapons are scaled to the R6 character. For now each result is only a
-  model: no animations, no effects. The preview is one image: an R6
-  character holding it, plus a close-up of it. (3D-01, user)
+  model: no animations, no effects. (3D-01, user)
+- The preview shows only the weapon itself, no character holding it.
+  (3D-02, user)
 
 Starting assumptions (unconfirmed, revise from feedback):
 - Clean silhouettes readable at gameplay distance.
@@ -308,6 +328,14 @@ evidence tag._
 - 3D: scripted Motor6D/C0 equip-idle-swing animations: "the animation just
   doesn't look good", F1 on all five. (3D-01 r1–r5, F1)
 - 3D: previews from a self-built renderer instead of Blender. (3D-01, user)
+- 3D: all the detail in the hilt, a plain blade with one fuller: "not enough
+  detail in the blade itself". (3D-02 r1 L5, r2 L5)
+- 3D: flat neon lines and slash "cracks" on the blade: "the details look
+  cheap". (3D-02 r3, L4)
+- 3D: a flat gold strip with dot gems on a plain straight leaf blade: "the
+  blade looks bad in both shape and details". (3D-02 r5, L5)
+- 3D: crystal blade at transparency 0.18: "a bit too transparent". (3D-02 r2, L5)
+- 3D: a plain plank crossguard: "the hilt lacks uniqueness". (3D-02 r4, L5)
 
 ## Successful design patterns and examples
 
