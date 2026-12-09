@@ -1,5 +1,5 @@
 <title>Sword Grading Bench</title>
-<meta name="claude:search" content="A grading bench for five low-poly Roblox swords. Each sword shows an animated preview of its equip, idle and swing, a still close-up and its specs, with 1 to 10 buttons for Looks and Functionality and a comment box. Dark armory-style page with a weapon rack of tabs; it works like a review or scorecard sheet.">
+<meta name="claude:search" content="A grading bench for low-poly Roblox swords made in Blender. Each sword shows an R6 character holding it beside a close-up, its specs, 1 to 10 buttons for Looks and a comment box. Dark armory-style page with a weapon rack of tabs; it works like a review or scorecard sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -65,9 +65,9 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
   <header>
     <div>
       <h1>דירוג חרבות 3D-01</h1>
-      <p class="sub">חמש חרבות low-poly מ-Blender לדמות R6. לכל חרב: מראה (L) ופונקציונליות (F), 1 עד 10.</p>
+      <p class="sub">חמש חרבות low-poly מ-Blender לדמות R6. כרגע מדרגים רק מראה, 1 עד 10.</p>
     </div>
-    <div class="tally"><div><b id="done">0/5</b>דורגו</div><div><b id="avgL">–</b>ממוצע L</div><div><b id="avgF">–</b>ממוצע F</div></div>
+    <div class="tally"><div><b id="done">0/5</b>דורגו</div><div><b id="avgL">–</b>ממוצע מראה</div></div>
   </header>
 
   <nav class="rack" id="rack" role="tablist" aria-label="חרבות"></nav>
@@ -75,21 +75,15 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
   <section class="main">
     <div class="stage">
       <img id="media" alt="">
-      <div class="views">
-        <button id="vGif" aria-pressed="true">אנימציה (GIF)</button>
-        <button id="vPng" aria-pressed="false">ביד + תקריב</button>
-      </div>
     </div>
     <div class="panel">
       <div>
         <h2 id="name"></h2>
         <div class="spec" id="spec"></div>
       </div>
-      <dl id="desc"></dl>
       <div class="grade L"><h3>מראה (Looks) <span>צורה, פרופורציה, צבע, חומרים</span></h3><div class="nums" id="numsL"></div></div>
-      <div class="grade F"><h3>פונקציונליות <span>האנימציות: equip, idle, swing</span></h3><div class="nums" id="numsF"></div></div>
       <label for="comment" style="font-weight:700">הערות (מה אהבת, מה לא)</label>
-      <textarea id="comment" placeholder="למשל: הלהב רחב מדי, ה-swing מהיר וטוב"></textarea>
+      <textarea id="comment" placeholder="למשל: הלהב רחב מדי, הניצב קצר"></textarea>
       <div class="act">
         <button class="save" id="save">שמור ציון</button>
         <button class="nav" id="next">החרב הבאה ←</button>
@@ -97,7 +91,7 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
       </div>
     </div>
   </section>
-  <p class="note">התמונות וה-GIF הם תצוגה מקדימה של המודלים מ-Blender עם סקריפט ההגדרה. הציונים נשמרים כאן ו-Claude קורא אותם ישירות.</p>
+  <p class="note">בכל תמונה: דמות R6 מחזיקה את החרב (משמאל) ותקריב של החרב (מימין). הציונים נשמרים כאן ו-Claude קורא אותם ישירות.</p>
 </div>
 
 <script>
@@ -118,8 +112,8 @@ const SWORDS = [
 const $ = (id) => document.getElementById(id)
 const key = (n) => `${ASG}-r${n}`
 const grades = {}
-let cur = 1, view = 'gif', db = null, me = null
-let draft = { looks: null, functionality: null }
+let cur = 1, db = null, me = null
+let draft = { looks: null }
 const stamp = () => { const d = new Date(), p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}` }
 
 function drawRack() {
@@ -128,51 +122,41 @@ function drawRack() {
     return `<button class="tab" role="tab" data-n="${s.n}" aria-selected="${s.n === cur}">
       <img src="media/r${s.n}.png" alt="" loading="lazy">
       <span class="nm">${s.n}. ${s.name}</span>
-      <span class="chips"><span class="chip l ${g.looks ? 'on' : ''}">L ${g.looks ?? '–'}</span><span class="chip f ${g.functionality ? 'on' : ''}">F ${g.functionality ?? '–'}</span></span>
+      <span class="chips"><span class="chip l ${g.looks ? 'on' : ''}">מראה ${g.looks ?? '–'}</span></span>
     </button>`
   }).join('')
-  const done = SWORDS.filter((s) => grades[key(s.n)]?.looks && grades[key(s.n)]?.functionality)
+  const done = SWORDS.filter((s) => grades[key(s.n)]?.looks)
   $('done').textContent = `${done.length}/5`
   const avg = (k) => { const v = SWORDS.map((s) => grades[key(s.n)]?.[k]).filter((x) => x); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '–' }
   $('avgL').textContent = avg('looks')
-  $('avgF').textContent = avg('functionality')
 }
 function paintNums() {
-  for (const [id, k] of [['numsL', 'looks'], ['numsF', 'functionality']]) {
-    for (const b of $(id).children) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === draft[k]))
-  }
-  $('save').disabled = !(draft.looks && draft.functionality)
+  for (const b of $('numsL').children) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === draft.looks))
+  $('save').disabled = !draft.looks
 }
 function showMedia() {
-  $('media').src = `media/r${cur}.${view}`
-  $('media').alt = view === 'gif' ? 'אנימציה: equip, idle, swing' : 'החרב ביד ובתקריב'
-  $('vGif').setAttribute('aria-pressed', String(view === 'gif'))
-  $('vPng').setAttribute('aria-pressed', String(view === 'png'))
+  $('media').src = `media/r${cur}.png`
+  $('media').alt = 'החרב ביד ובתקריב'
 }
 function loadCard() {
   const s = SWORDS[cur - 1]
   const g = grades[key(cur)] || {}
-  draft = { looks: g.looks ?? null, functionality: g.functionality ?? null }
+  draft = { looks: g.looks ?? null }
   $('name').textContent = `${s.n}. ${s.name}`
   $('spec').innerHTML = `<span>אורך <b>${s.len} studs</b></span><span>R6 = 5 studs</span><span><b>${s.parts}</b> חלקים</span><span><b>${s.tris}</b> משולשים</span><span dir="ltr">${s.id}.fbx</span>`
-  $('desc').innerHTML = `<dt>Idle</dt><dd>${s.idle}</dd><dt>Equip</dt><dd>${s.equip}</dd><dt>Swing</dt><dd>${s.swing}</dd>`
   $('comment').value = g.comment || ''
   $('saved').textContent = g.savedAt ? `נשמר ${g.savedAt}` : ''
   showMedia()
   paintNums()
   drawRack()
 }
-for (const [id, k] of [['numsL', 'looks'], ['numsF', 'functionality']]) {
-  $(id).innerHTML = Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')
-  $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; draft[k] = Number(b.dataset.v); paintNums() })
-}
+$('numsL').innerHTML = Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')
+$('numsL').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; draft.looks = Number(b.dataset.v); paintNums() })
 $('rack').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b) return; cur = Number(b.dataset.n); loadCard() })
-$('vGif').addEventListener('click', () => { view = 'gif'; showMedia() })
-$('vPng').addEventListener('click', () => { view = 'png'; showMedia() })
 $('next').addEventListener('click', () => { cur = cur % 5 + 1; loadCard() })
 $('save').addEventListener('click', async () => {
   const s = SWORDS[cur - 1]
-  const rec = { assignment: ASG, result: s.n, name: s.id, looks: draft.looks, functionality: draft.functionality, comment: $('comment').value.trim(), savedAt: stamp() }
+  const rec = { assignment: ASG, result: s.n, name: s.id, looks: draft.looks, comment: $('comment').value.trim(), savedAt: stamp() }
   grades[key(s.n)] = rec
   drawRack()
   if (!db) { $('saved').textContent = 'לא הצלחתי לשמור. כתוב לי את הציונים בצ׳אט.'; return }
@@ -195,7 +179,7 @@ loadCard()
     for (const d of snap.docs) { const v = d.data() || {}; if (v.assignment === ASG && v.result) grades[key(v.result)] = v }
     drawRack()
     const g = grades[key(cur)]
-    if (g && !draft.looks && !draft.functionality) loadCard()
+    if (g && !draft.looks) loadCard()
   }, () => {})
 })()
 }
