@@ -1276,6 +1276,7 @@ local function snapshot()
 				'"face":' .. tostring(rawget(d, "_attrs").__face == true),
 				'"model":' .. encStr(par and rawget(par, "_name") or ""),
 				'"mesh":' .. (mesh and encStr(mesh.MeshType and mesh.MeshType.Name or "") or "null"),
+				'"meshName":' .. (rawget(d, "_attrs").__mesh and encStr(rawget(d, "_attrs").__mesh) or "null"),
 			}, ",") .. "}")
 		elseif isA(c, "Light") then
 			local host = rawget(d, "_parent")
@@ -1436,6 +1437,23 @@ function MOCK.unequip(tool) tool.Parent = backpack end
 function MOCK.activate(tool) getSignal(tool, "Activated"):Fire() end
 function MOCK.deactivate(tool) getSignal(tool, "Deactivated"):Fire() end
 function MOCK.solve() solve() end
+-- Stand-in for Studio's Import 3D: a Model of MeshParts named after the file,
+-- one per mesh object, placed at the file's layout (offset like an import).
+function MOCK.importMeshes(modelName, list, offset)
+	local m = Instance.new("Model")
+	m.Name = modelName
+	for _, e in list do
+		local mp = Instance.new("MeshPart")
+		mp.Name = e.name
+		mp.Size = Vector3Lib.new(e.size[1], e.size[2], e.size[3])
+		mp.CFrame = CFrameLib.new(e.pos[1] + offset[1], e.pos[2] + offset[2], e.pos[3] + offset[3])
+		mp.Anchored = true
+		rawget(mp, "_attrs").__mesh = e.name
+		mp.Parent = m
+	end
+	m.Parent = workspace
+	return m
+end
 function MOCK.now() return NOW end
 -- Rest pose of a tool for the hero render: every part in Handle space.
 function MOCK.toolRestPose(tool)

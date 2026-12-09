@@ -1,0 +1,245 @@
+{
+ "model": "CrystalSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2402,
+    1.0,
+    0.2402
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "color": [
+    38,
+    44,
+    78
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Ring1": {
+   "size": [
+    0.2772,
+    0.08,
+    0.2772
+   ],
+   "pos": [
+    0.0,
+    -0.42,
+    -0.0
+   ],
+   "color": [
+    206,
+    214,
+    228
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 28
+  },
+  "Ring2": {
+   "size": [
+    0.2772,
+    0.08,
+    0.2772
+   ],
+   "pos": [
+    0.0,
+    0.42,
+    -0.0
+   ],
+   "color": [
+    206,
+    214,
+    228
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 28
+  },
+  "PommelCap": {
+   "size": [
+    0.34,
+    0.14,
+    0.2944
+   ],
+   "pos": [
+    0.0,
+    -0.57,
+    -0.0
+   ],
+   "color": [
+    206,
+    214,
+    228
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 32
+  },
+  "PommelGem": {
+   "size": [
+    0.26,
+    0.32,
+    0.2252
+   ],
+   "pos": [
+    0.0,
+    -0.76,
+    -0.0
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.1,
+   "tris": 22
+  },
+  "Guard": {
+   "size": [
+    1.56,
+    0.508,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    0.726,
+    -0.0
+   ],
+   "color": [
+    206,
+    214,
+    228
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 52
+  },
+  "GuardGem": {
+   "size": [
+    0.2252,
+    0.26,
+    0.291
+   ],
+   "pos": [
+    0.0,
+    0.6,
+    -0.0
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.05,
+   "tris": 44
+  },
+  "Blade": {
+   "size": [
+    0.5,
+    2.84,
+    0.1732
+   ],
+   "pos": [
+    0.0,
+    2.2,
+    -0.0
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.12,
+   "tris": 24
+  },
+  "Core": {
+   "size": [
+    0.156,
+    2.43,
+    0.0624
+   ],
+   "pos": [
+    0.0,
+    2.135,
+    -0.0
+   ],
+   "color": [
+    90,
+    205,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 24
+  },
+  "Shard1": {
+   "size": [
+    0.12,
+    0.4,
+    0.12
+   ],
+   "pos": [
+    0.45,
+    1.5,
+    -0.0
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.1,
+   "tris": 16
+  },
+  "Shard2": {
+   "size": [
+    0.12,
+    0.4,
+    0.12
+   ],
+   "pos": [
+    -0.225,
+    2.05,
+    0.3897
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.1,
+   "tris": 16
+  },
+  "Shard3": {
+   "size": [
+    0.12,
+    0.4,
+    0.12
+   ],
+   "pos": [
+    -0.225,
+    2.6,
+    -0.3897
+   ],
+   "color": [
+    128,
+    226,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.1,
+   "tris": 16
+  }
+ }
+}

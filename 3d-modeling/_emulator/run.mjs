@@ -24,7 +24,9 @@ const flag = (name, def) => { const i = argv.indexOf(name); return i >= 0 ? argv
 const positional = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--')))
 const [scriptPath, outDir] = positional
 if (!scriptPath || !outDir) { console.error('usage: node run.mjs <script.luau> <outDir>'); process.exit(1) }
-const SIZE = Number(flag('--size', 640))
+const SIZE = Number(flag('--size', 560))
+const IMPORT_DIR = flag('--import', null) // folder with layout.json + sword.glb (Blender export)
+const layoutFile = IMPORT_DIR && JSON.parse(readFileSync(join(IMPORT_DIR, 'layout.json'), 'utf8'))
 const FPS = Number(flag('--fps', 25))
 mkdirSync(outDir, { recursive: true })
 const MOCK_SRC = readFileSync(join(here, 'mock3d.luau'), 'utf8')
@@ -35,18 +37,18 @@ const EVENTS = anim.events || [
   { t: 0.5, do: 'equip' },
   { t: 3.3, do: 'activate' },
   { t: 3.35, do: 'deactivate' },
-  { t: 4.9, do: 'activate' },
-  { t: 4.95, do: 'deactivate' },
+  { t: 4.5, do: 'activate' },
+  { t: 4.55, do: 'deactivate' },
 ]
-const DURATION = anim.duration || 7.0
+const DURATION = anim.duration || 6.8
 const LABELS = anim.labels || [
   { from: 0, to: 0.5, text: 'Unequipped' },
   { from: 0.5, to: 1.5, text: 'Equip' },
   { from: 1.5, to: 3.3, text: 'Idle (held)' },
-  { from: 3.3, to: 4.4, text: 'Swing 1' },
-  { from: 4.4, to: 4.9, text: 'Idle (held)' },
-  { from: 4.9, to: 6.0, text: 'Swing 2' },
-  { from: 6.0, to: 99, text: 'Idle (held)' },
+  { from: 3.3, to: 4.3, text: 'Swing 1' },
+  { from: 4.3, to: 4.5, text: 'Idle (held)' },
+  { from: 4.5, to: 5.5, text: 'Swing 2 (combo)' },
+  { from: 5.5, to: 99, text: 'Idle (held)' },
 ]
 
 // ---------------------------------------------------------------- simulation
@@ -54,11 +56,13 @@ const state = await LuauState.createAsync()
 state.env.set('MOCK_CHUNK', state.loadstring(MOCK_SRC, 'mock3d', true), true)
 state.env.set('USER_CHUNK', state.loadstring(USER_SRC, 'BuildScript', true), true)
 const call = async (src) => (await state.loadstring(src, 'call', true)())[0]
-await call(`
-  MOCK = MOCK_CHUNK()
-  MOCK.run(USER_CHUNK, nil)
-  return true
-`)
+await call('MOCK = MOCK_CHUNK() return true')
+if (layoutFile) {
+  const list = Object.entries(layoutFile.parts).map(([name, p]) =>
+    `{name=${JSON.stringify(name)},size={${p.size.join(',')}},pos={${p.pos.join(',')}}}`)
+  await call(`MOCK.importMeshes(${JSON.stringify(layoutFile.model)}, {${list.join(',')}}, {0, 4, 12}) return true`)
+}
+await call('MOCK.run(USER_CHUNK, nil) return true')
 // let deferred work in the build script settle
 await call('MOCK.step(1/60) return true')
 const errs0 = await call('return MOCK.errors()')
@@ -103,6 +107,11 @@ const server = createServer((req, res) => {
     res.end(PAGE)
     return
   }
+  if (url === '/asset/sword.glb' && IMPORT_DIR) {
+    res.writeHead(200, { 'content-type': 'model/gltf-binary' })
+    res.end(readFileSync(join(IMPORT_DIR, 'sword.glb')))
+    return
+  }
   const file = join(here, url)
   if (!file.startsWith(here) || !existsSync(file)) { res.writeHead(404); res.end(); return }
   res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' })
@@ -115,7 +124,9 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8">
 <style>body{margin:0;background:#111}</style></head><body>
 <script type="module">
 import { View, THREE } from '/renderer.js'
+import { loadMeshes } from '/renderer.js'
 window.ready = (async () => {
+  await loadMeshes(${IMPORT_DIR ? "'/asset/sword.glb'" : 'null'})
   window.View = View; window.THREE = THREE
 })()
 </script></body></html>`
@@ -127,7 +138,7 @@ page.on('pageerror', (e) => console.error('[page]', e.message))
 await page.goto(`http://localhost:${port}/`)
 await page.waitForFunction(() => window.View)
 
-const CAM = anim.camera || { pos: [5.2, 5.4, -9.2], target: [0.4, 4.1, -0.6], fov: 40 }
+const CAM = anim.camera || { pos: [6.2, 5.3, -8.6], target: [0.4, 4.0, -0.9], fov: 40 }
 
 // GIF frames
 const tmp = join(tmpdir(), `rbx3d-${process.pid}`)
@@ -162,22 +173,18 @@ for (let i = 0; i < frames.length; i++) {
   writeFileSync(join(tmp, `f${String(i).padStart(4, '0')}.png`), Buffer.from(url.split(',')[1], 'base64'))
 }
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(tmp, 'f%04d.png'),
-  '-vf', 'split[a][b];[a]palettegen=max_colors=200:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle',
+  '-vf', 'split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle',
   '-loop', '0', join(outDir, 'preview.gif')])
+
+const SHEET = flag('--sheet', null) // contact sheet of every 3rd frame, for checking motion
+if (SHEET) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(tmp, 'f%04d.png'),
+  '-vf', `select='not(mod(n\\,3))',scale=240:-1,tile=8x${Math.ceil(frames.length / 3 / 8)}`, '-frames:v', '1', SHEET])
 
 // ---------------------------------------------------------------- preview.png
 // Left: character holding the tool (idle frame). Right: hero shot of the tool.
 const idleT = anim.stillAt ?? 2.6
 const still = frames[Math.min(frames.length - 1, Math.round(idleT * FPS))]
 const toolName = await call('return TOOL.Name')
-const lengthInfo = (() => {
-  let min = Infinity, max = -Infinity
-  for (const p of still.parts) {
-    const cf = restPose[p.name]
-    if (!cf || p.model === 'Player1') continue
-  }
-  return null
-})()
 const pngUrl = await page.evaluate(async ({ still, rest, title, cam }) => {
   const W = 1600, H = 900
   const THREE = window.THREE

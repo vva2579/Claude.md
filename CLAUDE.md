@@ -118,10 +118,11 @@ Defaults until the user's feedback says otherwise:
 ### Delivery format (default; change if the user prefers another)
 
 Results are produced without Roblox Studio, so each result ships as:
-- **3D models:** a Luau build script (paste in Studio's Command Bar or run as
-  a plugin) that builds the model from Parts / WedgeParts / CSG into
-  `Workspace`, its animations (scripted or KeyframeSequence), plus
-  `preview.png` and an animated `preview.gif` for grading.
+- **3D models:** modeled in **Blender** (user's choice): a low-poly mesh
+  exported as `.fbx` (Studio: File > Import 3D) plus the `.blend`, and a Luau
+  setup script (Command Bar) that turns the import into a working Tool/Model
+  with colors, materials, effects and its animations, plus `preview.png` and
+  an animated `preview.gif` for grading.
 - **Abilities:** ready-to-drop scripts (server, client, shared config) with a
   short setup note, plus a written breakdown of the timeline (windup, active,
   recovery, VFX, SFX, camera) and an animated preview.
@@ -135,6 +136,12 @@ Results are produced without Roblox Studio, so each result ships as:
 ## 3D Modeling guidelines
 
 _No graded data yet. Rules will be added from 3D-01 onward._
+
+Stated by the user (firm, not from grades):
+- Make 3D models in Blender, not from Roblox Parts. (3D-01 brief)
+- Weapons are scaled to the R6 character, ship with idle (hover, glint or
+  gentle glow pulse while held), equip and swing animations, and each result
+  is shown separately with a preview image and a GIF. (3D-01 brief)
 
 Starting assumptions (unconfirmed, revise from feedback):
 - Clean silhouettes readable at gameplay distance.

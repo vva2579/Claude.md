@@ -7,6 +7,25 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+
+// MeshPart geometry from the Blender export, keyed by object name
+const MESHES = {}
+export async function loadMeshes(url) {
+  if (!url) return
+  const gltf = await new GLTFLoader().loadAsync(url)
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return
+    const g = o.geometry.clone()
+    g.computeBoundingBox()
+    const c = g.boundingBox.getCenter(new THREE.Vector3())
+    g.translate(-c.x, -c.y, -c.z)
+    g.computeBoundingBox()
+    const s = g.boundingBox.getSize(new THREE.Vector3())
+    const name = (o.parent && o.parent.type === 'Object3D' && o.name.startsWith(o.parent.name)) ? o.parent.name : o.name
+    MESHES[name] = { geo: g, size: [s.x || 1e-3, s.y || 1e-3, s.z || 1e-3] }
+  })
+}
 
 // ------------------------------------------------------------ helpers
 const cfMatrix = (c) => new THREE.Matrix4().set(
@@ -166,13 +185,13 @@ function makeMaterial(p, envMap) {
   const transparent = p.tr > 0.001
   const m = p.mat
   if (m === 'Neon') {
-    const c = color.clone().multiplyScalar(2.2)
+    const c = color.clone().multiplyScalar(2.4)
     return new THREE.MeshBasicMaterial({ color: c, transparent, opacity, depthWrite: !transparent, toneMapped: false })
   }
   if (m === 'ForceField') {
     return new THREE.MeshBasicMaterial({ color: color.clone().multiplyScalar(1.6), transparent: true, opacity: 0.35 * opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
   }
-  const opts = { color, transparent, opacity, envMap, flatShading: p.shape === 'Block' || p.class === 'WedgePart', depthWrite: !transparent || opacity > 0.6 }
+  const opts = { color, transparent, opacity, envMap, flatShading: p.shape === 'Block' || p.class === 'WedgePart' || p.class === 'MeshPart', depthWrite: !transparent || opacity > 0.6 }
   if (m === 'Metal' || m === 'DiamondPlate' || m === 'CorrodedMetal') return new THREE.MeshStandardMaterial({ ...opts, metalness: 0.75, roughness: 0.32, envMapIntensity: 1.1 })
   if (m === 'Foil') return new THREE.MeshStandardMaterial({ ...opts, metalness: 0.9, roughness: 0.18, envMapIntensity: 1.2 })
   if (m === 'Glass') return new THREE.MeshPhysicalMaterial({ ...opts, transparent: true, opacity: Math.max(0.25, opacity * 0.75), metalness: 0.1, roughness: 0.05, envMapIntensity: 1.5, clearcoat: 1 })
@@ -186,7 +205,7 @@ function makeMaterial(p, envMap) {
 
 // ------------------------------------------------------------ view
 export class View {
-  constructor(canvas, { width, height, background = 'studio', bloom = 0.9, shadows = true }) {
+  constructor(canvas, { width, height, background = 'studio', bloom = 0.55, shadows = true }) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: false })
     this.renderer.setPixelRatio(1)
     this.renderer.setSize(width, height, false)
@@ -230,7 +249,7 @@ export class View {
     this.composer.setPixelRatio(1)
     this.composer.setSize(width, height)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.55, 0.92)
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.45, 1.25)
     this.composer.addPass(this.bloom)
     this.composer.addPass(new OutputPass())
   }
@@ -276,7 +295,9 @@ export class View {
         if (entry) this.scene.remove(entry.mesh)
         if (p.tr >= 0.999) { this.meshes.set(p.id, { key, mesh: new THREE.Object3D() }); continue }
         let geo = GEO.box
-        if (p.class === 'WedgePart') geo = GEO.wedge
+        const meshGeo = p.meshName && MESHES[p.meshName]
+        if (meshGeo) geo = meshGeo.geo
+        else if (p.class === 'WedgePart') geo = GEO.wedge
         else if (p.class === 'CornerWedgePart') geo = GEO.corner
         else if (p.shape === 'Cylinder') geo = GEO.cyl
         else if (p.shape === 'Ball') geo = GEO.ball
@@ -304,6 +325,8 @@ export class View {
       let size = p.size
       if (p.shape === 'Ball' && p.class === 'Part') { const d = Math.min(...size); size = [d, d, d] }
       if (p.shape === 'Cylinder' && p.class === 'Part') { const d = Math.min(size[1], size[2]); size = [size[0], d, d] }
+      const meshSrc = p.meshName && MESHES[p.meshName]
+      if (meshSrc) size = size.map((v, i) => v / meshSrc.size[i])
       m.multiply(new THREE.Matrix4().makeScale(size[0], size[1], size[2]))
       entry.mesh.matrix.copy(m)
       if (entry.mesh.material && entry.mesh.material.map === TEX.wood) {
