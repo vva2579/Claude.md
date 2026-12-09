@@ -139,6 +139,8 @@ _No graded data yet. Rules will be added from 3D-01 onward._
 
 Stated by the user (firm, not from grades):
 - Make 3D models in Blender, not from Roblox Parts. (3D-01 brief)
+- Use only Blender: model, animate and render previews (PNG/GIF) in Blender.
+  Do not build or use custom renderers/emulators for 3D. (3D-01, user)
 - Weapons are scaled to the R6 character, ship with idle (hover, glint or
   gentle glow pulse while held), equip and swing animations, and each result
   is shown separately with a preview image and a GIF. (3D-01 brief)
