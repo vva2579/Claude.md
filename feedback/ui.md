@@ -49,3 +49,23 @@ Graded 2026-12-09 on the playtest page. L = Looks, F = Functionality.
 | r5 | Arcade Royale | 6 | 6 |
 
 User's words: no comments were written on any result.
+
+## UI-03: Store UIs v3 (violet lead, side tabs, purchase burst)
+
+Graded 2026-12-09 on the playtest page. L = Looks, F = Functionality.
+
+| Result | Name | L | F |
+|---|---|---|---|
+| r1 | Prism Deals II | 6 | 5 |
+| r2 | Arcade Royale II | 6 | 6 |
+| r3 | Prism Side | 7 | 7 |
+| r4 | Royal Showcase | 6 | 6 |
+| r5 | Neon Prism | 4 | 4 |
+
+User's words, verbatim:
+
+- r1: "מפוזר מדי" (too scattered)
+- r2: "לא מושך מספיק את העין" (not eye-catching enough)
+- r3: "הקטע השקוף פחות טוב" (the transparent part is weaker)
+- r4: "טוב ממש בכלליות אבל יש יותר מדי popups ודברים שקופצים לעין וזה מסיח את הדעת" (really good overall, but too many popups and things that jump out, it's distracting)
+- r5: "מבולגן ושקוף" (messy and transparent)
