@@ -1,0 +1,205 @@
+{
+ "model": "TideSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2318,
+    1.06,
+    0.2318
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    34,
+    70,
+    92
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1484
+  },
+  "RingLow": {
+   "size": [
+    0.32,
+    0.1,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    240,
+    222,
+    172
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "RingHigh": {
+   "size": [
+    0.32,
+    0.1,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    240,
+    222,
+    172
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "Pearl": {
+   "size": [
+    0.3234,
+    0.34,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    -0.82,
+    -0.0
+   ],
+   "color": [
+    246,
+    240,
+    228
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 80
+  },
+  "PearlCup": {
+   "size": [
+    0.3,
+    0.06,
+    0.3
+   ],
+   "pos": [
+    0.0,
+    -0.69,
+    -0.0
+   ],
+   "color": [
+    240,
+    222,
+    172
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "GuardBar": {
+   "size": [
+    1.0,
+    0.14,
+    0.15
+   ],
+   "pos": [
+    0.0,
+    0.64,
+    -0.0
+   ],
+   "color": [
+    240,
+    222,
+    172
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "Coral": {
+   "size": [
+    1.8364,
+    0.9125,
+    0.1386
+   ],
+   "pos": [
+    0.0,
+    0.7762,
+    -0.0
+   ],
+   "color": [
+    240,
+    118,
+    106
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 580
+  },
+  "Blade": {
+   "size": [
+    0.6255,
+    3.9,
+    0.12
+   ],
+   "pos": [
+    -0.1673,
+    2.67,
+    -0.0
+   ],
+   "color": [
+    72,
+    150,
+    164
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 990
+  },
+  "Edges": {
+   "size": [
+    0.7184,
+    3.9,
+    0.1104
+   ],
+   "pos": [
+    -0.1387,
+    2.67,
+    -0.0
+   ],
+   "color": [
+    240,
+    222,
+    172
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 368
+  },
+  "Waves": {
+   "size": [
+    0.4772,
+    2.61,
+    0.156
+   ],
+   "pos": [
+    -0.0989,
+    2.325,
+    -0.0
+   ],
+   "color": [
+    176,
+    232,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 624
+  }
+ }
+}

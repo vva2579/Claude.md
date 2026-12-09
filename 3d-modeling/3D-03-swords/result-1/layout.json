@@ -1,0 +1,205 @@
+{
+ "model": "FrostSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.06,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    226,
+    234,
+    246
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1484
+  },
+  "FerruleLow": {
+   "size": [
+    0.33,
+    0.1,
+    0.33
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    214,
+    220,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "FerruleHigh": {
+   "size": [
+    0.33,
+    0.1,
+    0.33
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    214,
+    220,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "Pommel": {
+   "size": [
+    0.3,
+    0.36,
+    0.2598
+   ],
+   "pos": [
+    0.0,
+    -0.84,
+    -0.0
+   ],
+   "color": [
+    168,
+    222,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.08,
+   "tris": 22
+  },
+  "GuardBlock": {
+   "size": [
+    0.78,
+    0.26,
+    0.3377
+   ],
+   "pos": [
+    0.0,
+    0.69,
+    -0.0
+   ],
+   "color": [
+    214,
+    220,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 32
+  },
+  "GuardShards": {
+   "size": [
+    2.1326,
+    0.5173,
+    0.1212
+   ],
+   "pos": [
+    0.0,
+    0.775,
+    -0.0
+   ],
+   "color": [
+    168,
+    222,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.08,
+   "tris": 348
+  },
+  "Blade": {
+   "size": [
+    0.4512,
+    4.08,
+    0.13
+   ],
+   "pos": [
+    0.0,
+    2.84,
+    -0.0
+   ],
+   "color": [
+    198,
+    214,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 894
+  },
+  "Edges": {
+   "size": [
+    0.6012,
+    4.08,
+    0.1196
+   ],
+   "pos": [
+    0.0,
+    2.84,
+    -0.0
+   ],
+   "color": [
+    168,
+    222,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.06,
+   "tris": 332
+  },
+  "Ridge": {
+   "size": [
+    0.1,
+    3.53,
+    0.176
+   ],
+   "pos": [
+    0.0,
+    2.835,
+    -0.0
+   ],
+   "color": [
+    168,
+    222,
+    255
+   ],
+   "material": "Ice",
+   "transparency": 0.0,
+   "tris": 96
+  },
+  "Frost": {
+   "size": [
+    0.37,
+    2.815,
+    0.174
+   ],
+   "pos": [
+    0.0,
+    2.2625,
+    -0.0
+   ],
+   "color": [
+    220,
+    242,
+    255
+   ],
+   "material": "Ice",
+   "transparency": 0.0,
+   "tris": 208
+  }
+ }
+}

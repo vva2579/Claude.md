@@ -35,7 +35,7 @@ h1{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.05;letter-spacin
 .chip.f.on{background:var(--steel);border-color:var(--steel);color:#06121f}
 .main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
 .stage{background:var(--stage);border-radius:18px;overflow:hidden;position:relative}
-.stage img{display:block;width:100%;height:auto}
+.stage img{display:block;width:100%;height:auto;background:#101217}
 .views{display:flex;gap:6px;padding:10px;background:#0b0d11}
 .views button{appearance:none;font:inherit;font-size:14px;border:1px solid #2c313b;background:#171a20;color:#d9d3c9;border-radius:99px;padding:6px 14px;cursor:pointer}
 .views button[aria-pressed=true]{background:#f0b43c;border-color:#f0b43c;color:#1a1408;font-weight:700}
@@ -67,7 +67,7 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
 <div class="wrap" dir="rtl">
   <header>
     <div>
-      <h1 id="title">דירוג חרבות 3D-02</h1>
+      <h1 id="title">דירוג חרבות 3D-03</h1>
       <div class="rounds" id="rounds"></div>
       <p class="sub">חרבות low-poly מ-Blender לדמות R6. כרגע מדרגים רק מראה, 1 עד 10.</p>
     </div>
@@ -95,12 +95,19 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
       </div>
     </div>
   </section>
-  <p class="note">בכל תמונה: דמות R6 מחזיקה את החרב (משמאל) ותקריב של החרב (מימין). הציונים נשמרים כאן ו-Claude קורא אותם ישירות.</p>
+  <p class="note">מסבב 3 התמונה מציגה רק את החרב עצמה (בסבבים קודמים גם דמות R6 מחזיקה). הציונים נשמרים כאן ו-Claude קורא אותם ישירות.</p>
 </div>
 
 <script>
 {
 const ROUNDS = {
+  '3D-03': { label: 'סבב 3 (חרבות חדשות)', media: (n) => `media/3D-03/r${n}.png`, swords: [
+    { n: 1, name: 'חרב כפור', id: 'FrostSword', len: '5.90', tris: 3552, parts: 10 },
+    { n: 2, name: 'להב עצם דרקון', id: 'DragonboneSword', len: '5.84', tris: 4065, parts: 12 },
+    { n: 3, name: 'קוצר הצללים', id: 'ShadowSword', len: '5.80', tris: 3538, parts: 11 },
+    { n: 4, name: 'סכין הגאות', id: 'TideSword', len: '5.61', tris: 4366, parts: 10 },
+    { n: 5, name: 'חרב השמש (אגדית)', id: 'SunSword', len: '6.00', tris: 5314, parts: 18 },
+  ] },
   '3D-02': { label: 'סבב 2 (Blender)', media: (n) => `media/3D-02/r${n}.png`, swords: [
     { n: 1, name: 'חרב אבירים v2', id: 'KnightSword', len: '5.76', tris: 2620, parts: 9 },
     { n: 2, name: 'חרב קריסטל v2', id: 'CrystalSword', len: '5.93', tris: 1760, parts: 12 },
@@ -116,7 +123,7 @@ const ROUNDS = {
     { n: 5, name: 'חרב אגדית נדירה', id: 'LegendarySword', len: '5.15', tris: 586, parts: 16 },
   ] },
 }
-let ASG = '3D-02'
+let ASG = '3D-03'
 let SWORDS = ROUNDS[ASG].swords
 const $ = (id) => document.getElementById(id)
 const key = (n) => `${ASG}-r${n}`

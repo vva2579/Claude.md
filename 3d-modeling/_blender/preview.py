@@ -145,16 +145,16 @@ def _world(sky=True):
     nt.links.new(tc.outputs['Generated'], sep.inputs[0])
     nt.links.new(sep.outputs['Z'], ramp.inputs['Fac'])
     ramp.color_ramp.elements[0].position = 0.48
-    ramp.color_ramp.elements[0].color = (0.5, 0.6, 0.7, 1)
+    ramp.color_ramp.elements[0].color = (0.78, 0.82, 0.88, 1)
     ramp.color_ramp.elements[1].position = 0.62
     ramp.color_ramp.elements[1].color = (0.22, 0.45, 0.85, 1)
     nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
-    bg.inputs['Strength'].default_value = 1.0
+    bg.inputs['Strength'].default_value = 1.35
 
 
 def _lights():
     sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-    sun.data.energy = 3.2
+    sun.data.energy = 4.2
     sun.data.angle = math.radians(3)
     sun.rotation_euler = (math.radians(50), math.radians(-18), math.radians(-35))
     bpy.context.scene.collection.objects.link(sun)
@@ -213,7 +213,7 @@ def _render(path, cam, transparent):
     bpy.ops.render.render(write_still=True)
 
 
-def render_previews(out_dir, title, pose=None, hand_cam=None):
+def render_previews(out_dir, title, pose=None, hand_cam=None, hand=True):
     pose = pose or dict(sp=-50, sy=-12, wp=26, wr=-12)
     sc = bpy.context.scene
     sc.render.engine = 'BLENDER_EEVEE'
@@ -234,6 +234,8 @@ def render_previews(out_dir, title, pose=None, hand_cam=None):
     rest = {n: p['obj'].matrix_world.copy() for n, p in PARTS.items()}
     ymin = min(p['obj'].matrix_world.translation.z - p['obj'].dimensions.z / 2 for p in PARTS.values())
     ymax = max(p['obj'].matrix_world.translation.z + p['obj'].dimensions.z / 2 for p in PARTS.values())
+    if not hand:
+        return _render_sword_only(out_dir, title, ymin, ymax)
     P, char = build_character(pose)
     ground = _ground()
     H = C @ P['handle'] @ CI
@@ -277,4 +279,35 @@ def render_previews(out_dir, title, pose=None, hand_cam=None):
         out], check=True)
     os.remove(os.path.join(out_dir, '_close_bg.png'))
     print(f'{title}: previews -> {out}  (length {length:.2f} studs)')
+    return length
+
+
+def _render_sword_only(out_dir, title, ymin, ymax):
+    """One 1600x900 image of the weapon alone, diagonal, on a dark ground."""
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = 1600, 900
+    center = Vector((0, (ymin + ymax) / 2, 0))
+    length = ymax - ymin
+    view = look_at(center + Vector((math.sin(0.38), 0.1, -math.cos(0.38))) * 20, center) @ angles(0, 0, math.radians(-58))
+    inv = view.inverted()
+    mx = my = 0
+    for p in PARTS.values():
+        o = p['obj']
+        for corner in o.bound_box:
+            wb = o.matrix_world @ Vector(corner)
+            local = inv @ Vector((wb.x, wb.z, -wb.y))
+            mx, my = max(mx, abs(local.x)), max(my, abs(local.y))
+    cam = _camera('CamSword', view, ortho=max(2 * mx, 2 * my * 1600 / 900) * 1.16)
+    raw = os.path.join(out_dir, '_sword.png')
+    _render(raw, cam, True)
+    out = os.path.join(out_dir, 'preview.png')
+    subprocess.run([
+        'convert', '-size', '1600x900', 'radial-gradient:#3a4152-#0e1016', raw, '-composite',
+        '-fill', '#0f1219c0', '-draw', f'roundrectangle 20,20 {44 + 19 * len(title)},74 12,12',
+        '-font', 'DejaVu-Sans-Bold', '-pointsize', '30', '-fill', 'white', '-annotate', '+36+58', title,
+        '-fill', '#ffffff1a', '-draw', 'roundrectangle 20,830 470,876 10,10',
+        '-font', 'DejaVu-Sans', '-pointsize', '20', '-fill', '#e8ecf4',
+        '-annotate', '+34+860', f'Length {length:.2f} studs  |  R6 = 5 studs', out], check=True)
+    os.remove(raw)
+    print(f'{title}: preview -> {out}  (length {length:.2f} studs)')
     return length

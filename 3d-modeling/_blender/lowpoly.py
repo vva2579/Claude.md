@@ -29,6 +29,7 @@ MATERIAL_LOOK = {  # Blender viewport/GLB look per Roblox material
     'Marble': dict(metallic=0.0, roughness=0.4),
     'Glass': dict(metallic=0.1, roughness=0.05),
     'Neon': dict(metallic=0.0, roughness=0.5),
+    'Ice': dict(metallic=0.0, roughness=0.15),
 }
 
 
@@ -58,7 +59,7 @@ def _material(name, rgb, mat, transparency):
         bsdf.inputs['Emission Strength'].default_value = 0.9
     alpha = 1 - transparency
     if mat == 'Glass':
-        alpha = min(alpha, 0.6)
+        alpha = min(alpha, 0.85)
     if alpha < 1:
         bsdf.inputs['Alpha'].default_value = alpha
     return m
@@ -333,3 +334,87 @@ def export(out_dir, model_name, blend=True, glb=True):
     tris = sum(v['tris'] for v in layout.values())
     print(f'{model_name}: {len(layout)} parts, {tris} triangles -> {out_dir}')
     return layout
+
+
+# ------------------------------------------------------------ sculpted blades
+def sample_ys(y0, y1, step, extra=()):
+    ys = []
+    y = y0
+    while y < y1 - 1e-6:
+        ys.append(round(y, 5))
+        y += step
+    ys.append(y1)
+    return sorted(set(ys + [e for e in extra if y0 <= e <= y1]))
+
+
+def blade_parts(ys, cx, wl, wr, t, band, tip, fuller=None):
+    """A blade as three meshes so the sharp edges can take their own color:
+    returns (body, edge_left, edge_right). Per height y: cx(y) center line
+    (curved blades), wl(y)/wr(y) half-widths to the left/right edge, t(y)
+    thickness, band(y) width of the beveled edge band. fuller(y) -> (w, d)
+    cuts a groove into both faces. All end in one sharp point tip=(x, y)."""
+    body, el, er = [], [], []
+    for y in ys:
+        c, L, R, h = cx(y), wl(y), wr(y), t(y) / 2
+        bL, bR = min(band(y), L * 0.45), min(band(y), R * 0.45)
+        fw, fd = fuller(y) if fuller else (0.0, 0.0)
+        fw = min(fw, (L - bL) + (R - bR) - 0.04)
+        top = [(c + R - bR, h * 0.92), (c + R * 0.42, h)]
+        if fd > 0 and fw > 0:
+            top += [(c + fw / 2 + fd, h), (c + fw / 2, h - fd), (c - fw / 2, h - fd), (c - fw / 2 - fd, h)]
+        else:
+            top += [(c + R * 0.14, h), (c + R * 0.05, h), (c - L * 0.05, h), (c - L * 0.14, h)]
+        top += [(c - L * 0.42, h), (c - L + bL, h * 0.92)]
+        bottom = [(x, -z) for (x, z) in reversed(top)]
+        body.append((y, top + bottom))
+        er.append((y, [(c + R - bR, h * 0.92), (c + R, 0.0), (c + R - bR, -h * 0.92)]))
+        el.append((y, [(c - L + bL, -h * 0.92), (c - L, 0.0), (c - L + bL, h * 0.92)]))
+    apex = (tip[1], tip[0], 0.0)
+    return loft(body, apex_end=apex), loft(el, apex_end=apex), loft(er, apex_end=apex)
+
+
+def ridge(ys, cx, w, h_of_y, tip=None):
+    """Raised diamond spine along the blade's center line (both faces)."""
+    rings = [(y, [(cx(y) + w(y) / 2, 0), (cx(y), h_of_y(y)), (cx(y) - w(y) / 2, 0), (cx(y), -h_of_y(y))]) for y in ys]
+    return loft(rings, apex_start=(ys[0] - 0.08, cx(ys[0]), 0), apex_end=(tip[1], tip[0], 0) if tip else None)
+
+
+def relief(poly, z_face, height, inset=0.25, both=True):
+    """Raised, beveled relief of a 2D outline poly=[(x, y), ...] on a blade
+    face at |z| = z_face: base at the face, top `height` above it, shrunk
+    toward the centroid by `inset` (fraction) so the walls slope."""
+    cxp = sum(p[0] for p in poly) / len(poly)
+    cyp = sum(p[1] for p in poly) / len(poly)
+    top = [(cxp + (x - cxp) * (1 - inset), cyp + (y - cyp) * (1 - inset)) for (x, y) in poly]
+    meshes = []
+    for s in ((1, -1) if both else (1,)):
+        v = [(x, y, s * (z_face - 0.004)) for (x, y) in poly] + [(x, y, s * (z_face + height)) for (x, y) in top]
+        n = len(poly)
+        f = [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)] + [list(range(n, 2 * n))]
+        if s < 0:
+            f = [list(reversed(q)) for q in f]
+        meshes.append((v, f))
+    return merge(*meshes)
+
+
+def socket_gem(x, y, z_face, r, gem_color_part=None, n=8):
+    """A beveled ring socket on both blade faces; returns (socket, gems)."""
+    sock, gems = [], []
+    for s in (1, -1):
+        rings = [(0.0, ngon(r * 1.45, n, math.pi / n)), (0.035, ngon(r * 1.35, n, math.pi / n)),
+                 (0.035, ngon(r * 1.05, n, math.pi / n)), (0.0, ngon(r * 1.0, n, math.pi / n))]
+        verts, faces = [], []
+        for k, (dz, pts) in enumerate(rings):
+            for (u, w) in pts:
+                verts.append((x + u, y + w, s * (z_face + dz - 0.004)))
+        for k in range(3):
+            for i in range(n):
+                a, b = k * n + i, k * n + (i + 1) % n
+                faces.append([a, b, b + n, a + n] if s > 0 else [a + n, b + n, b, a])
+        sock.append((verts, faces))
+        gv, gf = gem(0, 0, 0, r * 0.98, n=n, axis='z', crown_h=0.45, pav_h=0.3)
+        gv = [(x + gx, y + gy, s * (z_face - 0.01 + gz)) for (gx, gy, gz) in gv]
+        if s < 0:
+            gf = [list(reversed(q)) for q in gf]
+        gems.append((gv, gf))
+    return merge(*sock), merge(*gems)

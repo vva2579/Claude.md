@@ -1,0 +1,365 @@
+{
+ "model": "SunSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.06,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    150,
+    30,
+    44
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1580
+  },
+  "GoldRing1": {
+   "size": [
+    0.344,
+    0.09,
+    0.344
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "GoldRing2": {
+   "size": [
+    0.344,
+    0.09,
+    0.344
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "GoldRing3": {
+   "size": [
+    0.344,
+    0.09,
+    0.344
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "PommelDisk": {
+   "size": [
+    0.34,
+    0.34,
+    0.14
+   ],
+   "pos": [
+    0.0,
+    -0.82,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 124
+  },
+  "PommelRays": {
+   "size": [
+    0.55,
+    0.55,
+    0.07
+   ],
+   "pos": [
+    0.0,
+    -0.82,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 304
+  },
+  "PommelGem": {
+   "size": [
+    0.1293,
+    0.1293,
+    0.189
+   ],
+   "pos": [
+    0.0,
+    -0.82,
+    -0.0
+   ],
+   "color": [
+    255,
+    160,
+    40
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "SunDisk": {
+   "size": [
+    0.72,
+    0.72,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 124
+  },
+  "SunRays": {
+   "size": [
+    1.3813,
+    1.3813,
+    0.12
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 456
+  },
+  "Quillons": {
+   "size": [
+    1.9,
+    0.2,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    0.73,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "SunSocket": {
+   "size": [
+    0.331,
+    0.348,
+    0.262
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 120
+  },
+  "SunGem": {
+   "size": [
+    0.2237,
+    0.2352,
+    0.2858
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    255,
+    160,
+    40
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "Blade": {
+   "size": [
+    0.67,
+    4.0,
+    0.14
+   ],
+   "pos": [
+    0.0,
+    2.9,
+    -0.0
+   ],
+   "color": [
+    242,
+    236,
+    222
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 1214
+  },
+  "Edges": {
+   "size": [
+    0.84,
+    4.0,
+    0.1288
+   ],
+   "pos": [
+    0.0,
+    2.9,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 452
+  },
+  "Ridge": {
+   "size": [
+    0.09,
+    3.48,
+    0.192
+   ],
+   "pos": [
+    0.0,
+    2.96,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 112
+  },
+  "RicassoSocket": {
+   "size": [
+    0.1608,
+    0.1608,
+    0.202
+   ],
+   "pos": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 96
+  },
+  "RicassoGem": {
+   "size": [
+    0.1086,
+    0.1086,
+    0.1729
+   ],
+   "pos": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "color": [
+    255,
+    160,
+    40
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "Engravings": {
+   "size": [
+    0.4,
+    2.48,
+    0.172
+   ],
+   "pos": [
+    0.0,
+    2.07,
+    -0.0
+   ],
+   "color": [
+    246,
+    194,
+    74
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 272
+  }
+ }
+}

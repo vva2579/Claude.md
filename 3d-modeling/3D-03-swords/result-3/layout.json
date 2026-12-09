@@ -1,0 +1,225 @@
+{
+ "model": "ShadowSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2283,
+    1.06,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    52,
+    30,
+    80
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1236
+  },
+  "CapLow": {
+   "size": [
+    0.32,
+    0.1,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    34,
+    34,
+    42
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "CapHigh": {
+   "size": [
+    0.32,
+    0.1,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    34,
+    34,
+    42
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Pommel": {
+   "size": [
+    0.28,
+    0.39,
+    0.28
+   ],
+   "pos": [
+    0.0,
+    -0.855,
+    -0.0
+   ],
+   "color": [
+    34,
+    34,
+    42
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 14
+  },
+  "PommelGem": {
+   "size": [
+    0.1039,
+    0.12,
+    0.282
+   ],
+   "pos": [
+    0.0,
+    -0.72,
+    -0.0
+   ],
+   "color": [
+    178,
+    110,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Wings": {
+   "size": [
+    1.56,
+    0.4,
+    0.12
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    34,
+    34,
+    42
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 72
+  },
+  "GuardCore": {
+   "size": [
+    0.3991,
+    0.28,
+    0.3326
+   ],
+   "pos": [
+    0.0,
+    0.64,
+    -0.0
+   ],
+   "color": [
+    150,
+    92,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Blade": {
+   "size": [
+    0.5332,
+    3.95,
+    0.13
+   ],
+   "pos": [
+    0.1166,
+    2.775,
+    -0.0
+   ],
+   "color": [
+    60,
+    62,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 1022
+  },
+  "Edges": {
+   "size": [
+    0.6732,
+    3.95,
+    0.1196
+   ],
+   "pos": [
+    0.1166,
+    2.775,
+    -0.0
+   ],
+   "color": [
+    150,
+    92,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 380
+  },
+  "Sockets": {
+   "size": [
+    0.2885,
+    2.7438,
+    0.186
+   ],
+   "pos": [
+    0.0539,
+    2.5281,
+    -0.0
+   ],
+   "color": [
+    34,
+    34,
+    42
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 458
+  },
+  "Gems": {
+   "size": [
+    0.1879,
+    1.6268,
+    0.1657
+   ],
+   "pos": [
+    0.034,
+    2.0,
+    -0.0
+   ],
+   "color": [
+    178,
+    110,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 180
+  }
+ }
+}

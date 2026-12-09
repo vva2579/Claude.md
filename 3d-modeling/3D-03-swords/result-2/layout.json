@@ -1,0 +1,245 @@
+{
+ "model": "DragonboneSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2378,
+    1.06,
+    0.25
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    66,
+    44,
+    36
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1076
+  },
+  "BoneRing1": {
+   "size": [
+    0.34,
+    0.1,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    -0.62,
+    -0.0
+   ],
+   "color": [
+    230,
+    218,
+    190
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "BoneRing2": {
+   "size": [
+    0.34,
+    0.1,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "color": [
+    230,
+    218,
+    190
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "BoneRing3": {
+   "size": [
+    0.34,
+    0.1,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    230,
+    218,
+    190
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Talons": {
+   "size": [
+    0.3027,
+    0.161,
+    0.3412
+   ],
+   "pos": [
+    0.0456,
+    -0.7405,
+    -0.0
+   ],
+   "color": [
+    196,
+    180,
+    148
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 54
+  },
+  "Orb": {
+   "size": [
+    0.2283,
+    0.24,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    -0.9,
+    -0.0
+   ],
+   "color": [
+    220,
+    40,
+    36
+   ],
+   "material": "Glass",
+   "transparency": 0.05,
+   "tris": 80
+  },
+  "Skull": {
+   "size": [
+    0.7391,
+    0.53,
+    0.4388
+   ],
+   "pos": [
+    0.0,
+    0.815,
+    -0.0
+   ],
+   "color": [
+    230,
+    218,
+    190
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "Horns": {
+   "size": [
+    1.5349,
+    1.092,
+    0.1657
+   ],
+   "pos": [
+    0.0,
+    0.9639,
+    -0.0
+   ],
+   "color": [
+    196,
+    180,
+    148
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 232
+  },
+  "Eyes": {
+   "size": [
+    0.4266,
+    0.1,
+    0.455
+   ],
+   "pos": [
+    0.0,
+    0.76,
+    -0.0
+   ],
+   "color": [
+    220,
+    40,
+    36
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 88
+  },
+  "Blade": {
+   "size": [
+    0.5282,
+    3.82,
+    0.14
+   ],
+   "pos": [
+    -0.0441,
+    2.91,
+    -0.0
+   ],
+   "color": [
+    230,
+    218,
+    190
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 1653
+  },
+  "Edge": {
+   "size": [
+    0.25,
+    3.82,
+    0.1288
+   ],
+   "pos": [
+    0.175,
+    2.91,
+    -0.0
+   ],
+   "color": [
+    54,
+    46,
+    48
+   ],
+   "material": "Slate",
+   "transparency": 0.0,
+   "tris": 274
+  },
+  "Vertebrae": {
+   "size": [
+    0.1299,
+    2.56,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    2.48,
+    -0.0
+   ],
+   "color": [
+    196,
+    180,
+    148
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 416
+  }
+ }
+}
