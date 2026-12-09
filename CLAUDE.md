@@ -93,6 +93,7 @@ Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
 | UI-01 | Low-poly gamepass/product store, 5 variants | r1 5/2, r2 3/2, r3 4/2, r4 5/2, r5 5/2 | 4.4 | 2.0 | Special deal must be the star; UI must animate while idle |
 | UI-02 | Store v2: kit v2, idle animation, rainbow special | r1 6/6, r2 3/4, r3 3/7, r4 4/6, r5 6/6 | 4.4 | 5.8 | Idle motion works; violet + Fredoka wins, dark navy / brown / pastel lose |
 | UI-03 | Store v3: violet lead, side tabs, purchase burst | r1 6/5, r2 6/6, r3 7/7, r4 6/6, r5 4/4 | 5.8 | 5.6 | Opaque colored panel, side tabs, calm motion; no transparency or popup overload |
+| 3D-01 | Five low-poly swords (Blender mesh, scripted anims) | r1 5/1, r2 2/1, r3 4/1, r4 1/1, r5 5/1 | 3.4 | 1.0 | Swords must be 5+ studs, sharp and detailed; scripted anims failed, paused |
 
 ---
 
@@ -135,15 +136,32 @@ Results are produced without Roblox Studio, so each result ships as:
 
 ## 3D Modeling guidelines
 
-_No graded data yet. Rules will be added from 3D-01 onward._
+### Looks rules
+- Swords are 5.0–6.0 studs long in total (blade at least 3.6 studs).
+  4.3–4.5 studs read as "not long enough"; 5.15 got no length complaint.
+  `[tentative]` (3D-01 r1 L5, r3 L4, r4 L1)
+- Every blade has a sharp pointed tip and sharp edges, starter and wooden
+  swords included; never a rounded or plank-shaped tip. `[tentative]`
+  (3D-01 r4, L1)
+- Enough modeled detail to read as quality: about 300–600 triangles was
+  "low quality". A common sword gets at least ~1,500 triangles (beveled
+  edges, layered guard, fuller, wrapped grip); a rare/legendary one at least
+  ~3,000 and must look clearly richer than the common ones. `[tentative]`
+  (3D-01 r4 L1, r5 L5)
+- The blade is fixed to the hilt: no spinning or floating blade. `[tentative]`
+  (3D-01 r2, L2)
+- Transparent (glass/crystal) blades are fine. (3D-01, user)
+
+### Functionality rules
+- Paused: no animations or effects for now; grade Looks only. (3D-01, user)
 
 Stated by the user (firm, not from grades):
 - Make 3D models in Blender, not from Roblox Parts. (3D-01 brief)
 - Use only Blender: model, animate and render previews (PNG/GIF) in Blender.
   Do not build or use custom renderers/emulators for 3D. (3D-01, user)
-- Weapons are scaled to the R6 character, ship with idle (hover, glint or
-  gentle glow pulse while held), equip and swing animations, and each result
-  is shown separately with a preview image and a GIF. (3D-01 brief)
+- Weapons are scaled to the R6 character. For now each result is only a
+  model: no animations, no effects. The preview is one image: an R6
+  character holding it, plus a close-up of it. (3D-01, user)
 
 Starting assumptions (unconfirmed, revise from feedback):
 - Clean silhouettes readable at gameplay distance.
@@ -281,6 +299,15 @@ evidence tag._
 - UI: too many popups and pulsing things at once ("יותר מדי popups ודברים
   שקופצים לעין וזה מסיח את הדעת"). (UI-03 r4, L6)
 - UI: dull neutral charcoal panel ("לא מושך מספיק את העין"). (UI-03 r2, L6)
+
+- 3D: swords shorter than ~4.5 studs: "not long enough". (3D-01 r1 L5, r3 L4, r4 L1)
+- 3D: a blunt, rounded plank of a blade: "not sharp, not long, low quality". (3D-01 r4, L1)
+- 3D: a spinning (floating) blade: "looks weird that the blade spins". (3D-01 r2, L2)
+- 3D: too little detail (300–600 triangles) for the sword's tier: "not
+  high quality enough for a sword of this level". (3D-01 r5, L5)
+- 3D: scripted Motor6D/C0 equip-idle-swing animations: "the animation just
+  doesn't look good", F1 on all five. (3D-01 r1–r5, F1)
+- 3D: previews from a self-built renderer instead of Blender. (3D-01, user)
 
 ## Successful design patterns and examples
 

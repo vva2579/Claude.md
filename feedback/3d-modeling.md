@@ -25,3 +25,6 @@ After grading, the user said (verbatim):
 Earlier in the same assignment (verbatim):
 > לא, אני רוצה שתעשה את זה בבלנדר.
 > ... תשתמש בבלנדר, רק בלנדר.
+
+Conclusions approved by the user (verbatim reply):
+> 1. תאשר ולא אכפת לי להב שקוף 2. מה שאתה חושב
