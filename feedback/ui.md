@@ -35,3 +35,17 @@ User's words, verbatim:
   And and bundles stand put
 
   Lacking animations"
+
+## UI-02: Store UIs v2 (kit v2: depth, glow, rainbow special, idle animation)
+
+Graded 2026-12-09 on the playtest page. L = Looks, F = Functionality.
+
+| Result | Name | L | F |
+|---|---|---|---|
+| r1 | Prism Deals | 6 | 6 |
+| r2 | Starlight Vault | 3 | 4 |
+| r3 | Ember Forge II | 3 | 7 |
+| r4 | Candy Pastel II | 4 | 6 |
+| r5 | Arcade Royale | 6 | 6 |
+
+User's words: no comments were written on any result.
