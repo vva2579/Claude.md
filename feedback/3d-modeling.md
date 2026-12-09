@@ -47,3 +47,18 @@ Graded on the bench page, 2026-12-09. Looks only (no animations by request).
 Conclusions approved; the user also said (verbatim):
 > אוקיי, תאשר את החוקים. מעכשיו כשאתה מציג את המודלים באתר, לא צריך דמות מחזיקה את החרב, שזה יהיה רק את החרב עצמה. ותעשה עכשיו 5 חרבות, זה לא חייב להיות ה5 חרבות האלה.
 (No answer on whether "הנדן" meant the hilt or a scabbard; recorded as the hilt.)
+
+## 3D-03: Five new swords, blade-first detail (Blender, sword-only preview, Looks only)
+
+Graded on the bench page, 2026-12-09.
+
+- r1 FrostSword (5.90 studs, 3,552 tris) — Looks 5/10
+  > לא יפה שהכול באותו צבע לגמרי
+- r2 DragonboneSword (5.84 studs, 4,065 tris) — Looks 7/10
+  > קונספט מיוחד ופרטים יפים ומושקעים גם בלהב וגם בנדן
+- r3 ShadowSword (5.80 studs, 3,538 tris) — Looks 2/10
+  > נראה מאוד לא איכותי ונראה וזול
+- r4 TideSword (5.61 studs, 4,366 tris) — Looks 3/10
+  > הקצה וצורת הלהב נראים זוועה חוץ מזה נראה טוב מאוד
+- r5 SunSword (6.00 studs, 5,314 tris) — Looks 6/10
+  > לא רע אבל אפשר טוב יותר
