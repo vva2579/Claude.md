@@ -91,6 +91,7 @@ Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
 | Assignment | Task | Grades (L/F per result) | Avg L | Avg F | Top lesson |
 |---|---|---|---|---|---|
 | UI-01 | Low-poly gamepass/product store, 5 variants | r1 5/2, r2 3/2, r3 4/2, r4 5/2, r5 5/2 | 4.4 | 2.0 | Special deal must be the star; UI must animate while idle |
+| UI-02 | Store v2: kit v2, idle animation, rainbow special | r1 6/6, r2 3/4, r3 3/7, r4 4/6, r5 6/6 | 4.4 | 5.8 | Idle motion works; violet + Fredoka wins, dark navy / brown / pastel lose |
 
 ---
 
@@ -184,7 +185,15 @@ Looks rules (from grades):
   (UI-01 r1, L5) (UI-01 r4, L5)
 - Default layout skeleton: Shop title, tab row, currency and red X along the
   top; featured banner with side deals; then sections. (UI-01 r1, L5)
+  (UI-02 r1, L6)
+- A dark neutral framed panel with a violet-magenta header, like the user's
+  reference screenshots, also works. (UI-02 r5, L6)
+- Lead color is violet/purple (special deal and/or header), font is
+  Fredoka One. Both L6 results did this. (UI-02 r1, L6) (UI-02 r5, L6)
   [tentative]
+- No dark night-navy chrome, no warm dark-brown panel, no Luckiest Guy.
+  (UI-02 r2, L3) (UI-02 r3, L3) (UI-01 r3, L4)
+- No light cream / pastel theme. (UI-02 r4, L4) [tentative]
 
 Functionality rules (from grades):
 - The UI must feel alive while idle, not only on interaction: shine sweeps
@@ -194,6 +203,13 @@ Functionality rules (from grades):
   (UI-01 r1-r5, F2)
 - Transitions: staggered card entrance on open, tab-switch transition,
   currency count-up; keep tweened hover and press. (UI-01 r1-r5, F2)
+- The idle animation layer works: it lifted F from 2 to about 6.
+  (UI-02 r1-r5, F4-7)
+- Tab navigation: a highlight that slides between tabs (vertical side
+  column) plus an animated scroll to the section. (UI-02 r3, F7)
+  [tentative]
+- A carousel must not page by itself while it is off screen. (UI-02 r2, F4)
+  [tentative]
 
 Starting assumptions (unconfirmed, revise from feedback):
 - Scale-based sizing with `UIAspectRatioConstraint` so layouts hold on phone
@@ -236,6 +252,8 @@ evidence tag._
   animations"). (UI-01 r1-r5, F2)
 - UI: flat, simple icons and frames ("more dedication to the base build of
   the ui frames", "shaping higher quality assets"). (UI-01 r1, L5) (UI-01 r4, L5)
+- UI: dark night-navy chrome. (UI-02 r2, L3)
+- UI: warm dark-brown panel with Luckiest Guy. (UI-02 r3, L3) (UI-01 r3, L4)
 
 ## Successful design patterns and examples
 
