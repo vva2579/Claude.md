@@ -1,0 +1,202 @@
+<title>Sword Grading Bench</title>
+<meta name="claude:search" content="A grading bench for five low-poly Roblox swords. Each sword shows an animated preview of its equip, idle and swing, a still close-up and its specs, with 1 to 10 buttons for Looks and Functionality and a comment box. Dark armory-style page with a weapon rack of tabs; it works like a review or scorecard sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training sheet the user grades quickly
+   IDEA an armory weapon rack: pick a sword off the rack, inspect it, stamp two grades
+   PICTURE the sword's animated GIF, large, on the dark display ground
+   COLOUR charcoal ground, warm ink, forge gold accent, steel blue for Functionality
+   TYPE Rubik 800 + Rubik (Hebrew and Latin)
+   LAYOUT laptop: rack across the top, GIF left two thirds, grading panel right; phone: rack, GIF, grades */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#15171c);--panel:light-dark(#ffffff,#1e2128);--ink:light-dark(#1d1b18,#f1ece4);--mute:light-dark(#6b645b,#a39b90);--line:light-dark(#e2dcd2,#2e323b);--gold:light-dark(#b67a12,#f0b43c);--steel:light-dark(#2f6fb3,#6fb0f0);--stage:#101217}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:clamp(18px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+h1{font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.tally{display:flex;gap:18px;font-size:15px;color:var(--mute)}
+.tally b{display:block;font-size:26px;color:var(--ink);font-weight:800;line-height:1.1}
+.rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:8px;cursor:pointer;text-align:start;font:inherit;display:grid;gap:6px}
+.tab:hover{border-color:var(--gold)}
+.tab[aria-selected=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.tab img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:right center;border-radius:9px;background:var(--stage);display:block}
+.tab .nm{font-weight:700;font-size:15px;line-height:1.2}
+.chips{display:flex;gap:6px;font-size:13px}
+.chip{padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.l.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.chip.f.on{background:var(--steel);border-color:var(--steel);color:#06121f}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.stage{background:var(--stage);border-radius:18px;overflow:hidden;position:relative}
+.stage img{display:block;width:100%;height:auto}
+.views{display:flex;gap:6px;padding:10px;background:#0b0d11}
+.views button{appearance:none;font:inherit;font-size:14px;border:1px solid #2c313b;background:#171a20;color:#d9d3c9;border-radius:99px;padding:6px 14px;cursor:pointer}
+.views button[aria-pressed=true]{background:#f0b43c;border-color:#f0b43c;color:#1a1408;font-weight:700}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.panel h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.spec{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px}
+.spec b{color:var(--ink);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+dt{font-weight:700;color:var(--gold);white-space:nowrap}
+dd{margin:0}
+.grade h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between}
+.grade h3 span{color:var(--mute);font-weight:400;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.nums button{appearance:none;font:inherit;font-weight:700;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.nums button:hover{border-color:var(--ink)}
+.L .nums button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.F .nums button[aria-pressed=true]{background:var(--steel);border-color:var(--steel);color:#06121f}
+textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.save{appearance:none;font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 22px;background:var(--gold);color:#1a1408;cursor:pointer}
+.save:disabled{opacity:.5;cursor:default}
+.nav{appearance:none;font:inherit;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer}
+#saved{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.rack{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tab{scroll-snap-align:start}.tab .nm{font-size:13px}.nums button{height:40px;font-size:14px}}
+</style>
+
+<div class="wrap" dir="rtl">
+  <header>
+    <div>
+      <h1>דירוג חרבות 3D-01</h1>
+      <p class="sub">חמש חרבות low-poly מ-Blender לדמות R6. לכל חרב: מראה (L) ופונקציונליות (F), 1 עד 10.</p>
+    </div>
+    <div class="tally"><div><b id="done">0/5</b>דורגו</div><div><b id="avgL">–</b>ממוצע L</div><div><b id="avgF">–</b>ממוצע F</div></div>
+  </header>
+
+  <nav class="rack" id="rack" role="tablist" aria-label="חרבות"></nav>
+
+  <section class="main">
+    <div class="stage">
+      <img id="media" alt="">
+      <div class="views">
+        <button id="vGif" aria-pressed="true">אנימציה (GIF)</button>
+        <button id="vPng" aria-pressed="false">ביד + תקריב</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div>
+        <h2 id="name"></h2>
+        <div class="spec" id="spec"></div>
+      </div>
+      <dl id="desc"></dl>
+      <div class="grade L"><h3>מראה (Looks) <span>צורה, פרופורציה, צבע, חומרים</span></h3><div class="nums" id="numsL"></div></div>
+      <div class="grade F"><h3>פונקציונליות <span>האנימציות: equip, idle, swing</span></h3><div class="nums" id="numsF"></div></div>
+      <label for="comment" style="font-weight:700">הערות (מה אהבת, מה לא)</label>
+      <textarea id="comment" placeholder="למשל: הלהב רחב מדי, ה-swing מהיר וטוב"></textarea>
+      <div class="act">
+        <button class="save" id="save">שמור ציון</button>
+        <button class="nav" id="next">החרב הבאה ←</button>
+        <span id="saved"></span>
+      </div>
+    </div>
+  </section>
+  <p class="note">התמונות וה-GIF הם תצוגה מקדימה של המודלים מ-Blender עם סקריפט ההגדרה. הציונים נשמרים כאן ו-Claude קורא אותם ישירות.</p>
+</div>
+
+<script>
+{
+const ASG = '3D-01'
+const SWORDS = [
+  { n: 1, name: 'חרב אבירים קלאסית', id: 'KnightSword', len: '4.32', tris: 324, parts: 9,
+    idle: 'נצנוץ אור עובר לאורך הלהב כל כמה שניות, נדנוד נשימה עדין', equip: 'נשלפת מהמותן עם תנועת הצדעה קטנה', swing: 'קומבו: חיתוך אלכסוני ואז backhand, שובל כסוף' },
+  { n: 2, name: 'חרב קריסטל קסומה', id: 'CrystalSword', len: '4.54', tris: 346, parts: 12,
+    idle: 'הלהב מרחף ומסתובב מעל הניצב, 3 רסיסים מקיפים, ליבה פועמת, נצנוצים', equip: 'הלהב עולה מתוך הניצב והרסיסים מסתחררים פנימה', swing: 'קומבו זורם: סוויפ ואז חיתוך עולה, שובל תכלת' },
+  { n: 3, name: 'חרב אש', id: 'FlameSword', len: '4.42', tris: 486, parts: 11,
+    idle: 'ליבה מותכת מהבהבת ופועמת, להבות על הלהב, גיצים עולים', equip: 'הליבה נדלקת מהניצב עד הקצה ואז התלקחות', swing: 'קומבו כבד: מכה מלמעלה ואז סוויפ רחב, שובל אש ופיצוץ גיצים' },
+  { n: 4, name: 'חרב עץ התחלתית', id: 'WoodenSword', len: '3.52', tris: 308, parts: 8,
+    idle: 'נדנוד קופצני, וכל כמה שניות סיבוב שובב ביד', equip: 'מתהפכת באוויר ונתפסת ביד', swing: 'קומבו מצויר: "בונק" מלמעלה ואז מכת מחבט, ענן אבק' },
+  { n: 5, name: 'חרב אגדית נדירה', id: 'LegendarySword', len: '5.15', tris: 586, parts: 16,
+    idle: 'גל רונות סגולות עולה בלהב, אבן הלב פועמת, הילת זהב מרחפת, נצנוצים', equip: 'מורמת לשמיים עם הבזק אור ואז יורדת', swing: 'קומבו גדול: אלכסון ואז backhand רחב, שובל זהב-סגול' },
+]
+const $ = (id) => document.getElementById(id)
+const key = (n) => `${ASG}-r${n}`
+const grades = {}
+let cur = 1, view = 'gif', db = null, me = null
+let draft = { looks: null, functionality: null }
+const stamp = () => { const d = new Date(), p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}` }
+
+function drawRack() {
+  $('rack').innerHTML = SWORDS.map((s) => {
+    const g = grades[key(s.n)] || {}
+    return `<button class="tab" role="tab" data-n="${s.n}" aria-selected="${s.n === cur}">
+      <img src="media/r${s.n}.png" alt="" loading="lazy">
+      <span class="nm">${s.n}. ${s.name}</span>
+      <span class="chips"><span class="chip l ${g.looks ? 'on' : ''}">L ${g.looks ?? '–'}</span><span class="chip f ${g.functionality ? 'on' : ''}">F ${g.functionality ?? '–'}</span></span>
+    </button>`
+  }).join('')
+  const done = SWORDS.filter((s) => grades[key(s.n)]?.looks && grades[key(s.n)]?.functionality)
+  $('done').textContent = `${done.length}/5`
+  const avg = (k) => { const v = SWORDS.map((s) => grades[key(s.n)]?.[k]).filter((x) => x); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '–' }
+  $('avgL').textContent = avg('looks')
+  $('avgF').textContent = avg('functionality')
+}
+function paintNums() {
+  for (const [id, k] of [['numsL', 'looks'], ['numsF', 'functionality']]) {
+    for (const b of $(id).children) b.setAttribute('aria-pressed', String(Number(b.dataset.v) === draft[k]))
+  }
+  $('save').disabled = !(draft.looks && draft.functionality)
+}
+function showMedia() {
+  $('media').src = `media/r${cur}.${view}`
+  $('media').alt = view === 'gif' ? 'אנימציה: equip, idle, swing' : 'החרב ביד ובתקריב'
+  $('vGif').setAttribute('aria-pressed', String(view === 'gif'))
+  $('vPng').setAttribute('aria-pressed', String(view === 'png'))
+}
+function loadCard() {
+  const s = SWORDS[cur - 1]
+  const g = grades[key(cur)] || {}
+  draft = { looks: g.looks ?? null, functionality: g.functionality ?? null }
+  $('name').textContent = `${s.n}. ${s.name}`
+  $('spec').innerHTML = `<span>אורך <b>${s.len} studs</b></span><span>R6 = 5 studs</span><span><b>${s.parts}</b> חלקים</span><span><b>${s.tris}</b> משולשים</span><span dir="ltr">${s.id}.fbx</span>`
+  $('desc').innerHTML = `<dt>Idle</dt><dd>${s.idle}</dd><dt>Equip</dt><dd>${s.equip}</dd><dt>Swing</dt><dd>${s.swing}</dd>`
+  $('comment').value = g.comment || ''
+  $('saved').textContent = g.savedAt ? `נשמר ${g.savedAt}` : ''
+  showMedia()
+  paintNums()
+  drawRack()
+}
+for (const [id, k] of [['numsL', 'looks'], ['numsF', 'functionality']]) {
+  $(id).innerHTML = Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')
+  $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; draft[k] = Number(b.dataset.v); paintNums() })
+}
+$('rack').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b) return; cur = Number(b.dataset.n); loadCard() })
+$('vGif').addEventListener('click', () => { view = 'gif'; showMedia() })
+$('vPng').addEventListener('click', () => { view = 'png'; showMedia() })
+$('next').addEventListener('click', () => { cur = cur % 5 + 1; loadCard() })
+$('save').addEventListener('click', async () => {
+  const s = SWORDS[cur - 1]
+  const rec = { assignment: ASG, result: s.n, name: s.id, looks: draft.looks, functionality: draft.functionality, comment: $('comment').value.trim(), savedAt: stamp() }
+  grades[key(s.n)] = rec
+  drawRack()
+  if (!db) { $('saved').textContent = 'לא הצלחתי לשמור. כתוב לי את הציונים בצ׳אט.'; return }
+  $('save').disabled = true
+  $('saved').textContent = 'שומר…'
+  try {
+    await db.doc(`grades/${key(s.n)}`).set(me ? { ...rec, by: me } : rec)
+    $('saved').textContent = `נשמר ${rec.savedAt}. Claude יכול לקרוא אותו.`
+  } catch (e) {
+    $('saved').textContent = `לא נשמר (${e && e.code ? e.code : 'error'}). כתוב לי את הציונים בצ׳אט.`
+  }
+  paintNums()
+})
+loadCard()
+;(async () => {
+  try { const user = await window.claude?.use?.('user'); me = user ? await user.id() : null } catch {}
+  db = await window.claude?.use?.('db')
+  if (!db) return
+  db.collection('grades').onSnapshot((snap) => {
+    for (const d of snap.docs) { const v = d.data() || {}; if (v.assignment === ASG && v.result) grades[key(v.result)] = v }
+    drawRack()
+    const g = grades[key(cur)]
+    if (g && !draft.looks && !draft.functionality) loadCard()
+  }, () => {})
+})()
+}
+</script>
