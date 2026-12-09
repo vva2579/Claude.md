@@ -92,6 +92,7 @@ Grades per result as `L/F` (Looks/Functionality), e.g. `r1 8/5, r2 6/7`.
 |---|---|---|---|---|---|
 | UI-01 | Low-poly gamepass/product store, 5 variants | r1 5/2, r2 3/2, r3 4/2, r4 5/2, r5 5/2 | 4.4 | 2.0 | Special deal must be the star; UI must animate while idle |
 | UI-02 | Store v2: kit v2, idle animation, rainbow special | r1 6/6, r2 3/4, r3 3/7, r4 4/6, r5 6/6 | 4.4 | 5.8 | Idle motion works; violet + Fredoka wins, dark navy / brown / pastel lose |
+| UI-03 | Store v3: violet lead, side tabs, purchase burst | r1 6/5, r2 6/6, r3 7/7, r4 6/6, r5 4/4 | 5.8 | 5.6 | Opaque colored panel, side tabs, calm motion; no transparency or popup overload |
 
 ---
 
@@ -185,7 +186,16 @@ Looks rules (from grades):
   (UI-01 r1, L5) (UI-01 r4, L5)
 - Default layout skeleton: Shop title, tab row, currency and red X along the
   top; featured banner with side deals; then sections. (UI-01 r1, L5)
-  (UI-02 r1, L6)
+  (UI-02 r1, L6). The skeleton always sits inside a panel; the no-panel
+  variant is dropped. (UI-03 r1, L6)
+- All content sits on a solid, opaque panel; the game never shows through
+  the gaps between cards. No-panel floating layouts read as "scattered" and
+  "transparent". (UI-03 r1, L6) (UI-03 r3, L7) (UI-03 r5, L4)
+- The panel carries color (e.g. a violet-tinted body), not dull neutral
+  charcoal ("not eye-catching enough"). (UI-03 r2, L6) [tentative]
+- Attention budget: at most 2 pulsing/popping elements at once (the special
+  deal's tag plus one); ribbons and tags on other cards stay still.
+  (UI-03 r4, L6) (UI-03 r5, L4)
 - A dark neutral framed panel with a violet-magenta header, like the user's
   reference screenshots, also works. (UI-02 r5, L6)
 - Lead color is violet/purple (special deal and/or header), font is
@@ -205,9 +215,12 @@ Functionality rules (from grades):
   currency count-up; keep tweened hover and press. (UI-01 r1-r5, F2)
 - The idle animation layer works: it lifted F from 2 to about 6.
   (UI-02 r1-r5, F4-7)
-- Tab navigation: a highlight that slides between tabs (vertical side
-  column) plus an animated scroll to the section. (UI-02 r3, F7)
-  [tentative]
+- Tab navigation: a vertical side tab column with a highlight that slides
+  between tabs, plus an animated scroll to the section. (UI-02 r3, F7)
+  (UI-03 r3, F7)
+- Calm motion: idle motion yes, but one effect per element and no extra
+  layers of entrance slides and bounces; piling on motion scored F4.
+  (UI-03 r5, F4) [tentative]
 - A carousel must not page by itself while it is off screen. (UI-02 r2, F4)
   [tentative]
 
@@ -254,6 +267,11 @@ evidence tag._
   the ui frames", "shaping higher quality assets"). (UI-01 r1, L5) (UI-01 r4, L5)
 - UI: dark night-navy chrome. (UI-02 r2, L3)
 - UI: warm dark-brown panel with Luckiest Guy. (UI-02 r3, L3) (UI-01 r3, L4)
+- UI: transparent / floating layout with no panel ("מפוזר מדי", "מבולגן
+  ושקוף"). (UI-03 r1, L6) (UI-03 r5, L4)
+- UI: too many popups and pulsing things at once ("יותר מדי popups ודברים
+  שקופצים לעין וזה מסיח את הדעת"). (UI-03 r4, L6)
+- UI: dull neutral charcoal panel ("לא מושך מספיק את העין"). (UI-03 r2, L6)
 
 ## Successful design patterns and examples
 
