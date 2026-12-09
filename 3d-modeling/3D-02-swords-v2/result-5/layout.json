@@ -1,0 +1,365 @@
+{
+ "model": "LegendarySword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.1,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    74,
+    36,
+    116
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1532
+  },
+  "GoldRing1": {
+   "size": [
+    0.34,
+    0.08,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "GoldRing2": {
+   "size": [
+    0.34,
+    0.08,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "GoldRing3": {
+   "size": [
+    0.34,
+    0.08,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    0.52,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "Pommel": {
+   "size": [
+    0.44,
+    0.28,
+    0.44
+   ],
+   "pos": [
+    0.0,
+    -0.78,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 92
+  },
+  "Crown": {
+   "size": [
+    0.4,
+    0.15,
+    0.3464
+   ],
+   "pos": [
+    0.0,
+    -0.975,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 0
+  },
+  "PommelGem": {
+   "size": [
+    0.22,
+    0.18,
+    0.22
+   ],
+   "pos": [
+    0.0,
+    -0.99,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 32
+  },
+  "GuardBar": {
+   "size": [
+    1.24,
+    0.3506,
+    0.3548
+   ],
+   "pos": [
+    0.0,
+    0.7112,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 108
+  },
+  "Wings": {
+   "size": [
+    2.6011,
+    0.9897,
+    0.13
+   ],
+   "pos": [
+    0.0,
+    1.0117,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 432
+  },
+  "GemSetting": {
+   "size": [
+    0.48,
+    0.48,
+    0.4
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 92
+  },
+  "HeartGem": {
+   "size": [
+    0.3614,
+    0.38,
+    0.513
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "Blade": {
+   "size": [
+    0.6182,
+    4.12,
+    0.13
+   ],
+   "pos": [
+    0.0,
+    2.86,
+    -0.0
+   ],
+   "color": [
+    238,
+    241,
+    248
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 698
+  },
+  "Inlay": {
+   "size": [
+    0.165,
+    3.18,
+    0.098
+   ],
+   "pos": [
+    0.0,
+    2.51,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 16
+  },
+  "Rune1": {
+   "size": [
+    0.1212,
+    0.14,
+    0.1294
+   ],
+   "pos": [
+    0.0,
+    1.45,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Rune2": {
+   "size": [
+    0.1212,
+    0.14,
+    0.1294
+   ],
+   "pos": [
+    0.0,
+    2.0,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Rune3": {
+   "size": [
+    0.1212,
+    0.14,
+    0.1294
+   ],
+   "pos": [
+    0.0,
+    2.55,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Rune4": {
+   "size": [
+    0.1212,
+    0.14,
+    0.1294
+   ],
+   "pos": [
+    0.0,
+    3.1,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Rune5": {
+   "size": [
+    0.1212,
+    0.14,
+    0.1294
+   ],
+   "pos": [
+    0.0,
+    3.65,
+    -0.0
+   ],
+   "color": [
+    170,
+    92,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  }
+ }
+}

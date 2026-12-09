@@ -1,0 +1,185 @@
+{
+ "model": "KnightSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.06,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    92,
+    56,
+    36
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1388
+  },
+  "FerruleLow": {
+   "size": [
+    0.2994,
+    0.12,
+    0.2994
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "FerruleHigh": {
+   "size": [
+    0.3091,
+    0.12,
+    0.3091
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 68
+  },
+  "Pommel": {
+   "size": [
+    0.46,
+    0.4485,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    -0.86,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 108
+  },
+  "PommelBoss": {
+   "size": [
+    0.2,
+    0.2,
+    0.28
+   ],
+   "pos": [
+    0.0,
+    -0.86,
+    -0.0
+   ],
+   "color": [
+    232,
+    196,
+    110
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "Guard": {
+   "size": [
+    1.84,
+    0.2501,
+    0.2945
+   ],
+   "pos": [
+    0.0,
+    0.6869,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 140
+  },
+  "Finials": {
+   "size": [
+    2.1712,
+    0.18,
+    0.18
+   ],
+   "pos": [
+    0.0,
+    0.77,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 160
+  },
+  "Langet": {
+   "size": [
+    0.3,
+    0.4,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    -0.0
+   ],
+   "color": [
+    214,
+    168,
+    72
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 46
+  },
+  "Blade": {
+   "size": [
+    0.52,
+    3.96,
+    0.12
+   ],
+   "pos": [
+    0.0,
+    2.7,
+    -0.0
+   ],
+   "color": [
+    200,
+    206,
+    216
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 586
+  }
+ }
+}

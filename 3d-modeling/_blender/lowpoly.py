@@ -55,7 +55,7 @@ def _material(name, rgb, mat, transparency):
     bsdf.inputs['Roughness'].default_value = look['roughness']
     if mat == 'Neon':
         bsdf.inputs['Emission Color'].default_value = lin
-        bsdf.inputs['Emission Strength'].default_value = 3.0
+        bsdf.inputs['Emission Strength'].default_value = 0.9
     alpha = 1 - transparency
     if mat == 'Glass':
         alpha = min(alpha, 0.6)
@@ -150,6 +150,52 @@ def hexblade(w, t, flat=0.35):
     return [(w / 2, 0), (f, t / 2), (-f, t / 2), (-w / 2, 0), (-f, -t / 2), (f, -t / 2)]
 
 
+def bladesec(w, t, fw=0.0, fd=0.0, bevel=0.07):
+    """Blade cross-section (14 points): sharp edges at +-w/2, a secondary
+    edge bevel `bevel` wide, flat faces, and a fuller groove fw wide and fd
+    deep on both faces (fd=0: no fuller)."""
+    h = t / 2
+    b = min(bevel, w * 0.3)
+    fw = min(fw, w - 2 * b - 0.02)
+    top = [(w / 2, 0), (w / 2 - b, h)]
+    if fw > 0:
+        top += [(fw / 2 + fd * 0.8, h), (fw / 2, h - fd), (-fw / 2, h - fd), (-fw / 2 - fd * 0.8, h)]
+    else:
+        top += [(w * 0.12, h), (w * 0.04, h), (-w * 0.04, h), (-w * 0.12, h)]
+    top += [(-w / 2 + b, h)]
+    bottom = [(x, -z) for (x, z) in reversed(top[1:])]
+    return top + [(-w / 2, 0)] + bottom
+
+
+def blade(profile, t, tip_y, fuller=None, bevel=0.07, step=0.22):
+    """Straight blade from a width profile [(y, w), ...] (interpolated every
+    `step` studs) to a sharp point at tip_y. fuller=(y0, y1, width, depth)
+    cuts a groove on both faces, easing in and out over 0.2 studs."""
+    ys = []
+    y = profile[0][0]
+    while y < profile[-1][0] - 1e-6:
+        ys.append(y)
+        y += step
+    ys.append(profile[-1][0])
+    if fuller:
+        ys = sorted(set(ys + [fuller[0], fuller[0] + 0.2, fuller[1] - 0.2, fuller[1]]))
+
+    def width(y):
+        for (a, wa), (b, wb) in zip(profile, profile[1:]):
+            if a <= y <= b:
+                return wa + (wb - wa) * (y - a) / max(b - a, 1e-6)
+        return profile[-1][1]
+
+    rings = []
+    for y in ys:
+        fw = fd = 0.0
+        if fuller and fuller[0] <= y <= fuller[1]:
+            k = min(1.0, (y - fuller[0]) / 0.2, (fuller[1] - y) / 0.2)
+            fw, fd = fuller[2], fuller[3] * max(k, 0.0)
+        rings.append((y, bladesec(width(y), t, fw if fd > 0 else 0, fd, bevel)))
+    return loft(rings, apex_end=(tip_y, 0, 0))
+
+
 def diamond(w, t):
     return [(w / 2, 0), (0, t / 2), (-w / 2, 0), (0, -t / 2)]
 
@@ -160,6 +206,21 @@ def rect(w, t, chamfer=0.0):
     c = chamfer
     return [(w / 2, t / 2 - c), (w / 2 - c, t / 2), (-w / 2 + c, t / 2), (-w / 2, t / 2 - c),
             (-w / 2, -t / 2 + c), (-w / 2 + c, -t / 2), (w / 2 - c, -t / 2), (w / 2, -t / 2 + c)]
+
+
+def ribbed(y0, y1, r, n=12, step=0.075, depth=0.014):
+    """Wrapped grip: an n-gon tube whose radius steps in and out every
+    `step` studs, like leather or cord windings."""
+    rings = []
+    k = 0
+    y = y0
+    while y < y1 - 1e-6:
+        rr = r if k % 2 == 0 else r - depth
+        rings.append((y, ngon(rr, n, math.pi / n)))
+        rings.append((min(y + step * 0.5, y1), ngon(rr, n, math.pi / n)))
+        y += step * 0.5
+        k += 1
+    return loft(rings)
 
 
 def box(cx, cy, cz, sx, sy, sz):
@@ -235,7 +296,7 @@ def translate(mesh, dx=0.0, dy=0.0, dz=0.0):
 
 
 # ------------------------------------------------------------ export
-def export(out_dir, model_name, blend=True):
+def export(out_dir, model_name, blend=True, glb=True):
     """Writes <model_name>.fbx (Studio Import 3D), sword.glb (preview),
     <model_name>.blend and layout.json (sizes/positions/colors per part)."""
     os.makedirs(out_dir, exist_ok=True)
@@ -263,9 +324,10 @@ def export(out_dir, model_name, blend=True):
         object_types={'MESH'}, axis_forward='-Z', axis_up='Y', apply_unit_scale=True,
         apply_scale_options='FBX_SCALE_ALL', mesh_smooth_type='FACE', bake_space_transform=False,
         add_leaf_bones=False, path_mode='STRIP')
-    bpy.ops.export_scene.gltf(
-        filepath=os.path.join(out_dir, 'sword.glb'), export_format='GLB', export_yup=True,
-        export_apply=True, use_selection=True, export_normals=True)
+    if glb:
+        bpy.ops.export_scene.gltf(
+            filepath=os.path.join(out_dir, 'sword.glb'), export_format='GLB', export_yup=True,
+            export_apply=True, use_selection=True, export_normals=True)
     if blend:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, model_name + '.blend'), compress=True)
     tris = sum(v['tris'] for v in layout.values())

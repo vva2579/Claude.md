@@ -1,0 +1,245 @@
+{
+ "model": "FlameSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.06,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    128,
+    30,
+    24
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1388
+  },
+  "Band1": {
+   "size": [
+    0.3049,
+    0.09,
+    0.3049
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Band2": {
+   "size": [
+    0.3049,
+    0.09,
+    0.3049
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Band3": {
+   "size": [
+    0.3049,
+    0.09,
+    0.3049
+   ],
+   "pos": [
+    0.0,
+    0.53,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Pommel": {
+   "size": [
+    0.36,
+    0.44,
+    0.3118
+   ],
+   "pos": [
+    0.0,
+    -0.86,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 34
+  },
+  "PommelProngs": {
+   "size": [
+    0.375,
+    0.12,
+    0.433
+   ],
+   "pos": [
+    0.0625,
+    -0.86,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 0
+  },
+  "GuardBlock": {
+   "size": [
+    0.7,
+    0.24,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Horns": {
+   "size": [
+    1.6884,
+    0.4985,
+    0.2379
+   ],
+   "pos": [
+    0.0001,
+    0.8193,
+    -0.0
+   ],
+   "color": [
+    78,
+    72,
+    76
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 196
+  },
+  "GuardGem": {
+   "size": [
+    0.1905,
+    0.22,
+    0.417
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    255,
+    120,
+    30
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Blade": {
+   "size": [
+    0.63,
+    3.92,
+    0.12
+   ],
+   "pos": [
+    0.0,
+    2.74,
+    -0.0
+   ],
+   "color": [
+    46,
+    38,
+    42
+   ],
+   "material": "Slate",
+   "transparency": 0.0,
+   "tris": 754
+  },
+  "Core": {
+   "size": [
+    0.13,
+    3.61,
+    0.126
+   ],
+   "pos": [
+    0.0,
+    2.645,
+    -0.0
+   ],
+   "color": [
+    255,
+    120,
+    30
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 362
+  },
+  "Cracks": {
+   "size": [
+    0.3622,
+    2.44,
+    0.128
+   ],
+   "pos": [
+    0.0,
+    2.4387,
+    -0.0
+   ],
+   "color": [
+    255,
+    120,
+    30
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 60
+  }
+ }
+}

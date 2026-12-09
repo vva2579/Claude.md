@@ -1,0 +1,245 @@
+{
+ "model": "CrystalSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2283,
+    1.06,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    36,
+    42,
+    80
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1156
+  },
+  "CollarLow": {
+   "size": [
+    0.33,
+    0.1,
+    0.3138
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "CollarHigh": {
+   "size": [
+    0.33,
+    0.1,
+    0.3138
+   ],
+   "pos": [
+    0.0,
+    0.53,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "PommelCup": {
+   "size": [
+    0.32,
+    0.13,
+    0.32
+   ],
+   "pos": [
+    0.0,
+    -0.715,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "PommelClaws": {
+   "size": [
+    0.2687,
+    0.228,
+    0.2687
+   ],
+   "pos": [
+    0.0,
+    -0.894,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 0
+  },
+  "PommelCrystal": {
+   "size": [
+    0.22,
+    0.38,
+    0.1905
+   ],
+   "pos": [
+    0.0,
+    -0.89,
+    -0.0
+   ],
+   "color": [
+    120,
+    224,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.15,
+   "tris": 24
+  },
+  "Guard": {
+   "size": [
+    1.72,
+    0.5194,
+    0.3326
+   ],
+   "pos": [
+    0.0,
+    0.8019,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 140
+  },
+  "GuardCrystals": {
+   "size": [
+    2.07,
+    0.24,
+    0.0953
+   ],
+   "pos": [
+    0.0,
+    1.12,
+    -0.0
+   ],
+   "color": [
+    120,
+    224,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.15,
+   "tris": 44
+  },
+  "Socket": {
+   "size": [
+    0.55,
+    0.2,
+    0.308
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    -0.0
+   ],
+   "color": [
+    210,
+    218,
+    232
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 44
+  },
+  "Blade": {
+   "size": [
+    0.572,
+    4.03,
+    0.1848
+   ],
+   "pos": [
+    0.0,
+    2.835,
+    -0.0
+   ],
+   "color": [
+    120,
+    224,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.18,
+   "tris": 78
+  },
+  "BladeCore": {
+   "size": [
+    0.182,
+    3.4,
+    0.0588
+   ],
+   "pos": [
+    0.0,
+    2.6,
+    -0.0
+   ],
+   "color": [
+    40,
+    150,
+    220
+   ],
+   "material": "Glass",
+   "transparency": 0.05,
+   "tris": 30
+  },
+  "Growths": {
+   "size": [
+    0.421,
+    0.5114,
+    0.3026
+   ],
+   "pos": [
+    0.0209,
+    1.087,
+    0.0012
+   ],
+   "color": [
+    120,
+    224,
+    255
+   ],
+   "material": "Glass",
+   "transparency": 0.15,
+   "tris": 88
+  }
+ }
+}

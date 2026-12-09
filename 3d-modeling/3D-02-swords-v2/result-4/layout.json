@@ -1,0 +1,125 @@
+{
+ "model": "WoodenSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2378,
+    1.0,
+    0.25
+   ],
+   "pos": [
+    0.0,
+    -0.02,
+    -0.0
+   ],
+   "color": [
+    110,
+    72,
+    44
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 916
+  },
+  "Pommel": {
+   "size": [
+    0.36,
+    0.3,
+    0.3424
+   ],
+   "pos": [
+    0.0,
+    -0.67,
+    -0.0
+   ],
+   "color": [
+    122,
+    82,
+    50
+   ],
+   "material": "Wood",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "PommelCap": {
+   "size": [
+    0.27,
+    0.1,
+    0.2568
+   ],
+   "pos": [
+    0.0,
+    -0.87,
+    -0.0
+   ],
+   "color": [
+    86,
+    86,
+    92
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 38
+  },
+  "Guard": {
+   "size": [
+    1.48,
+    0.19,
+    0.3
+   ],
+   "pos": [
+    0.0,
+    0.6,
+    -0.0
+   ],
+   "color": [
+    122,
+    82,
+    50
+   ],
+   "material": "Wood",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "Rivets": {
+   "size": [
+    0.99,
+    0.09,
+    0.35
+   ],
+   "pos": [
+    0.0,
+    0.6,
+    -0.0
+   ],
+   "color": [
+    86,
+    86,
+    92
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 112
+  },
+  "Blade": {
+   "size": [
+    0.5,
+    3.71,
+    0.15
+   ],
+   "pos": [
+    0.0,
+    2.545,
+    -0.0
+   ],
+   "color": [
+    196,
+    150,
+    98
+   ],
+   "material": "Wood",
+   "transparency": 0.0,
+   "tris": 558
+  }
+ }
+}
