@@ -1,0 +1,165 @@
+{
+ "model": "EmberScepter",
+ "parts": {
+  "Shaft": {
+   "size": [
+    0.1884,
+    2.75,
+    0.1895
+   ],
+   "pos": [
+    -0.0002,
+    0.275,
+    -0.0002
+   ],
+   "color": [
+    40,
+    32,
+    30
+   ],
+   "material": "Wood",
+   "transparency": 0.0,
+   "tris": 318
+  },
+  "Grip": {
+   "size": [
+    0.194,
+    0.9,
+    0.194
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "color": [
+    92,
+    54,
+    40
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 636
+  },
+  "CopperBands": {
+   "size": [
+    0.2328,
+    1.78,
+    0.2364
+   ],
+   "pos": [
+    0.0036,
+    0.35,
+    -0.0
+   ],
+   "color": [
+    196,
+    108,
+    60
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 150
+  },
+  "Foot": {
+   "size": [
+    0.1901,
+    0.2,
+    0.195
+   ],
+   "pos": [
+    0.005,
+    -1.2,
+    -0.0
+   ],
+   "color": [
+    86,
+    82,
+    86
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 26
+  },
+  "Cup": {
+   "size": [
+    0.34,
+    0.22,
+    0.3234
+   ],
+   "pos": [
+    0.0,
+    1.81,
+    -0.0
+   ],
+   "color": [
+    86,
+    82,
+    86
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "FlameCage": {
+   "size": [
+    0.5468,
+    0.8602,
+    0.565
+   ],
+   "pos": [
+    0.0256,
+    2.2899,
+    -0.0
+   ],
+   "color": [
+    86,
+    82,
+    86
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 290
+  },
+  "EmberOrb": {
+   "size": [
+    0.3234,
+    0.34,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    2.22,
+    -0.0
+   ],
+   "color": [
+    255,
+    116,
+    28
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 80
+  },
+  "OrbShell": {
+   "size": [
+    0.3578,
+    0.4,
+    0.3403
+   ],
+   "pos": [
+    0.0,
+    2.22,
+    -0.0
+   ],
+   "color": [
+    255,
+    186,
+    90
+   ],
+   "material": "Glass",
+   "transparency": 0.1,
+   "tris": 20
+  }
+ }
+}

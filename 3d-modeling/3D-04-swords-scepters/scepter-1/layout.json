@@ -1,0 +1,165 @@
+{
+ "model": "ArcaneScepter",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.1902,
+    1.0,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "color": [
+    34,
+    44,
+    116
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1156
+  },
+  "Shaft": {
+   "size": [
+    0.18,
+    2.75,
+    0.1712
+   ],
+   "pos": [
+    0.0,
+    0.325,
+    -0.0
+   ],
+   "color": [
+    34,
+    44,
+    116
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "GoldBands": {
+   "size": [
+    0.25,
+    2.08,
+    0.2378
+   ],
+   "pos": [
+    0.0,
+    0.45,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 224
+  },
+  "Ferrule": {
+   "size": [
+    0.22,
+    0.28,
+    0.22
+   ],
+   "pos": [
+    0.0,
+    -1.16,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 30
+  },
+  "Cup": {
+   "size": [
+    0.4,
+    0.22,
+    0.4
+   ],
+   "pos": [
+    0.0,
+    1.79,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 92
+  },
+  "Claws": {
+   "size": [
+    0.3744,
+    0.7732,
+    0.3673
+   ],
+   "pos": [
+    0.0,
+    2.2334,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 472
+  },
+  "Crystal": {
+   "size": [
+    0.44,
+    0.94,
+    0.44
+   ],
+   "pos": [
+    0.0,
+    2.31,
+    -0.0
+   ],
+   "color": [
+    150,
+    80,
+    240
+   ],
+   "material": "Glass",
+   "transparency": 0.06,
+   "tris": 48
+  },
+  "Halo": {
+   "size": [
+    0.72,
+    0.21,
+    0.72
+   ],
+   "pos": [
+    0.0,
+    2.25,
+    -0.0
+   ],
+   "color": [
+    244,
+    192,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 128
+  }
+ }
+}

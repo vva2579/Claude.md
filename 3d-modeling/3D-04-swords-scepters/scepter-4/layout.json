@@ -1,0 +1,185 @@
+{
+ "model": "MoonScepter",
+ "parts": {
+  "Shaft": {
+   "size": [
+    0.18,
+    2.8,
+    0.1712
+   ],
+   "pos": [
+    0.0,
+    0.3,
+    -0.0
+   ],
+   "color": [
+    30,
+    36,
+    84
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "Grip": {
+   "size": [
+    0.1902,
+    1.0,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "color": [
+    30,
+    36,
+    84
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1156
+  },
+  "SilverBands": {
+   "size": [
+    0.24,
+    1.78,
+    0.2283
+   ],
+   "pos": [
+    0.0,
+    0.3,
+    -0.0
+   ],
+   "color": [
+    214,
+    222,
+    236
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 168
+  },
+  "Foot": {
+   "size": [
+    0.2,
+    0.24,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    -1.2,
+    -0.0
+   ],
+   "color": [
+    214,
+    222,
+    236
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 30
+  },
+  "Stars": {
+   "size": [
+    0.2331,
+    0.89,
+    0.2342
+   ],
+   "pos": [
+    -0.0015,
+    1.15,
+    0.0004
+   ],
+   "color": [
+    214,
+    222,
+    236
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 88
+  },
+  "Neck": {
+   "size": [
+    0.26,
+    0.18,
+    0.2473
+   ],
+   "pos": [
+    0.0,
+    1.77,
+    -0.0
+   ],
+   "color": [
+    214,
+    222,
+    236
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "Crescent": {
+   "size": [
+    0.67,
+    0.8354,
+    0.16
+   ],
+   "pos": [
+    0.025,
+    2.25,
+    -0.0
+   ],
+   "color": [
+    214,
+    222,
+    236
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 332
+  },
+  "Star": {
+   "size": [
+    0.3234,
+    0.3075,
+    0.14
+   ],
+   "pos": [
+    0.1,
+    2.2662,
+    -0.0
+   ],
+   "color": [
+    246,
+    196,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 76
+  },
+  "Moonstone": {
+   "size": [
+    0.0924,
+    0.0924,
+    0.175
+   ],
+   "pos": [
+    0.1,
+    2.25,
+    -0.0
+   ],
+   "color": [
+    170,
+    220,
+    255
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 60
+  }
+ }
+}

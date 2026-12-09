@@ -1,0 +1,225 @@
+{
+ "model": "SerpentSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2187,
+    1.06,
+    0.23
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    20,
+    84,
+    56
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1076
+  },
+  "Coil": {
+   "size": [
+    0.3484,
+    1.1319,
+    0.349
+   ],
+   "pos": [
+    0.0006,
+    -0.0257,
+    -0.0005
+   ],
+   "color": [
+    36,
+    148,
+    92
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 1036
+  },
+  "Rattle": {
+   "size": [
+    0.24,
+    0.495,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    -0.8475,
+    -0.0
+   ],
+   "color": [
+    236,
+    184,
+    64
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 240
+  },
+  "Hood": {
+   "size": [
+    1.0652,
+    0.84,
+    0.34
+   ],
+   "pos": [
+    0.0,
+    0.82,
+    -0.0
+   ],
+   "color": [
+    36,
+    148,
+    92
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 80
+  },
+  "HoodRim": {
+   "size": [
+    1.1413,
+    0.9,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    -0.0
+   ],
+   "color": [
+    20,
+    84,
+    56
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 80
+  },
+  "HoodPattern": {
+   "size": [
+    0.64,
+    0.28,
+    0.35
+   ],
+   "pos": [
+    0.0,
+    0.86,
+    -0.0
+   ],
+   "color": [
+    236,
+    184,
+    64
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 40
+  },
+  "Eyes": {
+   "size": [
+    0.3379,
+    0.09,
+    0.2915
+   ],
+   "pos": [
+    0.0,
+    1.02,
+    -0.0
+   ],
+   "color": [
+    210,
+    40,
+    40
+   ],
+   "material": "Neon",
+   "transparency": 0.0,
+   "tris": 88
+  },
+  "SmallFangs": {
+   "size": [
+    0.2143,
+    0.225,
+    0.0571
+   ],
+   "pos": [
+    0.0029,
+    0.5075,
+    -0.12
+   ],
+   "color": [
+    238,
+    228,
+    204
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 96
+  },
+  "Fang": {
+   "size": [
+    0.48,
+    3.9,
+    0.14
+   ],
+   "pos": [
+    0.0,
+    2.9,
+    -0.0
+   ],
+   "color": [
+    238,
+    228,
+    204
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 990
+  },
+  "FangEdge": {
+   "size": [
+    0.62,
+    3.9,
+    0.1288
+   ],
+   "pos": [
+    0.0,
+    2.9,
+    -0.0
+   ],
+   "color": [
+    252,
+    248,
+    236
+   ],
+   "material": "Marble",
+   "transparency": 0.0,
+   "tris": 368
+  },
+  "Scales": {
+   "size": [
+    0.5143,
+    0.6629,
+    0.182
+   ],
+   "pos": [
+    0.0023,
+    1.3435,
+    -0.0
+   ],
+   "color": [
+    36,
+    148,
+    92
+   ],
+   "material": "SmoothPlastic",
+   "transparency": 0.0,
+   "tris": 900
+  }
+ }
+}

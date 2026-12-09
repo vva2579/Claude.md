@@ -67,7 +67,7 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
 <div class="wrap" dir="rtl">
   <header>
     <div>
-      <h1 id="title">דירוג חרבות 3D-03</h1>
+      <h1 id="title">דירוג חרבות 3D-04</h1>
       <div class="rounds" id="rounds"></div>
       <p class="sub">חרבות low-poly מ-Blender לדמות R6. כרגע מדרגים רק מראה, 1 עד 10.</p>
     </div>
@@ -101,6 +101,18 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
 <script>
 {
 const ROUNDS = {
+  '3D-04': { label: 'סבב 4: חרבות + שרביטים', media: (n) => `media/3D-04/r${n}.png`, swords: [
+    { n: 1, name: 'ניב הנחש', id: 'SerpentSword', len: '5.94', tris: 4994, parts: 11 },
+    { n: 2, name: 'נוצת הפניקס', id: 'PhoenixSword', len: '5.97', tris: 4528, parts: 13 },
+    { n: 3, name: 'להב שורש הקוצים', id: 'ThornSword', len: '5.80', tris: 3768, parts: 12 },
+    { n: 4, name: 'להב השעון', id: 'ClockworkSword', len: '5.81', tris: 5754, parts: 14 },
+    { n: 5, name: 'להב הלווייתן', id: 'LeviathanSword', len: '5.92', tris: 5570, parts: 10 },
+    { n: 6, name: 'שרביט ארקני', id: 'ArcaneScepter', len: '4.08', tris: 2226, parts: 8 },
+    { n: 7, name: 'שרביט הגחלת', id: 'EmberScepter', len: '4.02', tris: 1596, parts: 8 },
+    { n: 8, name: 'שרביט היער', id: 'SylvanWand', len: '3.72', tris: 3180, parts: 7 },
+    { n: 9, name: 'שרביט הירח', id: 'MoonScepter', len: '3.99', tris: 2042, parts: 9 },
+    { n: 10, name: 'שרביט העצם', id: 'BoneScepter', len: '3.69', tris: 2156, parts: 10 },
+  ] },
   '3D-03': { label: 'סבב 3 (חרבות חדשות)', media: (n) => `media/3D-03/r${n}.png`, swords: [
     { n: 1, name: 'חרב כפור', id: 'FrostSword', len: '5.90', tris: 3552, parts: 10 },
     { n: 2, name: 'להב עצם דרקון', id: 'DragonboneSword', len: '5.84', tris: 4065, parts: 12 },
@@ -123,7 +135,7 @@ const ROUNDS = {
     { n: 5, name: 'חרב אגדית נדירה', id: 'LegendarySword', len: '5.15', tris: 586, parts: 16 },
   ] },
 }
-let ASG = '3D-03'
+let ASG = '3D-04'
 let SWORDS = ROUNDS[ASG].swords
 const $ = (id) => document.getElementById(id)
 const key = (n) => `${ASG}-r${n}`
@@ -142,7 +154,7 @@ function drawRack() {
     </button>`
   }).join('')
   const done = SWORDS.filter((s) => grades[key(s.n)]?.looks)
-  $('done').textContent = `${done.length}/5`
+  $('done').textContent = `${done.length}/${SWORDS.length}`
   const avg = (k) => { const v = SWORDS.map((s) => grades[key(s.n)]?.[k]).filter((x) => x); return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '–' }
   $('avgL').textContent = avg('looks')
 }
@@ -169,7 +181,7 @@ function loadCard() {
 $('numsL').innerHTML = Array.from({ length: 10 }, (_, i) => `<button data-v="${i + 1}" aria-pressed="false">${i + 1}</button>`).join('')
 $('numsL').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; draft.looks = Number(b.dataset.v); paintNums() })
 $('rack').addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (!b) return; cur = Number(b.dataset.n); loadCard() })
-$('next').addEventListener('click', () => { cur = cur % 5 + 1; loadCard() })
+$('next').addEventListener('click', () => { cur = cur % SWORDS.length + 1; loadCard() })
 $('save').addEventListener('click', async () => {
   const s = SWORDS[cur - 1]
   const rec = { assignment: ASG, result: s.n, name: s.id, looks: draft.looks, comment: $('comment').value.trim(), savedAt: stamp() }
@@ -188,7 +200,7 @@ $('save').addEventListener('click', async () => {
 })
 function drawRounds() {
   $('rounds').innerHTML = Object.keys(ROUNDS).map((k) => `<button data-k="${k}" aria-pressed="${k === ASG}">${k} · ${ROUNDS[k].label}</button>`).join('')
-  $('title').textContent = `דירוג חרבות ${ASG}`
+  $('title').textContent = ASG === '3D-04' ? `דירוג חרבות ושרביטים ${ASG}` : `דירוג חרבות ${ASG}`
 }
 $('rounds').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return

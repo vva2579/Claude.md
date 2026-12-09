@@ -1,0 +1,285 @@
+{
+ "model": "ClockworkSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2283,
+    1.06,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    58,
+    40,
+    32
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1076
+  },
+  "BrassBand1": {
+   "size": [
+    0.33,
+    0.1,
+    0.3138
+   ],
+   "pos": [
+    0.0,
+    -0.6,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "BrassBand2": {
+   "size": [
+    0.33,
+    0.1,
+    0.3138
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "BrassBand3": {
+   "size": [
+    0.33,
+    0.1,
+    0.3138
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
+  },
+  "PommelGear": {
+   "size": [
+    0.405,
+    0.41,
+    0.12
+   ],
+   "pos": [
+    0.0,
+    -0.8,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 316
+  },
+  "PommelBolt": {
+   "size": [
+    0.12,
+    0.1039,
+    0.26
+   ],
+   "pos": [
+    0.0,
+    -0.8,
+    -0.0
+   ],
+   "color": [
+    192,
+    104,
+    62
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 40
+  },
+  "GuardGear": {
+   "size": [
+    0.8546,
+    0.86,
+    0.18
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 444
+  },
+  "GuardHub": {
+   "size": [
+    0.32,
+    0.32,
+    0.26
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    192,
+    104,
+    62
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 60
+  },
+  "Pistons": {
+   "size": [
+    1.96,
+    0.18,
+    0.1712
+   ],
+   "pos": [
+    0.0,
+    0.7,
+    -0.0
+   ],
+   "color": [
+    222,
+    228,
+    238
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 312
+  },
+  "Blade": {
+   "size": [
+    0.44,
+    3.94,
+    0.15
+   ],
+   "pos": [
+    0.0,
+    2.83,
+    -0.0
+   ],
+   "color": [
+    74,
+    76,
+    86
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 894
+  },
+  "Edges": {
+   "size": [
+    0.6,
+    3.94,
+    0.138
+   ],
+   "pos": [
+    0.0,
+    2.83,
+    -0.0
+   ],
+   "color": [
+    222,
+    228,
+    238
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 332
+  },
+  "BladeGears": {
+   "size": [
+    0.3876,
+    1.605,
+    0.2
+   ],
+   "pos": [
+    -0.0041,
+    2.0325,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 1704
+  },
+  "Pipes": {
+   "size": [
+    0.18,
+    2.55,
+    0.24
+   ],
+   "pos": [
+    -0.11,
+    2.225,
+    -0.0
+   ],
+   "color": [
+    192,
+    104,
+    62
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 184
+  },
+  "Rivets": {
+   "size": [
+    0.07,
+    1.77,
+    0.184
+   ],
+   "pos": [
+    0.14,
+    2.45,
+    -0.0
+   ],
+   "color": [
+    204,
+    152,
+    58
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 224
+  }
+ }
+}
