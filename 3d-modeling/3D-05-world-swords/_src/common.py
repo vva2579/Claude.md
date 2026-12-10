@@ -139,12 +139,15 @@ def blade_thick(w, W, t0):
 
 
 def torus(cx, cy, cz, r_out, r_in, h, n=20, tilt=0.0):
+    """Flat ring of thickness h, lying in the XZ plane, then tilted about X
+    by `tilt` (tilt = pi/2 stands it up facing front/back)."""
     verts, faces = [], []
+    ct, st = math.cos(tilt), math.sin(tilt)
     for i in range(n):
         a = 2 * math.pi * i / n
         for (r, yy) in ((r_out, -h / 2), (r_out, h / 2), (r_in, h / 2), (r_in, -h / 2)):
             x, z = math.cos(a) * r, math.sin(a) * r
-            verts.append((cx + x, cy + yy + z * math.sin(tilt), cz + z * math.cos(tilt)))
+            verts.append((cx + x, cy + yy * ct - z * st, cz + yy * st + z * ct))
     for i in range(n):
         j = (i + 1) % n
         for k in range(4):

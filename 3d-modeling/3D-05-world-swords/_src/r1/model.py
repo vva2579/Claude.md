@@ -31,14 +31,14 @@ rings = []
 for k in range(13):
     x = -0.52 + k * (1.04 / 12)
     f = max(0.0, 1 - (x / 0.56) ** 2) ** 0.6
-    rings.append((x, [(u + 0.68, v) for (u, v) in ngon(1.0, 8, math.pi / 8, sx=0.1 * f + 0.012, sz=0.15 * f + 0.012)]))
+    rings.append((x, [(u + 0.68, v) for (u, v) in ngon(1.0, 8, math.pi / 8, sx=0.14 * f + 0.015, sz=0.17 * f + 0.015)]))
 leaves.append(loft(rings, axis='x', apex_start=(-0.6, 0.68, 0), apex_end=(0.6, 0.68, 0)))
 for sz in (-1, 1):
-    veins.append(tube([(-0.5, 0.68, sz * 0.02), (-0.25, 0.68, sz * 0.13), (0.25, 0.68, sz * 0.13), (0.5, 0.68, sz * 0.02)],
+    veins.append(tube([(-0.5, 0.68, sz * 0.03), (-0.25, 0.68, sz * 0.15), (0.25, 0.68, sz * 0.15), (0.5, 0.68, sz * 0.03)],
                       0.016, n=5))
 part('LeafGuard', *merge(*leaves), LEAF, 'SmoothPlastic')
 part('LeafVeins', *merge(*veins), GOLD, 'Metal')
-part('GuardCore', *lathe([(0.56, 0.12), (0.64, 0.16), (0.74, 0.15), (0.8, 0.1)], n=10), WOOD, 'Wood')
+part('GuardCore', *lathe([(0.54, 0.13), (0.6, 0.16), (0.66, 0.14)], n=10), WOOD, 'Wood')
 # blade: full width to 3.7, one smooth point
 W = 0.28
 w = sword_width(W, 3.7, 4.82, base_y=0.62, shoulder=(1.05, 0.03))
