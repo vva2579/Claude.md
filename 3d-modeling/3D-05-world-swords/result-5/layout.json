@@ -239,7 +239,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 1310
+   "tris": 1230
   },
   "Edges": {
    "size": [
@@ -259,7 +259,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 488
+   "tris": 524
   },
   "RoyalShield": {
    "size": [

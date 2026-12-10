@@ -6,8 +6,9 @@ local TOOL_TIP = "Nomad's Blade"
 local GRIP = CFrame.new(0, 0, 0)
 -- Mesh layout exported from Blender (studs, Roblox axes; grip centered at the origin)
 local LAYOUT = {
-	Grip = { size = { 0.2378, 1.06, 0.25 }, pos = { 0, -0.03, 0 }, color = { 226, 202, 156 }, material = "Fabric", transparency = 0 },
-	Wrap = { size = { 0.2996, 1.0341, 0.2999 }, pos = { 0, -0.0204, 0 }, color = { 176, 72, 48 }, material = "Fabric", transparency = 0 },
+	Grip = { size = { 0.2378, 1.24, 0.25 }, pos = { 0, -0.02, 0 }, color = { 226, 202, 156 }, material = "Fabric", transparency = 0 },
+	Collars = { size = { 0.32, 1.26, 0.3043 }, pos = { 0, -0.03, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
+	Wrap = { size = { 0.2986, 1.0958, 0.2991 }, pos = { 0, -0.0298, 0 }, color = { 176, 72, 48 }, material = "Fabric", transparency = 0 },
 	Pommel = { size = { 0.34, 0.24, 0.34 }, pos = { 0, -0.74, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
 	Tassel = { size = { 0.1383, 0.3984, 0.104 }, pos = { 0.0456, -1.0508, 0.0305 }, color = { 176, 72, 48 }, material = "Fabric", transparency = 0 },
 	Guard = { size = { 1.44, 0.335, 0.26 }, pos = { 0, 0.7225, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },

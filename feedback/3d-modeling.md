@@ -90,3 +90,6 @@ User's words (verbatim):
 
 Fix: every blade now starts at y = 0.62 inside the guard (was 0.78–0.84,
 above the guard's center), so it runs straight into the guard.
+
+3D-05 revision request (verbatim):
+> I want you to refine those swords, the edges of all of them, so the colors will match also in the tip of the sword. I want them to be little less pointy in the end, and them more symmetrically in the tip. Also, in the sunscrap blade, the nomad's blade, the Verten champion, and the Meadow Guardian, the blade still not connected well. In the meadow, supposed to be like more leaf before the blade touches the grip. Like there's two leaves standing out of the tzdadim. I speak in Hebrew now. יש שתי עלים שיוצאים מהצדדים, אוקיי? וזה צריך להיות כאילו עלה שמחבר ביניהם לפני הלאו. אוקיי? בלאו של הוורדן צ'מפיון, זה פשוט נראה בולט החוצה מאותו דבר, אני לא יודע בדיוק איך לקרוא לזה, החלק שמחבר בין הגריפ לחרב, כמו בזה הקודם. אוקיי? וזה נראה לא טוב, זה צריך להיות הוא, ואז עליו, תעשה עליו כאילו איזה משהו. אוקיי? בנומנס בלייד יש רווח, בגריפ יש רווח גם בין הגריפ לחלק שאמרתי שאני לא יודע איך קוראים שכרגע דיברנו עליו, וגם בין הגריפ לגולה שנמצאת בסוף. ובסאנסקרפט בלייד זה פשוט לא סימטרי ולא נראה טוב ולא מתחבר טוב. תקן את כולם ושלח לי מחדש. תעבור עליהם כל אחד ואחד מהם לפני שאתה שולח לי, שזה באמת הכל שם מחובר, נראה טוב ומסתדר.

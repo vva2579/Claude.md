@@ -83,13 +83,13 @@
   },
   "LeafGuard": {
    "size": [
-    1.5912,
+    2.1112,
     0.4552,
     0.19
    ],
    "pos": [
     0.0,
-    0.7461,
+    0.7661,
     0.03
    ],
    "color": [
@@ -101,15 +101,15 @@
    "transparency": 0.0,
    "tris": 276
   },
-  "GuardCore": {
+  "GuardBar": {
    "size": [
-    0.36,
-    0.3,
-    0.36
+    0.92,
+    0.17,
+    0.27
    ],
    "pos": [
     0.0,
-    0.69,
+    0.68,
     -0.0
    ],
    "color": [
@@ -119,7 +119,27 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 92
+   "tris": 60
+  },
+  "GuardTrim": {
+   "size": [
+    0.77,
+    0.2,
+    0.3
+   ],
+   "pos": [
+    0.0,
+    0.68,
+    -0.0
+   ],
+   "color": [
+    240,
+    190,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 56
   },
   "HeartGem": {
    "size": [
@@ -159,7 +179,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 1086
+   "tris": 1374
   },
   "Edges": {
    "size": [
@@ -179,7 +199,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 404
+   "tris": 512
   },
   "GrassRelief": {
    "size": [

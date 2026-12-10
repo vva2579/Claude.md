@@ -103,14 +103,14 @@
   },
   "LeafGuard": {
    "size": [
-    1.3891,
-    0.3127,
-    0.17
+    1.7228,
+    0.3795,
+    0.3418
    ],
    "pos": [
     0.0,
-    0.759,
-    0.05
+    0.7265,
+    -0.0
    ],
    "color": [
     82,
@@ -119,17 +119,17 @@
    ],
    "material": "SmoothPlastic",
    "transparency": 0.0,
-   "tris": 92
+   "tris": 300
   },
   "LeafVeins": {
    "size": [
-    1.24,
-    0.2257,
-    0.0485
+    1.6,
+    0.196,
+    0.3301
    ],
    "pos": [
     0.0,
-    0.7572,
+    0.762,
     -0.0
    ],
    "color": [
@@ -139,17 +139,17 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 188
+   "tris": 260
   },
   "GuardCore": {
    "size": [
     0.32,
-    0.24,
+    0.12,
     0.3043
    ],
    "pos": [
     0.0,
-    0.68,
+    0.6,
     -0.0
    ],
    "color": [
@@ -159,7 +159,7 @@
    ],
    "material": "Wood",
    "transparency": 0.0,
-   "tris": 76
+   "tris": 56
   },
   "Blade": {
    "size": [
@@ -179,7 +179,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 1086
+   "tris": 1190
   },
   "Edges": {
    "size": [
@@ -199,7 +199,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 404
+   "tris": 512
   },
   "ClimbingLeaves": {
    "size": [
