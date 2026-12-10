@@ -311,3 +311,23 @@ def _render_sword_only(out_dir, title, ymin, ymax):
     os.remove(raw)
     print(f'{title}: preview -> {out}  (length {length:.2f} studs)')
     return length
+
+
+def render_check(path, y_ranges=((-1.35, 1.45), (3.4, 5.05))):
+    """Inspection sheet (not a deliverable): orthographic close-ups of each y
+    range (hilt, tip) from the front, the side and 3/4, to spot gaps."""
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = 520, 520
+    shots = []
+    for (y0, y1) in y_ranges:
+        cy = (y0 + y1) / 2
+        for k, (yaw, pitch) in enumerate(((0.0, 0.0), (math.pi / 2, 0.0), (0.7, 0.35))):
+            pos = Vector((math.sin(yaw) * math.cos(pitch), cy + math.sin(pitch) * 20, -math.cos(yaw) * math.cos(pitch)))
+            pos = Vector((pos.x * 20, pos.y if pitch else cy, pos.z * 20))
+            cam = _camera(f'Chk{y0}{k}', look_at(pos, Vector((0, cy, 0))), ortho=(y1 - y0) * 1.05)
+            f = path.replace('.png', f'_{len(shots)}.png')
+            _render(f, cam, True)
+            shots.append(f)
+    subprocess.run(['montage', '-background', '#20242c', '-geometry', '+4+4', '-tile', '3x'] + shots + [path], check=True)
+    for f in shots:
+        os.remove(f)

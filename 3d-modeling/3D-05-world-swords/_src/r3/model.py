@@ -12,8 +12,10 @@ CLOTH = (176, 72, 48)
 TURQ = (54, 190, 180)
 
 reset()
-part('Grip', *ribbed(-0.56, 0.5, 0.125, n=10, step=0.09, depth=0.018), SAND, 'Fabric')
-part('Wrap', *tube(helix(-0.52, 0.48, 0.13, 2.5, steps=60), 0.02, n=6), CLOTH, 'Fabric')
+part('Grip', *ribbed(-0.64, 0.6, 0.125, n=10, step=0.09, depth=0.018), SAND, 'Fabric')
+part('Collars', *merge(lathe([(0.52, 0.14), (0.56, 0.16), (0.6, 0.14)], n=10), lathe([(-0.66, 0.14), (-0.62, 0.16), (-0.58, 0.14)], n=10)),
+     BRONZE, 'Metal')
+part('Wrap', *tube(helix(-0.56, 0.5, 0.13, 2.8, steps=64), 0.02, n=6), CLOTH, 'Fabric')
 part('Pommel', *lathe([(-0.62, 0.12), (-0.66, 0.17), (-0.74, 0.17), (-0.82, 0.12), (-0.86, 0.05)], n=12), BRONZE, 'Metal')
 part('Tassel', *merge(tube([(0, -0.86, 0), (0.05, -1.0, 0.02), (0.07, -1.18, 0.04)], 0.025, n=6, point_end=True),
                       ico(0.07, -1.2, 0.04, 0.05, 1)), CLOTH, 'Fabric')
@@ -28,8 +30,8 @@ part('Studs', *merge(*studs), TURQ, 'SmoothPlastic')
 # blade
 W = 0.28
 w = sword_width(W, 3.65, 4.72)
-ys = sample_ys(0.62, 4.4, 0.12)
-body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.085, (0.0, 4.72))
+ys = sample_ys(0.62, 4.68, 0.1)
+body, el, er = blade_parts(ys, lambda y: 0.0, w, w, blade_thick(w, W, 0.14), lambda y: 0.085, (0.0, 4.72), edge_fill=(3.65, 4.4))
 part('Blade', *body, STEEL, 'Metal')
 part('Edges', *merge(el, er), BRONZE, 'Metal')
 # sun over dunes relief near the guard, dune ridges up the blade

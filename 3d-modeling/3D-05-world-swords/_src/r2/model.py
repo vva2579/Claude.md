@@ -26,16 +26,20 @@ part('BudCore', *ico(0, -0.78, 0, 0.08, 2), EMERALD, 'Glass', 0.04)
 leaves = []
 for s in (-1, 1):
     for (L, a, W2, z) in ((0.66, 0.22, 0.24, 0.0), (0.5, 0.62, 0.18, 0.03), (0.42, -0.25, 0.17, -0.03)):
-        leaves.append(leaf((0.1 * s, 0.66, z), (math.cos(a) * s, math.sin(a), 0), L, W2, 0.07, droop=-0.06))
+        leaves.append(leaf((0.36 * s, 0.68, z), (math.cos(a) * s, math.sin(a), 0), L, W2, 0.07, droop=-0.06))
 part('LeafGuard', *merge(*leaves), GOLD, 'Metal')
-part('GuardCore', *lathe([(0.54, 0.12), (0.62, 0.18), (0.76, 0.17), (0.84, 0.11)], n=12), EMERALD_DARK, 'Metal')
+part('GuardBar', *loft([(x, [(u + 0.68, v) for (u, v) in rect(h, d, min(h, d) * 0.3)]) for (x, h, d) in
+                      ((-0.46, 0.12, 0.2), (-0.36, 0.17, 0.27), (0.36, 0.17, 0.27), (0.46, 0.12, 0.2))], axis='x'), EMERALD_DARK, 'Metal')
+part('GuardTrim', *merge(*[translate(loft([(x - 0.025, rect(0.2, 0.3, 0.03)), (x + 0.025, rect(0.2, 0.3, 0.03))], axis='x'), dy=0.68)
+                          for x in (-0.36, 0.36)]), GOLD, 'Metal')
 part('HeartGem', *merge(gem(0, 0.69, -0.16, 0.1, n=8, axis='-z'), gem(0, 0.69, 0.16, 0.1, n=8, axis='z')), EMERALD, 'Glass', 0.04)
 # blade: full width with a small shoulder, one clean point
 W = 0.29
 w = sword_width(W, 3.75, 4.86, base_y=0.62, shoulder=(1.05, 0.04))
-ys = sample_ys(0.62, 4.5, 0.12)
+ys = sample_ys(0.62, 4.82, 0.1)
 fuller = lambda y: (0.1, 0.026) if 2.1 < y < 3.6 else (0.0, 0.0)
-body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.09, (0.0, 4.86), fuller=fuller)
+body, el, er = blade_parts(ys, lambda y: 0.0, w, w, blade_thick(w, W, 0.14), lambda y: 0.09, (0.0, 4.86), fuller=fuller,
+                           edge_fill=(3.75, 4.5))
 part('Blade', *body, STEEL, 'Metal')
 part('Edges', *merge(el, er), EMERALD, 'Metal')
 # grass blades rising from the ricasso (sculpted, both faces)

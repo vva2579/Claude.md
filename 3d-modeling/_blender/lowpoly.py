@@ -347,28 +347,35 @@ def sample_ys(y0, y1, step, extra=()):
     return sorted(set(ys + [e for e in extra if y0 <= e <= y1]))
 
 
-def blade_parts(ys, cx, wl, wr, t, band, tip, fuller=None):
+def blade_parts(ys, cx, wl, wr, t, band, tip, fuller=None, edge_fill=None):
     """A blade as three meshes so the sharp edges can take their own color:
     returns (body, edge_left, edge_right). Per height y: cx(y) center line
     (curved blades), wl(y)/wr(y) half-widths to the left/right edge, t(y)
     thickness, band(y) width of the beveled edge band. fuller(y) -> (w, d)
-    cuts a groove into both faces. All end in one sharp point tip=(x, y)."""
+    cuts a groove into both faces. edge_fill=(y0, y1): from y0 the edge bands
+    widen until, at y1, they meet in the middle, so the whole tip is edge
+    colored. All end in one point tip=(x, y)."""
     body, el, er = [], [], []
     for y in ys:
         c, L, R, h = cx(y), wl(y), wr(y), t(y) / 2
         bL, bR = min(band(y), L * 0.45), min(band(y), R * 0.45)
+        if edge_fill and y > edge_fill[0]:
+            k = min(1.0, (y - edge_fill[0]) / (edge_fill[1] - edge_fill[0])) ** 0.8
+            bL += (L * 0.995 - bL) * k
+            bR += (R * 0.995 - bR) * k
+        iL, iR = L - bL, R - bR
         fw, fd = fuller(y) if fuller else (0.0, 0.0)
-        fw = min(fw, (L - bL) + (R - bR) - 0.04)
-        top = [(c + R - bR, h * 0.92), (c + R * 0.42, h)]
-        if fd > 0 and fw > 0:
+        fw = min(fw, 2 * min(iL, iR) * 0.45 - 2 * fd)
+        top = [(c + iR, h * 0.92), (c + iR * 0.45, h)]
+        if fd > 0 and fw > 0.01:
             top += [(c + fw / 2 + fd, h), (c + fw / 2, h - fd), (c - fw / 2, h - fd), (c - fw / 2 - fd, h)]
         else:
-            top += [(c + R * 0.14, h), (c + R * 0.05, h), (c - L * 0.05, h), (c - L * 0.14, h)]
-        top += [(c - L * 0.42, h), (c - L + bL, h * 0.92)]
+            top += [(c + iR * 0.15, h), (c + iR * 0.05, h), (c - iL * 0.05, h), (c - iL * 0.15, h)]
+        top += [(c - iL * 0.45, h), (c - iL, h * 0.92)]
         bottom = [(x, -z) for (x, z) in reversed(top)]
         body.append((y, top + bottom))
-        er.append((y, [(c + R - bR, h * 0.92), (c + R, 0.0), (c + R - bR, -h * 0.92)]))
-        el.append((y, [(c - L + bL, -h * 0.92), (c - L, 0.0), (c - L + bL, h * 0.92)]))
+        er.append((y, [(c + iR, h * 0.92), (c + R, 0.0), (c + iR, -h * 0.92)]))
+        el.append((y, [(c - iL, -h * 0.92), (c - L, 0.0), (c - iL, h * 0.92)]))
     apex = (tip[1], tip[0], 0.0)
     return loft(body, apex_end=apex), loft(el, apex_end=apex), loft(er, apex_end=apex)
 

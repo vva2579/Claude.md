@@ -7,13 +7,16 @@ from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', '_blender'))
 from lowpoly import *  # noqa
-from preview import render_previews  # noqa
+from preview import render_previews, render_check  # noqa
 
 
 def finish(folder, model_name, title):  # folder: result-N
     out = os.path.join(HERE, '..', folder)
     export(out, model_name, glb=False)
     render_previews(out, title, hand=False)
+    chk = os.environ.get('CHECK_DIR')
+    if chk:
+        render_check(os.path.join(chk, f'check_{model_name}.png'))
 
 
 def flip(mesh):
@@ -115,18 +118,24 @@ def lathe(profile, n=12, rot=0.0):
     return loft([(y, ngon(r, n, rot)) for (y, r) in profile])
 
 
-def sword_width(W, taper_from, tip_y, base_y=0.8, shoulder=None):
+def sword_width(W, taper_from, tip_y, base_y=0.8, shoulder=None, p=2.0):
     """Sword profile: full width W (half-width) held from the guard up to
-    taper_from, then one smooth taper into the point. Optional shoulder
-    (y, extra) widens the blade right above the guard (never narrower there)."""
+    taper_from, then a full, symmetric taper (exponent p > 1 keeps the
+    width longer, so the point is less needle-like). Optional shoulder
+    (y, extra) widens the blade right above the guard."""
     def w(y):
         v = W
         if shoulder and y < shoulder[0]:
             v = W + shoulder[1] * (1 - (y - base_y) / (shoulder[0] - base_y))
         if y > taper_from:
-            v = W * (1 - ((y - taper_from) / (tip_y - taper_from)) ** 1.15)
-        return max(v, 0.01)
+            v = W * (1 - min(1.0, (y - taper_from) / (tip_y - taper_from)) ** p)
+        return max(v, 0.004)
     return w
+
+
+def blade_thick(w, W, t0):
+    """Thickness that thins toward the point along with the width."""
+    return lambda y: t0 * (0.4 + 0.6 * min(1.0, w(y) / W))
 
 
 def torus(cx, cy, cz, r_out, r_in, h, n=20, tilt=0.0):
