@@ -32,7 +32,7 @@ part('ScarabHead', *ico(0, 0.92, 0, 1.0, 1, sx=0.1, sy=0.07, sz=0.1), GOLD, 'Met
 # broad blade, slightly leafed, full width up to the point
 W = 0.3
 w = sword_width(W, 3.75, 4.85)
-ys = sample_ys(0.8, 4.5, 0.12)
+ys = sample_ys(0.62, 4.5, 0.12)
 body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.09, (0.0, 4.85))
 part('Blade', *body, BRONZE, 'Metal')
 part('Edges', *merge(el, er), LAPIS, 'Metal')

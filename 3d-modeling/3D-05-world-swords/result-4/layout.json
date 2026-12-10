@@ -184,12 +184,12 @@
   "Blade": {
    "size": [
     0.42,
-    4.05,
+    4.23,
     0.14
    ],
    "pos": [
     0.0,
-    2.825,
+    2.735,
     -0.0
    ],
    "color": [
@@ -199,17 +199,17 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 1022
+   "tris": 1086
   },
   "Edges": {
    "size": [
     0.6,
-    4.05,
+    4.23,
     0.1288
    ],
    "pos": [
     0.0,
-    2.825,
+    2.735,
     -0.0
    ],
    "color": [
@@ -219,7 +219,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 380
+   "tris": 404
   },
   "Ridge": {
    "size": [

@@ -32,8 +32,8 @@ part('GuardCore', *lathe([(0.54, 0.12), (0.62, 0.18), (0.76, 0.17), (0.84, 0.11)
 part('HeartGem', *merge(gem(0, 0.69, -0.16, 0.1, n=8, axis='-z'), gem(0, 0.69, 0.16, 0.1, n=8, axis='z')), EMERALD, 'Glass', 0.04)
 # blade: full width with a small shoulder, one clean point
 W = 0.29
-w = sword_width(W, 3.75, 4.86, shoulder=(1.05, 0.04))
-ys = sample_ys(0.82, 4.5, 0.12)
+w = sword_width(W, 3.75, 4.86, base_y=0.62, shoulder=(1.05, 0.04))
+ys = sample_ys(0.62, 4.5, 0.12)
 fuller = lambda y: (0.1, 0.026) if 2.1 < y < 3.6 else (0.0, 0.0)
 body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.09, (0.0, 4.86), fuller=fuller)
 part('Blade', *body, STEEL, 'Metal')

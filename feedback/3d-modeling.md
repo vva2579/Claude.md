@@ -82,3 +82,11 @@ sword-5 (Leviathan) and the five scepters have no grade.
 
 Next request (verbatim):
 > תיצור לי חמש חרבות למשחק שכל חרב מתאימה לעולם שהיא מיועדת אליו
+
+## 3D-05: Five world swords — user feedback (not graded, by request)
+
+User's words (verbatim):
+> Okay, I really liked all of those. What I want you to do now, don't ask me to grade them. I tell you they're really good, but all of them, the blade doesn't connect well to the handle, to the place that it's connected to. There's like a little gap. I want you to close that gap to make them look the best, and then send me them again.
+
+Fix: every blade now starts at y = 0.62 inside the guard (was 0.78–0.84,
+above the guard's center), so it runs straight into the guard.

@@ -12,8 +12,8 @@ local LAYOUT = {
 	Tassel = { size = { 0.1383, 0.3984, 0.104 }, pos = { 0.0456, -1.0508, 0.0305 }, color = { 176, 72, 48 }, material = "Fabric", transparency = 0 },
 	Guard = { size = { 1.44, 0.335, 0.26 }, pos = { 0, 0.7225, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
 	Studs = { size = { 0.7093, 0.1, 0.268 }, pos = { 0, 0.65, 0 }, color = { 54, 190, 180 }, material = "SmoothPlastic", transparency = 0 },
-	Blade = { size = { 0.39, 3.94, 0.14 }, pos = { 0, 2.75, 0 }, color = { 222, 214, 196 }, material = "Metal", transparency = 0 },
-	Edges = { size = { 0.56, 3.94, 0.1288 }, pos = { 0, 2.75, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
+	Blade = { size = { 0.39, 4.1, 0.14 }, pos = { 0, 2.67, 0 }, color = { 222, 214, 196 }, material = "Metal", transparency = 0 },
+	Edges = { size = { 0.56, 4.1, 0.1288 }, pos = { 0, 2.67, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
 	Reliefs = { size = { 0.4, 2.2537, 0.184 }, pos = { 0, 2.0568, 0 }, color = { 184, 120, 60 }, material = "Metal", transparency = 0 },
 }
 

@@ -14,8 +14,8 @@ local LAYOUT = {
 	LeafGuard = { size = { 1.3891, 0.3127, 0.17 }, pos = { 0, 0.759, 0.05 }, color = { 82, 168, 70 }, material = "SmoothPlastic", transparency = 0 },
 	LeafVeins = { size = { 1.24, 0.2257, 0.0485 }, pos = { 0, 0.7572, 0 }, color = { 232, 182, 72 }, material = "Metal", transparency = 0 },
 	GuardCore = { size = { 0.32, 0.24, 0.3043 }, pos = { 0, 0.68, 0 }, color = { 150, 100, 58 }, material = "Wood", transparency = 0 },
-	Blade = { size = { 0.45, 4.02, 0.14 }, pos = { 0, 2.81, 0 }, color = { 206, 212, 222 }, material = "Metal", transparency = 0 },
-	Edges = { size = { 0.62, 4.02, 0.1288 }, pos = { 0, 2.81, 0 }, color = { 236, 240, 246 }, material = "Metal", transparency = 0 },
+	Blade = { size = { 0.45, 4.2, 0.14 }, pos = { 0, 2.72, 0 }, color = { 206, 212, 222 }, material = "Metal", transparency = 0 },
+	Edges = { size = { 0.62, 4.2, 0.1288 }, pos = { 0, 2.72, 0 }, color = { 236, 240, 246 }, material = "Metal", transparency = 0 },
 	ClimbingLeaves = { size = { 0.3, 1.9, 0.144 }, pos = { 0, 2.55, 0 }, color = { 82, 168, 70 }, material = "SmoothPlastic", transparency = 0 },
 	VineRelief = { size = { 0.3613, 0.465, 0.18 }, pos = { 0.032, 1.1125, 0 }, color = { 44, 108, 48 }, material = "SmoothPlastic", transparency = 0 },
 }

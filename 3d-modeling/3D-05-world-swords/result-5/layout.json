@@ -223,13 +223,13 @@
   },
   "Blade": {
    "size": [
-    0.5067,
-    4.08,
+    0.52,
+    4.3,
     0.145
    ],
    "pos": [
     0.0,
-    2.88,
+    2.77,
     -0.0
    ],
    "color": [
@@ -239,17 +239,17 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 1246
+   "tris": 1310
   },
   "Edges": {
    "size": [
-    0.6867,
-    4.08,
+    0.7,
+    4.3,
     0.1334
    ],
    "pos": [
     0.0,
-    2.88,
+    2.77,
     -0.0
    ],
    "color": [
@@ -259,7 +259,7 @@
    ],
    "material": "Metal",
    "transparency": 0.0,
-   "tris": 464
+   "tris": 488
   },
   "RoyalShield": {
    "size": [

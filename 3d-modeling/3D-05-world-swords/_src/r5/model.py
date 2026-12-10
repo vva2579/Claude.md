@@ -48,8 +48,8 @@ part('CrownPoints', *merge(*points), GOLD, 'Metal')
 part('RoyalHeart', *merge(gem(0, 0.68, -0.17, 0.12, n=10, axis='-z'), gem(0, 0.68, 0.17, 0.12, n=10, axis='z')), RUBY, 'Glass', 0.04)
 # blade: wide royal blade, full width, clean point
 W = 0.3
-w = sword_width(W, 3.8, 4.92, shoulder=(1.1, 0.05))
-ys = sample_ys(0.84, 4.55, 0.1)
+w = sword_width(W, 3.8, 4.92, base_y=0.62, shoulder=(1.1, 0.05))
+ys = sample_ys(0.62, 4.55, 0.1)
 fuller = lambda y: (0.13, 0.03) if 1.45 < y < 3.7 else (0.0, 0.0)
 body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.145, lambda y: 0.09, (0.0, 4.92), fuller=fuller)
 part('Blade', *body, SILVER, 'Metal')

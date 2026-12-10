@@ -31,8 +31,8 @@ part('LeafVeins', *merge(*veins), GOLD, 'Metal')
 part('GuardCore', *lathe([(0.56, 0.12), (0.64, 0.16), (0.74, 0.15), (0.8, 0.1)], n=10), WOOD, 'Wood')
 # blade: full width to 3.7, one smooth point
 W = 0.28
-w = sword_width(W, 3.7, 4.82, shoulder=(1.05, 0.03))
-ys = sample_ys(0.8, 4.5, 0.12)
+w = sword_width(W, 3.7, 4.82, base_y=0.62, shoulder=(1.05, 0.03))
+ys = sample_ys(0.62, 4.5, 0.12)
 fuller = lambda y: (0.12, 0.028) if 1.3 < y < 3.5 else (0.0, 0.0)
 body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.085, (0.0, 4.82), fuller=fuller)
 part('Blade', *body, STEEL, 'Metal')

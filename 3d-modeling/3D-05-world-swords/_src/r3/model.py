@@ -28,7 +28,7 @@ part('Studs', *merge(*studs), TURQ, 'SmoothPlastic')
 # blade
 W = 0.28
 w = sword_width(W, 3.65, 4.72)
-ys = sample_ys(0.78, 4.4, 0.12)
+ys = sample_ys(0.62, 4.4, 0.12)
 body, el, er = blade_parts(ys, lambda y: 0.0, w, w, lambda y: 0.14, lambda y: 0.085, (0.0, 4.72))
 part('Blade', *body, STEEL, 'Metal')
 part('Edges', *merge(el, er), BRONZE, 'Metal')
