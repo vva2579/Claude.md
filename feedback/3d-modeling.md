@@ -65,3 +65,20 @@ Graded on the bench page, 2026-12-09.
 
 Conclusions approved. The user's reply (verbatim):
 > כן. ותוסיף גם 5 שרביטים.
+
+## 3D-04: Five concept swords + five scepters (Looks only) — partly graded
+
+Graded on the bench page, 2026-12-09. Only results 1–4 were graded;
+sword-5 (Leviathan) and the five scepters have no grade.
+
+- r1 SerpentSword (5.94 studs) — Looks 3/10
+  > נראה לא איכותי יותר כמו פגיון מחרב
+- r2 PhoenixSword (5.97 studs) — Looks 4/10
+  > נראה לא טוב להב קטן שגדל
+- r3 ThornSword (5.80 studs) — Looks 5/10
+  > (no comment)
+- r4 ClockworkSword (5.81 studs) — Looks 5/10
+  > נראה זול
+
+Next request (verbatim):
+> תיצור לי חמש חרבות למשחק שכל חרב מתאימה לעולם שהיא מיועדת אליו
