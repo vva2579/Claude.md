@@ -67,7 +67,7 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
 <div class="wrap" dir="rtl">
   <header>
     <div>
-      <h1 id="title">דירוג חרבות 3D-04</h1>
+      <h1 id="title">דירוג חרבות 3D-05</h1>
       <div class="rounds" id="rounds"></div>
       <p class="sub">חרבות low-poly מ-Blender לדמות R6. כרגע מדרגים רק מראה, 1 עד 10.</p>
     </div>
@@ -101,6 +101,13 @@ textarea{width:100%;min-height:92px;font:inherit;font-size:16px;color:var(--ink)
 <script>
 {
 const ROUNDS = {
+  '3D-05': { label: 'סבב 5: חרבות לעולמות', media: (n) => `media/3D-05/r${n}.png`, swords: [
+    { n: 1, name: 'Grass World · שומר האחו (התחלתית)', id: 'MeadowSword', len: '5.79', tris: 3618, parts: 12 },
+    { n: 2, name: 'Grass World · אלוף הירוק (שדרוג)', id: 'VerdantSword', len: '5.74', tris: 4084, parts: 12 },
+    { n: 3, name: 'Desert · להב הנווד (התחלתית)', id: 'NomadSword', len: '5.97', tris: 3912, parts: 9 },
+    { n: 4, name: 'Desert · להב החיפושית (נדירה)', id: 'SunscarabSword', len: '5.93', tris: 4054, parts: 14 },
+    { n: 5, name: 'King Castle · להב המלך (מלכותית)', id: 'Kingsblade', len: '6.00', tris: 6468, parts: 17 },
+  ] },
   '3D-04': { label: 'סבב 4: חרבות + שרביטים', media: (n) => `media/3D-04/r${n}.png`, swords: [
     { n: 1, name: 'ניב הנחש', id: 'SerpentSword', len: '5.94', tris: 4994, parts: 11 },
     { n: 2, name: 'נוצת הפניקס', id: 'PhoenixSword', len: '5.97', tris: 4528, parts: 13 },
@@ -135,7 +142,7 @@ const ROUNDS = {
     { n: 5, name: 'חרב אגדית נדירה', id: 'LegendarySword', len: '5.15', tris: 586, parts: 16 },
   ] },
 }
-let ASG = '3D-04'
+let ASG = '3D-05'
 let SWORDS = ROUNDS[ASG].swords
 const $ = (id) => document.getElementById(id)
 const key = (n) => `${ASG}-r${n}`

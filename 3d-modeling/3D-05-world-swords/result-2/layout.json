@@ -1,0 +1,245 @@
+{
+ "model": "VerdantSword",
+ "parts": {
+  "Grip": {
+   "size": [
+    0.2415,
+    1.06,
+    0.2415
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    40,
+    92,
+    56
+   ],
+   "material": "Fabric",
+   "transparency": 0.0,
+   "tris": 1484
+  },
+  "GoldBands": {
+   "size": [
+    0.33,
+    1.22,
+    0.33
+   ],
+   "pos": [
+    0.0,
+    -0.03,
+    -0.0
+   ],
+   "color": [
+    240,
+    190,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 204
+  },
+  "BudPommel": {
+   "size": [
+    0.3496,
+    0.2394,
+    0.3736
+   ],
+   "pos": [
+    0.0132,
+    -0.7626,
+    -0.0
+   ],
+   "color": [
+    240,
+    190,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 230
+  },
+  "BudCore": {
+   "size": [
+    0.1522,
+    0.16,
+    0.16
+   ],
+   "pos": [
+    0.0,
+    -0.78,
+    -0.0
+   ],
+   "color": [
+    28,
+    160,
+    92
+   ],
+   "material": "Glass",
+   "transparency": 0.04,
+   "tris": 80
+  },
+  "LeafGuard": {
+   "size": [
+    1.5912,
+    0.4552,
+    0.19
+   ],
+   "pos": [
+    0.0,
+    0.7461,
+    0.03
+   ],
+   "color": [
+    240,
+    190,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 276
+  },
+  "GuardCore": {
+   "size": [
+    0.36,
+    0.3,
+    0.36
+   ],
+   "pos": [
+    0.0,
+    0.69,
+    -0.0
+   ],
+   "color": [
+    18,
+    96,
+    62
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 92
+  },
+  "HeartGem": {
+   "size": [
+    0.1848,
+    0.1848,
+    0.39
+   ],
+   "pos": [
+    0.0,
+    0.69,
+    -0.0
+   ],
+   "color": [
+    28,
+    160,
+    92
+   ],
+   "material": "Glass",
+   "transparency": 0.04,
+   "tris": 60
+  },
+  "Blade": {
+   "size": [
+    0.4736,
+    4.04,
+    0.14
+   ],
+   "pos": [
+    0.0,
+    2.84,
+    -0.0
+   ],
+   "color": [
+    214,
+    220,
+    230
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 1022
+  },
+  "Edges": {
+   "size": [
+    0.6536,
+    4.04,
+    0.1288
+   ],
+   "pos": [
+    0.0,
+    2.84,
+    -0.0
+   ],
+   "color": [
+    28,
+    160,
+    92
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 380
+  },
+  "GrassRelief": {
+   "size": [
+    0.462,
+    0.9,
+    0.18
+   ],
+   "pos": [
+    0.005,
+    1.37,
+    -0.0
+   ],
+   "color": [
+    18,
+    96,
+    62
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 100
+  },
+  "BladeSocket": {
+   "size": [
+    0.134,
+    0.134,
+    0.202
+   ],
+   "pos": [
+    0.0,
+    1.95,
+    -0.0
+   ],
+   "color": [
+    240,
+    190,
+    70
+   ],
+   "material": "Metal",
+   "transparency": 0.0,
+   "tris": 96
+  },
+  "BladeGem": {
+   "size": [
+    0.0905,
+    0.0905,
+    0.1641
+   ],
+   "pos": [
+    0.0,
+    1.95,
+    -0.0
+   ],
+   "color": [
+    28,
+    160,
+    92
+   ],
+   "material": "Glass",
+   "transparency": 0.04,
+   "tris": 60
+  }
+ }
+}
